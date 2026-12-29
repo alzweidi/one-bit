@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Bit · Reversible worlds</title>
+<style>
+:root{color-scheme:dark;--page:#0e1214;--panel:#141a1c;--line:#2e373a;--ink:#f1f6f3;--muted:#a4b3b5;--mint:#86f7cb;--amber:#ffc072;--mono:ui-monospace,'SFMono-Regular',Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1160px;margin:auto;padding:0 28px 22px}
+header,.row,.brand,form,.tools,.legend,.controls,.label{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:10px}
+header{padding:19px 0;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:670;letter-spacing:-.8px;gap:11px}
+.mark{width:27px;height:27px}
+.mini,.label,small{font:12px/1.5 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.label{letter-spacing:1.4px;text-transform:uppercase;font-size:11px;gap:8px}
+.brand .label{padding:2px 0 2px 18px;border-left:1px solid var(--line);margin-left:9px;font-weight:400}
+button,input{font:inherit;min-width:0;touch-action:manipulation}
+button,input[type=text]{background:#1e2629;border:1px solid #374245;color:var(--ink);border-radius:8px;padding:0 13px;min-height:40px}
+button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:7px;font-weight:550;font-size:14px;transition:background .15s,border-color .15s}
+button:hover{background:#2d393b;border-color:#798b8e}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+form{gap:7px}
+form label{margin-right:4px}
+input[type=text]{width:122px;font:15px var(--mono);background:#0a0f11}
+button svg{width:17px;height:17px;flex:none}
+.square{width:41px;padding:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(386px,1fr);gap:clamp(25px,4vw,58px);align-items:center}
+.scope{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.scope .row{padding:14px 19px}
+.scope .row strong{font:14px var(--mono);color:var(--mint)}
+.field{display:grid;place-items:center;background:#080d0e;border-block:1px solid var(--line);padding:6px;position:relative}
+canvas{display:block;width:min(100%,max(348px,calc(100svh - 345px)));height:auto;aspect-ratio:1}
+.legend{justify-content:center;gap:18px;padding:12px 8px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.legend i{width:8px;height:8px;background:var(--mint)}
+.legend span:nth-child(2) i{background:transparent;border:1.5px solid var(--amber);border-radius:50%}
+.legend span:last-child i{background:transparent;border:1.5px solid var(--ink)}
+.controls{gap:14px;padding:14px 18px 18px}
+#play{color:#05271b;background:var(--mint);border-color:transparent;min-width:101px;height:44px}
+#play:hover{background:#c0ffe9}
+.timeline{flex:1;min-width:0}
+.timeline .mini{display:flex;justify-content:space-between;align-items:center}
+#tick{color:var(--ink)}
+input[type=range]{display:block;margin:0;width:100%;height:26px;accent-color:var(--mint);cursor:pointer}
+aside{padding-block:8px;min-width:0}
+h1{font-size:clamp(32px,3.3vw,45px);line-height:1.08;letter-spacing:-.048em;font-weight:580;margin:0 0 12px;text-wrap:balance}
+p{color:var(--muted);margin:0;max-width:48ch;line-height:1.55}
+.pair{display:grid;grid-template-columns:1fr 37px 1fr;align-items:center;margin:24px 0 11px;max-width:460px}
+.pair section{min-width:0}
+.pair .row{margin-bottom:10px}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;aspect-ratio:1}
+.matrix>*{min-height:0;min-width:0;background:#232c2f;border:1px solid #333d40;border-radius:6px;padding:0;position:relative}
+#target button[aria-pressed=true],#actual .on{background:var(--mint);border-color:var(--mint)}
+#target button:hover{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#target button::after{content:'';width:4px;height:4px;border-radius:50%;background:#546164}
+#target button[aria-pressed=true]::after{background:#21624f}
+.arrow{color:#718185;display:block;width:20px;margin:27px auto 0}
+.tools{gap:7px}
+.tools button{min-height:36px;padding:0 11px;font-size:13px}
+#verdict{color:var(--mint);text-align:right;line-height:1.25}
+#verdict[data-state=pending]{color:var(--muted)}
+#verdict[data-state=error],#error{color:var(--amber)}
+#error{margin-top:10px}
+.fact{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+#edit{font-size:20px;letter-spacing:-.3px;margin:6px 0 3px;font-weight:520}
+#edit b{font-weight:550;color:var(--amber)}
+#hits{font:13px/1.5 var(--mono);color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px;padding:18px 0 20px;border-block:1px solid var(--line)}
+.metrics strong{font:500 clamp(16px,1.6vw,20px)/1.5 var(--mono);display:block;margin-top:4px;letter-spacing:-.6px}
+details{margin-top:15px;font-size:14px;color:var(--muted)}
+summary{width:fit-content;cursor:pointer}
+details p{margin-top:10px;max-width:80ch}
+.links{display:flex;gap:12px 24px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.links a{color:var(--mint);padding:10px 0;text-underline-offset:4px}
+.comparison{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,42px);margin-top:20px;padding:30px 0;border-top:1px solid var(--line)}
+.comparison h2{font-size:clamp(25px,2.6vw,35px);line-height:1.1;letter-spacing:-.04em;margin:10px 0 16px;text-wrap:balance}
+.comparison p{margin-bottom:12px}
+.comparison figure{margin:0;min-width:0}
+.comparison canvas{width:100%;background:#1d282a;image-rendering:pixelated}
+.comparison figcaption{display:flex;flex-wrap:wrap;gap:3px 12px;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.comparison b{color:var(--mint);font:500 15px var(--mono)}
+.comparison small{display:block;margin-top:6px}
+.proof{display:grid;align-items:center;grid-template-columns:80px minmax(0,1fr) auto;gap:18px;border-top:1px solid var(--line);padding:24px 0}
+.proof p{max-width:76ch;margin-top:5px}
+#mask{gap:3px}
+#mask i{border-radius:3px}
+#mask i.on{background:var(--mint)}
+#mask i.check{border:2px solid var(--amber)}
+@media(max-width:750px){
+  .proof{grid-template-columns:64px minmax(0,1fr);gap:14px}
+  .proof button{grid-column:1/-1}
+  .comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comparison>div{grid-column:1/-1}
+  .comparison p{max-width:100%}
+}
+@media(max-width:880px){
+  main{padding-inline:18px}
+  .brand .label{display:none}
+  .layout{grid-template-columns:minmax(0,1fr) minmax(326px,1fr);gap:22px}
+  .pair{grid-template-columns:1fr 26px 1fr}
+  .matrix{gap:3px}
+  .scope .row,.controls{padding-inline:12px}
+  .pair .row{gap:4px}
+  .controls{gap:9px}
+  .mini{font-size:11px}
+  .pair{margin-top:17px}
+  #edit{font-size:18px}
+}
+@media(max-width:750px), (pointer:coarse) and (max-width:960px){
+  main{max-width:580px;padding-inline:16px}
+  header{flex-wrap:wrap;gap:12px;margin-bottom:19px;padding-block:14px}
+  .layout{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  aside{order:-1;padding:0}
+  .pair{margin-inline:auto;grid-template-columns:1fr 31px 1fr}
+  .fact{margin-top:14px;padding-top:11px}
+  .metrics{grid-template-columns:1fr 1fr}
+  canvas{width:min(100%,420px)}
+  .tools button,form button,input[type=text]{min-height:44px}
+  .square{width:44px}
+  input[type=range]{height:34px}
+  input[type=text]{font-size:16px}
+}
+@media(max-width:480px){
+  form{flex:1 0 100%}
+  input[type=text]{flex:1}
+  .pair{grid-template-columns:188px minmax(0,1fr);gap:16px;margin-top:16px}
+  .arrow{display:none}
+  .pair .mini{display:none}
+  .pair .label{letter-spacing:.7px}
+  .scope .row{flex-wrap:wrap}
+  .legend{gap:12px}
+  .label{letter-spacing:.8px}
+  #hits{font-size:12px}
+  #edit{font-size:17px}
+  .metrics strong{font-size:15px}
+}
+@media(max-width:350px){
+  main{padding-inline:10px}
+  .pair{gap:10px;grid-template-columns:185px minmax(0,1fr)}
+  .pair .label{font-size:10px;letter-spacing:0}
+  .controls{flex-wrap:wrap}
+  .timeline{min-width:140px}
+  .metrics strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" class="mark" viewBox="0 0 28 28" fill="#86f7cb">
+      <path d="M0 0h8v8H0zM10 0h8v8h-8zM20 10h8v8h-8zM0 10h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8z"/>
+      <path fill="#ffc072" d="M20 0h8v8h-8z"/>
+    </svg>
+    One Bit<span class="label">Reversible automaton</span>
+  </div>
+  <form id="solver">
+    <label for="seed" class="label">Seed</label>
+    <input id="seed" type="text" inputmode="numeric" required pattern="[0-9]{1,10}" value="141" autocomplete="off">
+    <button id="random" class="square" type="button" aria-label="Solve a random seed" title="Random seed">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1m4 4h.1m4 4h.1" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+    <button type="submit" id="search">Solve</button>
+  </form>
+</header>
+<div class="layout">
+  <section class="scope" aria-label="World comparison">
+    <div class="row">
+      <span class="label">64 × 64 world</span>
+      <strong id="diff">Computing…</strong>
+    </div>
+    <div class="field"><canvas id="world" width="1080" height="1080" role="img" aria-label="Differences from the original trajectory"></canvas></div>
+    <div class="legend">
+      <span><i></i>Changed</span><span><i></i>Flip site</span><span><i></i>Readout</span>
+    </div>
+    <div class="controls">
+      <button id="play" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L14 8 3 15Z"/></svg><span>Replay</span></button>
+      <label for="time" class="timeline">
+        <span class="mini"><span id="tick">Tick —</span><span id="phase"></span></span>
+        <input id="time" type="range" min="0" max="1" value="1" step="1" disabled>
+      </label>
+    </div>
+  </section>
+  <aside>
+    <h1>Write the future with one flip.</h1>
+    <p>Draw a 4 × 4 pattern. Find a single change in the past that makes it appear in the centre.</p>
+    <div class="pair">
+      <section>
+        <div class="row"><span class="label">Draw target</span><span class="mini" id="hex"></span></div>
+        <div class="matrix" id="target" role="group" aria-label="Draw target"></div>
+      </section>
+      <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10h16m-6-6 6 6-6 6"/></svg>
+      <section>
+        <div class="row"><span class="label">Readout</span><span class="mini" id="read"></span></div>
+        <div id="actual" class="matrix" role="img" aria-label="Centre of edited world"></div>
+      </section>
+    </div>
+    <div class="row">
+      <div class="tools"><button id="clear">Clear</button><button id="invert">Invert</button></div>
+      <span class="mini" id="verdict" role="status">Building index…</span>
+    </div>
+    <div class="fact">
+      <div class="label" id="witness">Most recent solution</div>
+      <div id="edit">Searching…</div>
+      <span id="hits"></span>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </aside>
+</div>
+<div class="metrics">
+  <div><span class="label">Seed solved</span><strong id="used">—</strong></div>
+  <div><span class="label">Patterns reached</span><strong id="coverage">—</strong></div>
+  <div><span class="label">Native search</span><strong id="native">—</strong></div>
+  <div><span class="label">Full lookup ready</span><strong id="wall">—</strong></div>
+</div>
+<div class="links">
+<details>
+  <summary>How this works</summary>
+  <p>Each seed defines a board at the final tick. The solver reverses its history and tries 3,072 sites outside the central 32 × 32 square, at 352 times from 33 to 384 ticks before the end. The edges wrap. A solution changes one cell at one of those times. Only the central 16 cells at the final tick have to match.</p>
+  <p>The ARM64 solver tests 128 edits in parallel. Solve runs a fresh native search for all targets. Picking a drawing reuses that index. The browser independently reverses the board, flips the cell and simulates both paths to check the result. Mint marks differences. Faint dots show the original live cells.</p>
+  <p>Native search measures the candidate loop. Full lookup includes indexing, process startup and local transfer. Coordinates start at (0, 0) in the top left. Phase gives the next 2 × 2 tiling offset.</p>
+  <p>The address stores the seed and drawing. Try <a href="#80015/D5F7">seed 80015 with D5F7</a> to see the one drawing the solver misses in this window. Change any pixel to get a solution.</p>
+  <p>The linear rule adds the same bit to all four cells in a tile. Each of the four 2 × 2 squares centred along the edges of the drawing overlaps every tile in zero or two cells. A flip outside the drawing cannot make an odd number of cells in any of these squares change. The four checks leave 4,096 possible drawings, even with unlimited linear flips.</p>
+</details>
+<a href="/scale">Larger drawings · up to 8 × 8 →</a>
+<a href="/experiment">Watch two different edits converge →</a>
+</div>
+<section class="comparison" aria-label="Control experiment">
+  <div>
+    <div class="label" id="pairSeed">Control experiment</div>
+    <h2>Same number of futures. How many drawings?</h2>
+    <p>Both rules produce 196,608 different final worlds. The second adds one AND operation to the first rule and uses it to toggle one output.</p>
+    <p>Each dot is a possible 4 × 4 drawing, ordered by its 16 bits. Mint means reachable. The two rules use the same 3,072 sites and a shorter window of 65 to 128 ticks before the end.</p>
+    <div class="mini" id="ratio" role="status">Comparing both rules…</div>
+  </div>
+  <figure><figcaption>Linear <b id="linCount">—</b></figcaption><canvas id="lin" width="256" height="256" role="img" aria-label="Linear reachability"></canvas><small id="linHit"></small></figure>
+  <figure><figcaption>Nonlinear <b id="nonCount">—</b></figcaption><canvas id="non" width="256" height="256" role="img" aria-label="Nonlinear reachability"></canvas><small id="nonHit"></small></figure>
+</section>
+<section class="proof" aria-label="Linear control limit">
+  <div class="matrix" id="mask" aria-hidden="true"></div>
+  <div>
+    <div class="label">Pixels to change · Linear rule</div>
+    <p id="certificate" role="status">Checking the drawing…</p>
+  </div>
+  <button id="challenge" disabled>Try a one-pixel change</button>
+</section>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const canvas = el('world'), ctx = canvas.getContext('2d');
+const play = el('play'), time = el('time');
+const buttons = [], pixels = [], sites = [];
+const present = new Uint8Array(4096), original = new Uint8Array(4096), edited = new Uint8Array(4096);
+const forward = new Uint8Array(16), inverse = new Uint8Array(16);
+let index, seed, target = 0x9ff6, pos = 0, age = 0, site = 0, frame, valid = false;
+let comparison=null, revision=0;
+let baseline=0;
+const mask=Array.from({length:16},()=>el('mask').appendChild(document.createElement('i')));
+function explainLimit(){
+  const delta=target^baseline;
+  let text='Checking the drawing…', check=0;
+  el('challenge').disabled=!comparison;
+  if(comparison){
+    for(const [q,where] of [[0x6600,'top middle'],[0x0066,'bottom middle'],[0x0cc0,'left middle'],[0x0330,'right middle']]){
+      const changed=(delta&q).toString(2).split('1').length-1;
+      if(changed%2){
+        check=q;
+        text='This drawing is impossible with any number of remote linear flips. The '+where+' square needs '+changed+' pixel'+(changed===1?'':'s')+' to change. The linear rule can only change an even number there.';
+        break;
+      }
+    }
+    if(!delta)text='The unedited world already matches this drawing.';
+    else if(comparison[target])text='One linear flip is enough for this drawing.';
+    else if(!check){
+      text='No single linear flip reaches this drawing.';
+      for(let i=0;i<65536;i++){
+        if(comparison[i] && comparison[i^delta]){
+          text='This drawing needs two linear flips. Combine the changes from '+hex(i)+' and '+hex(i^delta)+' by XOR.';
+          break;
+        }
+      }
+    }
+  }
+  el('certificate').textContent=text;
+  mask.forEach((cell,i)=>{
+    cell.classList.toggle('on',!!comparison && !!(delta&(1<<(15-i))));
+    cell.classList.toggle('check',!!(check&(1<<(15-i))));
+  });
+}
+function showHits(){
+  explainLimit();
+  for(const [i,name] of ['lin','non'].entries()){
+    el(name+'Hit').textContent=comparison ? 'Target '+hex(target)+(comparison[i*65536+target]?' reached':' unreachable') : '';
+  }
+}
+function clearComparison(){
+  revision++;
+  comparison=null;
+  for(const name of ['lin','non']){
+    el(name).getContext('2d').clearRect(0,0,256,256);
+    el(name+'Count').textContent='—';
+  }
+  el('pairSeed').textContent='Control experiment';
+  el('ratio').textContent='Comparing both rules…';
+  showHits();
+}
+async function compare(value,version){
+  try{
+    const r=await fetch('/compare/'+value);
+    if(!r.ok) throw Error('No data');
+    const maps=new Uint8Array(await r.arrayBuffer());
+    if(version!==revision)return;
+    if(maps.length!==131072)throw Error('Incomplete response');
+    comparison=maps;
+    const totals=[];
+    for(const [i,name] of ['lin','non'].entries()){
+      const context=el(name).getContext('2d');
+      const image=context.createImageData(256,256);
+      let count=0;
+      for(let j=0;j<65536;j++)if(maps[i*65536+j]){
+        count++;
+        image.data.set([134,247,203,255],j*4);
+      }
+      context.putImageData(image,0,0);
+      totals.push(count);
+      el(name+'Count').textContent=count.toLocaleString('en-GB')+' / 65,536';
+    }
+    el('pairSeed').textContent='Control experiment · seed '+value;
+    el('ratio').textContent='The nonlinear rule reaches '+(totals[1]/totals[0]).toFixed(1)+'× as many drawings.';
+    showHits();
+  }catch(e){
+    if(version===revision){
+      el('ratio').textContent='Comparison unavailable. Try Solve again.';
+      el('certificate').textContent='Comparison unavailable.';
+    }
+  }
+}
+
+for (let i=0; i<4096; i++) {
+  const x=i%64, y=i>>6;
+  if (x<16 || x>=48 || y<16 || y>=48) sites.push(i);
+}
+for (let i=0; i<16; i++) {
+  const a=i&1, b=i>>1&1, c=i>>2&1, d=i>>3;
+  const u=a^c^d, v=a^b^d;
+  const out=(b^c^d^(u&v)) | u<<1 | v<<2 | (a^b^c)<<3;
+  forward[i]=out;
+  inverse[out]=i;
+}
+
+function step(board, phase, rule) {
+  for(let y=phase; y<64; y+=2) for(let x=phase; x<64; x+=2) {
+    const a=y*64+x, b=y*64+((x+1)&63), c=(a+64)&4095, d=(b+64)&4095;
+    const k=rule[board[a] | board[b]<<1 | board[c]<<2 | board[d]<<3];
+    board[a]=k&1;
+    board[b]=k>>1&1;
+    board[c]=k>>2&1;
+    board[d]=k>>3;
+  }
+}
+
+function move(n) {
+  while (pos<n) {
+    const phase=(age-pos)&1;
+    step(original,phase,forward);
+    step(edited,phase,forward);
+    pos++;
+  }
+  while (pos>n) {
+    pos--;
+    const phase=(age-pos)&1;
+    step(original,phase,inverse);
+    step(edited,phase,inverse);
+  }
+}
+
+function readout() {
+  let bits=0;
+  for(let y=30; y<34; y++) for(let x=30; x<34; x++) bits=bits*2+edited[y*64+x];
+  return bits;
+}
+
+function place(id) {
+  site=sites[id%3072];
+  age=33+Math.floor(id/3072);
+  pos=0;
+  original.set(present);
+  for(let i=1; i<=age; i++) step(original,i&1,inverse);
+  edited.set(original);
+  edited[site]^=1;
+  move(age);
+  return readout()===target && original.every((v,i)=>v===present[i]);
+}
+
+function verdict(text, state='') {
+  if(el('verdict').textContent!==text) el('verdict').textContent=text;
+  if(el('verdict').dataset.state!==state) el('verdict').dataset.state=state;
+}
+
+function hex(n) { return n.toString(16).toUpperCase().padStart(4,'0'); }
+function render() {
+  ctx.clearRect(0,0,1080,1080);
+  ctx.fillStyle='#354345';
+  for(let i=0; i<4096; i++) if(original[i]) ctx.fillRect(33+16*(i%64),33+16*(i>>6),6,6);
+  let changed=0;
+  ctx.fillStyle='#86f7cb';
+  for(let i=0; i<4096; i++) if(original[i]!==edited[i]) {
+    changed++;
+    ctx.fillRect(30+16*(i%64),30+16*(i>>6),12,12);
+  }
+  ctx.strokeStyle='#78888b';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  for(let i=0;i<=64;i+=4) {
+    const p=28+16*i, len=i%16 ? 7 : 14;
+    ctx.moveTo(p,18);ctx.lineTo(p,18-len);ctx.moveTo(p,1062);ctx.lineTo(p,1062+len);
+    ctx.moveTo(18,p);ctx.lineTo(18-len,p);ctx.moveTo(1062,p);ctx.lineTo(1062+len,p);
+  }
+  ctx.stroke();
+  ctx.lineWidth=6;
+  ctx.strokeStyle='#f1f6f3';
+  ctx.strokeRect(502,502,76,76);
+  ctx.beginPath();
+  ctx.arc(36+16*(site%64),36+16*(site>>6),26,0,Math.PI*2);
+  ctx.strokeStyle='#ffc072';
+  ctx.stroke();
+  el('diff').textContent=changed.toLocaleString('en-GB')+' changed';
+  canvas.setAttribute('aria-label',changed+' cells differ at tick '+pos);
+  const bits=readout();
+  pixels.forEach((pixel,i)=>pixel.classList.toggle('on',!!(bits&(1<<(15-i)))));
+  el('read').textContent=hex(bits);
+  el('actual').setAttribute('aria-label','Readout '+hex(bits));
+  el('tick').textContent='Tick '+pos+' / '+age;
+  el('phase').textContent='Phase '+((age-pos)&1);
+  time.value=pos;
+  if(pos!==age) verdict('Replaying','pending');
+  else if(bits===target && original.every((v,i)=>v===present[i])) verdict('✓ Verified');
+  else verdict('Mismatch','error');
+}
+
+function stop() {
+  cancelAnimationFrame(frame);
+  frame=null;
+  play.querySelector('span').textContent=pos===age?'Replay':'Play';
+  play.querySelector('path').setAttribute('d','M3 1L14 8 3 15Z');
+}
+
+function reset(message) {
+  valid=false;
+  stop();
+  time.disabled=play.disabled=true;
+  time.value=0;
+  ctx.clearRect(0,0,1080,1080);
+  canvas.setAttribute('aria-label','No trajectory selected');
+  pixels.forEach(p=>p.classList.remove('on'));
+  el('actual').setAttribute('aria-label','Unavailable');
+  for(const id of ['diff','read','hits','tick','phase']) el(id).textContent='—';
+  el('edit').textContent=message;
+  el('witness').textContent='Search result';
+}
+
+function choose(shape) {
+  target=shape;
+  showHits();
+  el('hex').textContent=hex(shape);
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(!!(target&(1<<(15-i))))));
+  if(!index) return;
+  const link='#'+seed+'/'+hex(shape);
+  if(location.hash!==link) history.replaceState(null,'',link);
+  const id=index[target], hits=index[65536+target];
+  if(id===0xffffffff || !hits) {
+    reset('No matching edit in this window.');
+    verdict('Unreachable','error');
+    return;
+  }
+  if(id>=1081344 || !place(id)) {
+    reset('The native result failed replay.');
+    verdict('Mismatch','error');
+    return;
+  }
+  valid=true;
+  time.max=age;
+  time.disabled=play.disabled=false;
+  el('witness').textContent='Most recent solution';
+  const coords=document.createElement('b');
+  coords.textContent='('+(site%64)+', '+(site>>6)+')';
+  el('edit').replaceChildren('Flip ',coords,', '+age+' ticks earlier');
+  el('hits').textContent=hits+(hits===1?' matching edit':' matching edits')+' out of 1,081,344';
+  stop();
+  render();
+}
+
+async function solve() {
+  const value=el('seed').value;
+  const error=el('error');
+  if(!/^[0-9]{1,10}$/.test(value) || +value>4294967295) {
+    error.hidden=false;
+    error.textContent='Enter a seed from 0 to 4294967295.';
+    return;
+  }
+  error.hidden=true;
+  clearComparison();
+  const version=revision;
+  index=null;
+  reset('Searching…');
+  verdict('Building index…','pending');
+  for(const id of ['native','wall','used','coverage']) el(id).textContent='—';
+  const controls=Array.from(el('solver').elements);
+  controls.forEach(c=>c.disabled=true);
+  try {
+    const start=performance.now();
+    const response=await fetch('/solve/'+value);
+    if(!response.ok) throw Error(await response.text());
+    const data=new Uint32Array(await response.arrayBuffer());
+    if(version!==revision)return;
+    const ms=Number(response.headers.get('X-Search-Ms'));
+    if(data.length!==131072 || !Number.isFinite(ms) || ms<=0) throw Error('Invalid solver response.');
+    const elapsed=performance.now()-start;
+    seed=+value;
+    let state=seed, n=0;
+    for(let i=0; i<4096; i++) {
+      state=(Math.imul(state,1664525)+1013904223)>>>0;
+      present[i]=state>>>31;
+    }
+    baseline=0;
+    for(let y=30; y<34; y++)for(let x=30; x<34; x++)baseline=baseline*2+present[y*64+x];
+    for(let i=0; i<65536; i++) if(data[i]!==0xffffffff) n++;
+    index=data;
+    el('used').textContent=seed;
+    el('coverage').textContent=n.toLocaleString('en-GB')+' / 65,536';
+    el('native').textContent=ms.toFixed(1)+' ms';
+    el('wall').textContent=Math.round(elapsed)+' ms';
+    choose(target);
+    compare(seed,revision);
+  } catch(e) {
+    if(version!==revision)return;
+    index=null;
+    reset('Search unavailable');
+    el('ratio').textContent='Comparison unavailable.';
+    el('certificate').textContent='Comparison unavailable.';
+    verdict('Solver offline','error');
+    error.hidden=false;
+    error.textContent=e.message;
+  } finally {
+    if(version===revision)controls.forEach(c=>c.disabled=false);
+  }
+}
+
+for(let i=0; i<16; i++) {
+  const b=document.createElement('button');
+  b.type='button';
+  b.setAttribute('aria-label','Row '+(1+(i>>2))+', column '+(1+i%4));
+  b.onclick=()=>choose(target^(1<<(15-i)));
+  el('target').append(b);
+  buttons.push(b);
+  const p=document.createElement('div');
+  el('actual').append(p);
+  pixels.push(p);
+}
+el('clear').onclick=()=>choose(0);
+el('invert').onclick=()=>choose(target^65535);
+el('challenge').onclick=()=>choose(baseline^0x4000);
+el('solver').onsubmit=e=>{e.preventDefault();solve()};
+el('random').onclick=()=>{
+  el('seed').value=Math.floor(Math.random()*4294967296);
+  solve();
+};
+time.oninput=()=>{
+  if(!valid) return;
+  move(time.valueAsNumber);
+  stop();
+  render();
+};
+play.onclick=()=>{
+  if(!valid) return;
+  if(frame) {stop();return}
+  if(pos===age) {move(0);render()}
+  play.querySelector('span').textContent='Pause';
+  play.querySelector('path').setAttribute('d','M3 2h4v12H3zM9 2h4v12H9z');
+  const first=pos, start=performance.now()+350;
+  function advance(now) {
+    const next=Math.min(age,first+Math.floor(Math.max(0,now-start)*age/4600));
+    if(next!==pos) {move(next);render()}
+    if(pos<age) frame=requestAnimationFrame(advance);
+    else stop();
+  }
+  frame=requestAnimationFrame(advance);
+};
+function loadExample() {
+  const preset=/^#(\d{1,10})\/([a-fA-F0-9]{4})$/.exec(location.hash);
+  const value=preset && Number(preset[1])<=4294967295;
+  el('seed').value=value ? preset[1] : '141';
+  index=null;
+  choose(value ? parseInt(preset[2],16) : 0x9ff6);
+  solve();
+}
+window.addEventListener('hashchange',loadExample);
+loadExample();
+</script>
+</body>
+</html>
