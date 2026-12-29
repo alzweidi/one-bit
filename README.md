@@ -8,7 +8,7 @@ only **1,147** different changes appear inside your drawing. a second flip bring
 
 [read the paper](paper/one-bit.pdf) · [check the proofs](formal/README.md) · [inspect the assembly](src/evolve.S) · [see the measurements](docs/scaling.md)
 
-## two flips you can do by hand
+## two flips that switch every pixel
 
 each tick divides the board into 2 × 2 tiles. every cell takes the xor of the other three cells in its tile. the next tick shifts the tiling one place on both axes. the edges wrap round.
 
@@ -37,6 +37,8 @@ three questions lead to three different proofs.
 | can a distant flip always stand in for a nearby one? | [yes, above an explicit size bound](formal/OneBit/GeneralAll.lean). the whole set of changes then stays fixed as the board doubles. |
 | how fast does that set grow with a square drawing? | [cubically in the side length](formal/OneBit/Lower.lean). for a family of flips, the top and bottom of the last lit column tell you where and when each flip happened. |
 | what if you can flip as many exterior cells as you like? | [an exact formula](docs/rectangles.md) gives the number of changes at every deadline, even when the board size is not a power of two. |
+
+the board size matters. for a 4 × 5 drawing, the theorem applies from side 512 on power-of-two boards. on side 768, two exhaustive calculations found **46 changes** that were possible nearby and impossible at a distance. [reproduce the exception](docs/sizes.md).
 
 ## try the experiment
 
@@ -74,7 +76,8 @@ the kernel checks 11,664 transitions. the build compares the [axiom report](form
 | `python3 -m unittest discover -s tests -p test_lower.py -v` | the cubic construction with plain python on any platform |
 | `make test` | native solvers, scalar replays and python tests |
 | `make verify` | the tests and deterministic experimental results |
-| `make audit` | independent coefficient and rectangle calculations, plus every first hit in the 4 × 5 search |
+| `make sizes` | compare both exclusion zones on boards up to side 768 |
+| `make audit` | the size comparison, independent coefficient and rectangle calculations, plus every first hit in the 4 × 5 search |
 | `make stretch` | the [32 × 32 census](results/stretch-32.csv), about 2.3 gib of memory in a recorded run |
 | `make paper` | the figure data and [latex manuscript](paper/one-bit.tex), using tectonic |
 

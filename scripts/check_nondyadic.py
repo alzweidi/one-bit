@@ -1,4 +1,4 @@
-"""direct control comparison on dyadic tori and a side-192 torus.
+"""direct control comparison on dyadic tori and non-dyadic tori.
 
 the adjoint state contains one bit per observed pixel at every possible source.
 its exact return at an even age certifies that the next layer also has the
@@ -62,7 +62,8 @@ def check():
     cases = [(64, 4, (64, 1147, 1147, None)),
              (128, 5, (128, 1994, 1994, None)),
              (192, 4, (384, 1147, 1147, None)),
-             (192, 5, (384, 1994, 2040, (157, -34, 33, 0xb5a59)))]
+             (192, 5, (384, 1994, 2040, (157, -34, 33, 0xb5a59))),
+             (768, 5, (1536, 1994, 2040, (637, -130, 129, 0xb5a59)))]
     print('side height period distant exterior extra')
     for n, h, expected in cases:
         result = census(n, h)
