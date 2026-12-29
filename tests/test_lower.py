@@ -20,6 +20,10 @@ def evolve(n, x, y, age):
 
 
 class CubicMasks(unittest.TestCase):
+    def test_the_return_time_requires_a_dyadic_side(self):
+        for n, count in [(4, 1), (6, 17), (8, 1)]:
+            self.assertEqual(len(evolve(n, 0, 0, n)), count)
+
     def test_extreme_column(self):
         # the age parity fixes the initial tile and the last layer is odd.
         for t in range(1, 33):
