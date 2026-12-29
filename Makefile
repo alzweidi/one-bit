@@ -51,7 +51,13 @@ build/audit_rectangles: src/audit_rectangles.cpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
 build/audit_coefficients: src/audit_coefficients.cpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
-audit: build/audit_rectangles build/audit_coefficients build/full-91001.bin
+build/audit_sizes: src/audit_sizes.cpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+.PHONY: sizes
+sizes: build/audit_sizes
+	python3 scripts/check_nondyadic.py
+	build/audit_sizes
+audit: sizes build/audit_rectangles build/audit_coefficients build/full-91001.bin
 	build/audit_coefficients
 	build/audit_rectangles
 	python3 scripts/large_targets.py --pilot --index build/full-91001.bin
