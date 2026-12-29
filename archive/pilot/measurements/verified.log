@@ -1,0 +1,800 @@
+seed 1: 32768 of 32768 targets from 589824 attempts in 52.4 ms. Original=611d
+A: change x=5 y=11 at t=-107; final differences=2102
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 2: 32768 of 32768 targets from 589824 attempts in 54.0 ms. Original=74e7
+A: change x=56 y=31 at t=-72; final differences=2078
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 3: 32768 of 32768 targets from 589824 attempts in 51.6 ms. Original=1514
+A: change x=32 y=56 at t=-65; final differences=2061
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 4: 32768 of 32768 targets from 589824 attempts in 49.8 ms. Original=0278
+A: change x=62 y=45 at t=-66; final differences=2012
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 5: 32768 of 32768 targets from 589824 attempts in 50.1 ms. Original=628b
+A: change x=63 y=29 at t=-97; final differences=2067
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 6: 32768 of 32768 targets from 589824 attempts in 88.1 ms. Original=31f2
+A: change x=18 y=10 at t=-85; final differences=2030
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 7: 32767 of 32768 targets from 589824 attempts in 51.3 ms. Original=1410
+A: change x=15 y=21 at t=-67; final differences=2091
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 8: 32768 of 32768 targets from 589824 attempts in 50.8 ms. Original=45eb
+A: change x=16 y=2 at t=-77; final differences=2080
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 9: 32768 of 32768 targets from 589824 attempts in 49.6 ms. Original=72d7
+A: change x=37 y=59 at t=-68; final differences=2007
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 10: 32768 of 32768 targets from 589824 attempts in 49.7 ms. Original=3334
+A: change x=21 y=9 at t=-81; final differences=2034
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 11: 32768 of 32768 targets from 589824 attempts in 50.7 ms. Original=444d
+A: change x=49 y=13 at t=-69; final differences=2050
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 12: 32768 of 32768 targets from 589824 attempts in 57.6 ms. Original=45af
+A: change x=62 y=30 at t=-70; final differences=2093
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 13: 32766 of 32768 targets from 589824 attempts in 66.1 ms. Original=30d6
+A: change x=18 y=3 at t=-78; final differences=2039
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32766 witnesses
+seed 14: 32768 of 32768 targets from 589824 attempts in 78.4 ms. Original=3321
+A: change x=59 y=15 at t=-70; final differences=2018
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 15: 32766 of 32768 targets from 589824 attempts in 110.9 ms. Original=46cb
+A: change x=27 y=54 at t=-65; final differences=2049
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32766 witnesses
+seed 16: 32768 of 32768 targets from 589824 attempts in 139.8 ms. Original=45b2
+A: change x=9 y=28 at t=-108; final differences=2088
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 17: 32767 of 32768 targets from 589824 attempts in 121.2 ms. Original=3040
+A: change x=28 y=8 at t=-71; final differences=2026
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 18: 32768 of 32768 targets from 589824 attempts in 113.9 ms. Original=6029
+A: change x=29 y=52 at t=-75; final differences=2112
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 19: 32768 of 32768 targets from 589824 attempts in 108.9 ms. Original=67de
+A: change x=63 y=45 at t=-119; final differences=2069
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 20: 32767 of 32768 targets from 589824 attempts in 101.7 ms. Original=1626
+A: change x=37 y=15 at t=-96; final differences=2046
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 21: 32768 of 32768 targets from 589824 attempts in 89.3 ms. Original=1505
+A: change x=37 y=61 at t=-73; final differences=2005
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 22: 32768 of 32768 targets from 589824 attempts in 86.2 ms. Original=60fe
+A: change x=30 y=53 at t=-102; final differences=2051
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 23: 32767 of 32768 targets from 589824 attempts in 93.7 ms. Original=2186
+A: change x=18 y=59 at t=-68; final differences=2028
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 24: 32768 of 32768 targets from 589824 attempts in 82.7 ms. Original=1661
+A: change x=7 y=33 at t=-88; final differences=2007
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 25: 32768 of 32768 targets from 589824 attempts in 79.7 ms. Original=4799
+A: change x=61 y=63 at t=-72; final differences=2062
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 26: 32768 of 32768 targets from 589824 attempts in 76.3 ms. Original=60ea
+A: change x=59 y=34 at t=-97; final differences=2106
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 27: 32768 of 32768 targets from 589824 attempts in 75.6 ms. Original=3101
+A: change x=12 y=42 at t=-98; final differences=2038
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 28: 32768 of 32768 targets from 589824 attempts in 74.9 ms. Original=5479
+A: change x=11 y=61 at t=-92; final differences=2069
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 29: 32768 of 32768 targets from 589824 attempts in 73.8 ms. Original=478e
+A: change x=11 y=30 at t=-76; final differences=2058
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 30: 32768 of 32768 targets from 589824 attempts in 73.4 ms. Original=2267
+A: change x=10 y=5 at t=-79; final differences=2094
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 31: 32768 of 32768 targets from 589824 attempts in 74.0 ms. Original=3115
+A: change x=2 y=30 at t=-66; final differences=2031
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 32: 32768 of 32768 targets from 589824 attempts in 77.8 ms. Original=55fc
+A: change x=59 y=57 at t=-82; final differences=2041
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 33: 32768 of 32768 targets from 589824 attempts in 73.3 ms. Original=048e
+A: change x=34 y=11 at t=-67; final differences=2008
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 34: 32768 of 32768 targets from 589824 attempts in 72.4 ms. Original=3331
+A: change x=12 y=56 at t=-118; final differences=2051
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 35: 32768 of 32768 targets from 589824 attempts in 72.3 ms. Original=7258
+A: change x=1 y=39 at t=-75; final differences=2061
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 36: 32767 of 32768 targets from 589824 attempts in 72.2 ms. Original=41aa
+A: change x=5 y=17 at t=-66; final differences=2057
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 37: 32767 of 32768 targets from 589824 attempts in 71.9 ms. Original=0453
+A: change x=60 y=20 at t=-66; final differences=2065
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 38: 32768 of 32768 targets from 589824 attempts in 70.5 ms. Original=7531
+A: change x=56 y=61 at t=-73; final differences=2019
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 39: 32768 of 32768 targets from 589824 attempts in 70.8 ms. Original=72ec
+A: change x=33 y=5 at t=-86; final differences=2042
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 40: 32768 of 32768 targets from 589824 attempts in 67.8 ms. Original=039f
+A: change x=21 y=54 at t=-67; final differences=1991
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 41: 32768 of 32768 targets from 589824 attempts in 76.2 ms. Original=0475
+A: change x=50 y=28 at t=-80; final differences=2031
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 42: 32768 of 32768 targets from 589824 attempts in 73.8 ms. Original=758c
+A: change x=13 y=52 at t=-69; final differences=2060
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 43: 32768 of 32768 targets from 589824 attempts in 76.2 ms. Original=20ff
+A: change x=28 y=3 at t=-82; final differences=1986
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 44: 32768 of 32768 targets from 589824 attempts in 74.1 ms. Original=0313
+A: change x=50 y=38 at t=-65; final differences=2039
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 45: 32768 of 32768 targets from 589824 attempts in 73.3 ms. Original=5760
+A: change x=9 y=9 at t=-84; final differences=2061
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 46: 32768 of 32768 targets from 589824 attempts in 77.8 ms. Original=74d8
+A: change x=54 y=58 at t=-72; final differences=2025
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 47: 32767 of 32768 targets from 589824 attempts in 71.5 ms. Original=213b
+A: change x=13 y=46 at t=-76; final differences=2053
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 48: 32768 of 32768 targets from 589824 attempts in 71.0 ms. Original=0040
+A: change x=48 y=57 at t=-66; final differences=2073
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 49: 32767 of 32768 targets from 589824 attempts in 78.3 ms. Original=57bc
+A: change x=7 y=18 at t=-74; final differences=2068
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 50: 32768 of 32768 targets from 589824 attempts in 69.4 ms. Original=36df
+A: change x=5 y=43 at t=-68; final differences=2075
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 51: 32768 of 32768 targets from 589824 attempts in 74.0 ms. Original=2526
+A: change x=8 y=12 at t=-82; final differences=2068
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 52: 32768 of 32768 targets from 589824 attempts in 122.4 ms. Original=5044
+A: change x=28 y=12 at t=-89; final differences=2048
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 53: 32768 of 32768 targets from 589824 attempts in 72.2 ms. Original=51bf
+A: change x=49 y=11 at t=-83; final differences=2069
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 54: 32768 of 32768 targets from 589824 attempts in 68.9 ms. Original=264b
+A: change x=17 y=59 at t=-75; final differences=2021
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 55: 32768 of 32768 targets from 589824 attempts in 74.4 ms. Original=6720
+A: change x=51 y=60 at t=-84; final differences=2072
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 56: 32768 of 32768 targets from 589824 attempts in 73.0 ms. Original=50d9
+A: change x=37 y=57 at t=-77; final differences=2065
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 57: 32768 of 32768 targets from 589824 attempts in 73.1 ms. Original=11ab
+A: change x=5 y=11 at t=-70; final differences=2095
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 58: 32768 of 32768 targets from 589824 attempts in 71.9 ms. Original=2506
+A: change x=1 y=45 at t=-123; final differences=2047
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 59: 32768 of 32768 targets from 589824 attempts in 69.0 ms. Original=66f4
+A: change x=28 y=9 at t=-138; final differences=2076
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 60: 32768 of 32768 targets from 589824 attempts in 67.6 ms. Original=138f
+A: change x=15 y=43 at t=-74; final differences=1991
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 61: 32767 of 32768 targets from 589824 attempts in 69.5 ms. Original=006e
+A: change x=39 y=11 at t=-109; final differences=2025
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 62: 32768 of 32768 targets from 589824 attempts in 65.3 ms. Original=6514
+A: change x=63 y=34 at t=-74; final differences=2064
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 63: 32768 of 32768 targets from 589824 attempts in 66.7 ms. Original=74e9
+A: change x=40 y=13 at t=-65; final differences=2039
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 64: 32768 of 32768 targets from 589824 attempts in 64.7 ms. Original=130a
+A: change x=12 y=54 at t=-84; final differences=2030
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 65: 32768 of 32768 targets from 589824 attempts in 66.4 ms. Original=4272
+A: change x=42 y=2 at t=-163; final differences=2032
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 66: 32768 of 32768 targets from 589824 attempts in 72.2 ms. Original=6181
+A: change x=7 y=51 at t=-68; final differences=2069
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 67: 32768 of 32768 targets from 589824 attempts in 70.1 ms. Original=34eb
+A: change x=35 y=13 at t=-93; final differences=2079
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 68: 32768 of 32768 targets from 589824 attempts in 68.4 ms. Original=071e
+A: change x=55 y=14 at t=-74; final differences=2105
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 69: 32768 of 32768 targets from 589824 attempts in 70.1 ms. Original=4265
+A: change x=0 y=33 at t=-86; final differences=1997
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 70: 32768 of 32768 targets from 589824 attempts in 69.7 ms. Original=33cd
+A: change x=46 y=14 at t=-82; final differences=2020
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 71: 32768 of 32768 targets from 589824 attempts in 67.0 ms. Original=353e
+A: change x=9 y=38 at t=-85; final differences=2018
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 72: 32768 of 32768 targets from 589824 attempts in 71.2 ms. Original=4455
+A: change x=63 y=45 at t=-68; final differences=2083
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 73: 32768 of 32768 targets from 589824 attempts in 75.7 ms. Original=43a1
+A: change x=2 y=25 at t=-72; final differences=2017
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 74: 32768 of 32768 targets from 589824 attempts in 67.7 ms. Original=32da
+A: change x=23 y=51 at t=-91; final differences=1963
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 75: 32768 of 32768 targets from 589824 attempts in 67.4 ms. Original=773a
+A: change x=1 y=54 at t=-78; final differences=2076
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 76: 32768 of 32768 targets from 589824 attempts in 65.4 ms. Original=44c1
+A: change x=49 y=25 at t=-102; final differences=2066
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 77: 32768 of 32768 targets from 589824 attempts in 68.5 ms. Original=11b8
+A: change x=36 y=57 at t=-67; final differences=2067
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 78: 32768 of 32768 targets from 589824 attempts in 70.0 ms. Original=325e
+A: change x=7 y=43 at t=-110; final differences=2065
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 79: 32768 of 32768 targets from 589824 attempts in 68.9 ms. Original=6725
+A: change x=43 y=12 at t=-102; final differences=2000
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 80: 32768 of 32768 targets from 589824 attempts in 64.8 ms. Original=66d5
+A: change x=30 y=15 at t=-77; final differences=2055
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 81: 32768 of 32768 targets from 589824 attempts in 69.0 ms. Original=153e
+A: change x=7 y=11 at t=-93; final differences=2075
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 82: 32768 of 32768 targets from 589824 attempts in 65.7 ms. Original=502f
+A: change x=34 y=2 at t=-99; final differences=1993
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 83: 32767 of 32768 targets from 589824 attempts in 76.4 ms. Original=63d1
+A: change x=56 y=8 at t=-80; final differences=2091
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 84: 32768 of 32768 targets from 589824 attempts in 64.8 ms. Original=27b8
+A: change x=51 y=55 at t=-90; final differences=2017
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 85: 32768 of 32768 targets from 589824 attempts in 65.3 ms. Original=164b
+A: change x=47 y=8 at t=-75; final differences=2047
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 86: 32768 of 32768 targets from 589824 attempts in 63.8 ms. Original=41b1
+A: change x=13 y=29 at t=-93; final differences=2052
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 87: 32768 of 32768 targets from 589824 attempts in 64.1 ms. Original=20d0
+A: change x=33 y=54 at t=-65; final differences=2021
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 88: 32768 of 32768 targets from 589824 attempts in 63.4 ms. Original=372e
+A: change x=17 y=61 at t=-126; final differences=2044
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 89: 32768 of 32768 targets from 589824 attempts in 67.7 ms. Original=565f
+A: change x=19 y=61 at t=-65; final differences=2041
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 90: 32768 of 32768 targets from 589824 attempts in 66.1 ms. Original=43b4
+A: change x=9 y=2 at t=-83; final differences=2052
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 91: 32768 of 32768 targets from 589824 attempts in 66.6 ms. Original=20cc
+A: change x=25 y=61 at t=-69; final differences=2056
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 92: 32767 of 32768 targets from 589824 attempts in 68.2 ms. Original=752f
+A: change x=49 y=60 at t=-78; final differences=2046
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32767 witnesses
+seed 93: 32768 of 32768 targets from 589824 attempts in 67.0 ms. Original=56d0
+A: change x=1 y=41 at t=-82; final differences=1977
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 94: 32768 of 32768 targets from 589824 attempts in 67.4 ms. Original=03e0
+A: change x=45 y=54 at t=-70; final differences=1999
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 95: 32768 of 32768 targets from 589824 attempts in 68.4 ms. Original=320b
+A: change x=13 y=6 at t=-79; final differences=2059
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 96: 32768 of 32768 targets from 589824 attempts in 68.2 ms. Original=717b
+A: change x=26 y=61 at t=-77; final differences=2036
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 97: 32768 of 32768 targets from 589824 attempts in 66.5 ms. Original=0580
+A: change x=10 y=53 at t=-76; final differences=2046
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 98: 32768 of 32768 targets from 589824 attempts in 62.9 ms. Original=066f
+A: change x=4 y=12 at t=-91; final differences=2062
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 99: 32768 of 32768 targets from 589824 attempts in 62.1 ms. Original=731f
+A: change x=44 y=53 at t=-75; final differences=2003
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
+seed 100: 32768 of 32768 targets from 589824 attempts in 63.1 ms. Original=72e4
+A: change x=1 y=6 at t=-73; final differences=2050
+..##..
+##..##
+######
+##..##
+##..##
+scalar replay passed for all 32768 witnesses
