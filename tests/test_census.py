@@ -63,3 +63,13 @@ class CensusTests(unittest.TestCase):
     def test_independent_doubling_matches_every_mask(self):
         from scripts.independent_check import stable_masks
         self.assertEqual(stable_masks(4,4), self.rows[3][2])
+
+    def test_both_algorithms_agree_before_and_after_stabilisation(self):
+        from scripts.independent_check import _compact, _levels
+        reference = {n: (far, near) for n, _, far, near, _ in self.rows}
+        levels = list(_levels(4, 4))
+        self.assertEqual([n for n, _, _ in levels], [8, 16, 32, 64, 128, 256])
+        for n, far, near in levels:
+            with self.subTest(side=n):
+                self.assertEqual(_compact(far, 4, 4), reference[n][0])
+                self.assertEqual(_compact(near, 4, 4), reference[n][1])
