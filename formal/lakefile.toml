@@ -1,0 +1,6 @@
+name = "onebit"
+version = "0.1.0"
+defaultTargets = ["OneBit"]
+
+[[lean_lib]]
+name = "OneBit"
