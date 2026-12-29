@@ -1,0 +1,914 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[left=29mm,right=29mm,top=27mm,bottom=27mm,headheight=16pt,headsep=9mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,xcolor,graphicx,tikz,unicode-math,hyperref}
+\setmainfont{LibertinusSerif-Regular.otf}[ItalicFont=LibertinusSerif-Italic.otf,
+ BoldFont=LibertinusSerif-Bold.otf,BoldItalicFont=LibertinusSerif-BoldItalic.otf,
+ Numbers={Lining,Proportional}]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{1D2426}
+\definecolor{blue}{HTML}{164F55}
+\definecolor{warm}{HTML}{A53B20}
+\definecolor{grey}{HTML}{545F5F}
+\definecolor{line}{HTML}{B7C3BF}
+\definecolor{light}{HTML}{E1EDE9}
+\hypersetup{pdftitle={Distant control of a reversible block cellular automaton},
+ pdfauthor={Abedalaziz Alzweidi},pdfsubject={Private manuscript, 29 December 2026},
+ pdfkeywords={cellular automata, regional controllability, finite fields, Lean},
+ colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\smallcaps}[1]{{\addfontfeatures{LetterSpace=6}\textsc{#1}}}
+\newcommand{\folio}{\textcolor{ink}{\textbf{\thepage}}}
+\makeatletter
+\def\ps@private{%
+  \def\@oddhead{\small\color{grey}\smallcaps{distant control of a reversible block automaton}\hfil\folio}%
+  \def\@evenhead{\small\color{grey}\folio\hfil\smallcaps{abedalaziz alzweidi}}%
+  \def\@oddfoot{\footnotesize\color{grey}\hfil\emph{Private manuscript}\enspace\textperiodcentered\enspace 29 December 2026}%
+  \def\@evenfoot{\footnotesize\color{grey}29 December 2026\enspace\textperiodcentered\enspace\emph{Private manuscript}\hfil}}
+\def\ps@opening{\def\@oddhead{}\def\@oddfoot{\small\color{grey}\emph{Private manuscript}\hfill29 December 2026}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt}{7pt}{\large\bfseries\color{ink}}}
+\renewcommand{\@seccntformat}[1]{\textcolor{warm}{\csname the#1\endcsname.}\enspace}
+\makeatother
+\pagestyle{private}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.35em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\linespread{1.115}
+\raggedbottom
+\newtheoremstyle{result}{9pt}{7pt}{\itshape}{}{\bfseries\color{blue}}{.}{0.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\farset}{\mathcal D}
+\newcommand{\extset}{\mathcal E}
+\newcommand{\tile}{\mathcal T}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\sub}[1]{\par\addvspace{11pt}\noindent{\color{blue}\bfseries #1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\captext}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\small
+{\bfseries\color{warm}#1}\enspace#2\end{minipage}\par\smallskip}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\textnormal{\,#1}}}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\field}[2]{\begin{tikzpicture}[x=.64mm,y=.64mm]
+  \fill[light!55] (0,0) rectangle (64,64);
+  #1{ink}
+  \draw[grey,line width=.35pt] (0,0) rectangle (64,64);
+  \draw[grey,thin,dashed] (16,16) rectangle (48,48);
+  \draw[warm,line width=.85pt] (30,30) rectangle (34,34);
+  \node[below,font=\small] at (32,-2) {#2};
+\end{tikzpicture}}
+\newcommand{\atlas}[2]{\begin{tikzpicture}[x=.51mm,y=.51mm]
+  \fill[light!45] (0,0) rectangle (64,64);
+  #1{blue}
+  \draw[line,line width=.3pt] (0,0) rectangle (64,64);
+  \node[below,font=\small] at (32,-2) {#2};
+\end{tikzpicture}}
+\newcommand{\paritypanel}[2]{\begin{tikzpicture}[x=3.8mm,y=3.8mm]
+  \fill[light!45] (0,0) rectangle (7,7);
+  #1{blue}
+  \draw[line,very thin,step=3.8mm] (0,0) grid (7,7);
+  \draw[grey,thin] (0,0) rectangle (7,7);
+  \draw[warm,line width=.8pt] (3,3) rectangle (4,4);
+  \node[below,font=\small] at (3.5,-.12) {#2};
+\end{tikzpicture}}
+\input{patterns.tex}
+\begin{document}
+\color{ink}
+\thispagestyle{opening}
+\noindent{\fontsize{27}{29}\selectfont\bfseries
+Distant control of a reversible\\[-2pt]block cellular automaton\par}
+\vspace{9pt}
+\noindent{\Large Abedalaziz Alzweidi}\par
+\vspace{10pt}
+\noindent\textcolor{warm}{\rule{33mm}{.85pt}}\par
+\vspace{9pt}
+
+\begingroup\small\noindent
+\textbf{Abstract.}
+On a square torus, alternate the two diagonal partitions into $2\times2$
+blocks and add each block's parity to its four cells. Which changes to a
+rectangular observation can one obtain by flipping a single cell in the past?
+We prove that on sufficiently large dyadic tori any flip outside the
+rectangle can be replaced by a flip outside the central half-width square,
+possibly at a different time. The set of changes then stabilises and has
+size $O(s^3)$ for longest side $s$. For a centred $4\times4$ rectangle the
+set has exactly 1,147 members on every torus of side $64\cdot2^k$, $k\ge0$.
+Two flips suffice for all 4,096 changes consistent with the local parity
+constraints. We give a finite-time rank formula for unrestricted exterior
+edits on even tori. We formalise the rank, stabilisation and sparse edit
+bounds in Lean 4, including all 11,664 transitions in the finite calculation.
+\par\endgroup
+
+\sect{Introduction}
+On a board of side 64, a controller can choose from 3,072 distant sites and
+64 distinct ages in one period. Each of the 196,608 choices gives a column
+of a binary control matrix with sixteen rows, one per observed cell.
+The matrix has rank twelve. This determines how many pictures can be
+produced with arbitrary edits, but leaves open how many columns are
+distinct, and how many sums of two columns there are.
+
+\begin{center}
+\field{\firstfield}{$(17,16)$, age 18}\hfill
+\field{\secondfield}{$(-18,16)$, age 21}\hfill
+\field{\jointfield}{Both edits}
+\end{center}
+\captext{Figure 1.}{Changes to the whole board at one deadline. The dashed square bounds
+the region in which distant edits are forbidden. The small red square marks the sixteen observed cells. The first
+two effects are complementary there, although they overlap at 48 sites elsewhere.
+Figure 5 shows the observed cells at a larger scale.}
+
+The question of distance is particularly restrictive for one flip.
+Replacing a nearby source requires a single distant event that agrees at
+every observed cell. We construct such a replacement by matching six
+values of a vector-valued field on a smaller torus. Repeated doubling
+then recovers the prescribed observation.
+
+\newpage
+\sect{Model and previous work}
+Let $G_N=(\mathbb Z/N\mathbb Z)^2$ for even $N$. A board assigns a bit to
+each site. Coordinates increase to the right and down. Phase $p\in\{0,1\}$
+partitions the board into tiles $a+\{0,1\}^2$ with
+$a_x\equiv a_y\equiv p\pmod2$. On a tile, write $\symbf{1}$ for the column of
+four ones. The gate is
+\begin{equation}\label{eq:gate}
+        Bv=v+\symbf{1}(\symbf{1}^{\mathsf T}v), \qquad v\in\FF^4 .
+\end{equation}
+Each output is the XOR of the other three inputs. Since
+$\symbf{1}^{\mathsf T}\symbf{1}=0$, $B^2=I$ and $B^{\mathsf T}=B$.
+Phases alternate. The last forward layer has phase one unless specified
+otherwise. An edit of age $t\ge1$ toggles one bit before the last $t$ layers,
+starting with phase $t\bmod 2$.
+
+Use signed representatives $[-N/2,N/2)$ on each axis. The centred readout
+$R=I_w\times I_h$ has $I_w=[-\lfloor w/2\rfloor,\lceil w/2\rceil)$ on
+integer sites. A \emph{mask} is the XOR of the edited and unedited pictures
+on $R$ at the same deadline. By linearity the background cancels. The mask
+at age $t$ is the restricted evolution of a unit impulse at the edit site.
+The one-edit sets are $\extset_N(R)$ for sources outside $R$ and
+$\farset_N(R)$ for sources outside $[-N/4,N/4)^2$ when $4\mid N$. Unless
+specified, ages are unrestricted. Multiple edits may occur in one layer.
+
+\begin{center}
+\begin{tikzpicture}[x=2.58mm,y=2.58mm]
+\fill[light] (0,0) rectangle (16,16);
+\fill[white] (4,4) rectangle (12,12);
+\fill[blue] (6,6) rectangle (10,10);
+\draw[line,very thin,step=2.58mm] (0,0) grid (16,16);
+\draw[ink] (0,0) rectangle (16,16);
+\draw[warm,dashed] (4,4) rectangle (12,12);
+\foreach \x/\y/\label in {8/8/Readout,11/11/Exterior only,14/4/Distant}{
+\draw[grey,thin] (\x,\y)--(17.5,\y) node[right,font=\small] {\label};
+\fill[warm] (\x,\y) circle[radius=.43mm];}
+\begin{scope}[shift={(33,0)},x=6.88mm,y=6.88mm]
+\draw[line,thin,step=6.88mm] (0,0) grid (6,6);
+\fill[blue!17] (2,2) rectangle (4,4);
+\draw[blue,line width=.85pt,step=13.76mm] (0,0) grid (6,6);
+\draw[warm,line width=.85pt,dashed,step=13.76mm,shift={(1,1)}] (0,0) grid (4,4);
+\foreach \i in {2.5,3.5} \foreach \j in {2.5,3.5}
+\fill[warm] (\i,\j) circle[radius=.65mm];
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\captext{Figure 2.}{The two admissible regions on a side-16 torus (left).
+The exterior region includes the white band as well as the shaded outer
+region. In the tilings at right, each cell of the highlighted tile lies
+in a different tile of the next phase.}
+
+\sub{Relation to earlier work}
+The alternating partition goes back to Margolus \cite{margolus}. Regional
+control of Boolean automata has been treated through boundary inputs and
+graphs \cite{boundary,graph}. Bagnoli et al.\ \cite{control} explicitly
+index the control matrix by site and time. Here we restrict those columns
+to a readout and study their distinct values and sparse sums.
+
+Finite-state descriptions of linear spacetime diagrams are established
+\cite{fractal,nesme,auto}, as are coefficient extraction by digit operators
+\cite{cartier} and counts of strings occurring in polynomial powers
+\cite{garbe,stone}. Our question concerns equality of two restricted sets on finite tori. A finite state space alone could give a cycle of length greater
+than one, or distinct limits for the two source regions.
+
+
+\newpage
+\sect{The space attainable by arbitrary exterior edits}\label{sec:rank}
+First let the whole forbidden rectangle $F$ be the readout. It can wrap
+around an edge. Its dimensions $w,h$ lie in $[1,N-2]$, leaving two spare
+rows and columns, and its upper left corner is $(a,b)$. Let $b_p$ count
+phase-$p$ tiles intersecting $F$. With $[u]_2=u\bmod 2$ in $\{0,1\}$,
+\[
+ b_p=\left\lceil\frac{w+[a-p]_2}{2}\right\rceil
+     \left\lceil\frac{h+[b-p]_2}{2}\right\rceil,\qquad D=b_0+b_1-1.
+\]
+This counts paired columns and rows separately. Denote by $\tile(F)$ the
+span of the indicators of all such tiles restricted to $F$.
+
+\begin{lemma}\label{lem:checks}
+$\tile(F)$ has dimension $D$. Its members are exactly the masks of even
+parity on each internal $2\times2$ square whose upper left coordinates have
+opposite parities.
+\end{lemma}
+\begin{proof}
+Make a vertex for each touching tile and an edge for each cell, joining its
+two tiles. Adjacent cells share a tile, hence the graph is connected.
+Assign a bit to each vertex. Taking the XOR at the endpoints of every edge
+maps assignments onto $\tile(F)$. Its kernel consists of the two constant
+assignments, proving the dimension.
+
+A square of the specified type meets each tile in zero or two cells.
+Thus its parity vanishes on the span. The checks are independent, since
+their first pixels in rectangle raster order are distinct leading entries.
+To count them, let $u_p$ and $v_p$ be the numbers of internal horizontal and
+vertical adjacent pairs starting at parity $p$, respectively. Then
+$b_p=(w-u_p)(h-v_p)$ since each whole pair saves one tile interval.
+Using $u_0+u_1=w-1$ and $v_0+v_1=h-1$ gives
+$wh-D=u_0v_1+u_1v_0$, exactly the number of checks.
+\end{proof}
+
+\begin{thm}[Finite-time dimension]\label{thm:rank}
+Allow any subset of exterior edits at ages $1,\ldots,T$. Let $p_i$ be the
+phase at backwards step $i$, with $p_0$ the final forward phase.
+For $0\le i<T$ put $r_i=\min(i,T-1-i)$ and let $c_i$ count phase-$p_i$
+tiles wholly contained in $F$ after deleting $r_i$ rows and columns from
+each edge. Empty insets contribute zero. For $T\ge2$, put
+$j=\lfloor(T-1)/2\rfloor$. The dimension of attainable masks is
+\begin{equation}\label{eq:rank}
+ D_T=D-\max(0,c_j+c_{j+1}-1).
+\end{equation}
+At $T=0$ it is zero. At $T=1$ it is the number of phase-$p_0$ tiles
+straddling the boundary of $F$. For $T\ge\min(w,h)+2$ the attainable
+masks are exactly $\tile(F)$.
+\end{thm}
+
+The alignment affects the rank. A $4\times4$ rectangle with equal corner parities
+has $4+9-1=12$ degrees of freedom. Offsetting it by one cell along just
+one axis changes the count to $6+6-1=11$. The readout in
+Section~\ref{sec:four} has the first alignment.
+
+Once the full span is attainable, a readout $A\subseteq F$ need not be a
+rectangle. Keep only the edges for $A$ and their incident vertices. The
+kernel now consists of assignments constant on each connected component.
+Thus the projected dimension is the number of remaining vertices minus
+the number of components, even for a disconnected or empty readout.
+
+The time bound for ages $1,\ldots,T$ can be sharp. Take $N=10$ and a $4\times8$ rectangle at
+the origin. With final phase zero the dimensions at $T=0,\ldots,6$ are
+$0,0,12,12,20,20,22$. With phase one they are $0,12,12,20,20,22,22$.
+
+\newpage
+\sub{Proof of Theorem \ref{thm:rank}}
+An external edit never enters the rectangle directly. Each subsequent layer
+adds a sum of whole tiles, so the observed change lies in $\tile(F)$.
+The assertions for zero and one layer follow at once, since a boundary
+tile can receive any parity from its exterior cells independently.
+
+\emph{Invisible tests.}
+Pair masks with binary test vectors by the standard dot product. Extend a
+test $v_0$ by zero off $F$. Pull it back through the layers to obtain
+$v_{i+1}=B_{p_i}v_i$, where $B_p$ is the full phase operator. Symmetry
+of \eqref{eq:gate} means the coefficient of an edit at age $i$ and site
+$s$ is $v_i(s)$. A test annihilates all allowed edits exactly when
+$v_0,\ldots,v_T$ are supported in $F$.
+
+Let $q_i$ record tile sums of $v_i$ at origins of phase $p_i$, with zeros
+elsewhere. Toggling a whole tile leaves its parity unchanged, so these are
+also the same tile sums of $v_{i+1}$. Define the operator $H$ by summing
+over the four diagonal unit neighbours. Each intervening tile contributes
+one cell to each such neighbour. Hence
+\begin{equation}\label{eq:rec}
+   q_{i+1}=q_{i-1}+Hq_i,\qquad 1\le i\le T-2 .
+\end{equation}
+
+\emph{Removing the boundary.}
+For an invisible test, $q_i$ can be nonzero only on whole tiles in $F$,
+since $v_i+v_{i+1}$ toggles entire disjoint tiles. Inductively, for
+$s\le i\le T-1-s$ a nonzero tile must lie in the $s$-cell inset. To
+advance the induction, take a time strictly between these two endpoints.
+If a tile column starts at the left boundary of this inset, inspect the
+opposite-phase column one cell further left. At both adjacent times it
+vanishes. The other supplying column two cells further left also vanishes.
+Equation~\eqref{eq:rec} therefore equates each pair of successive tile
+values along the candidate column. The column is constant around the
+torus, and it contains a zero because the rectangle leaves spare rows.
+Thus the entire column vanishes. The other three edges follow by reflection
+and interchange of axes. An edge on which no tile starts or ends as
+required needs no removal. The two-cell gap prevents the next periodic copy
+from supplying the missing column or row.
+
+\emph{Sufficiency and dimension.}
+At time $j+1$ the two families of tile sums of $v_{j+1}$ are $q_j,q_{j+1}$.
+The incidence map from edge bits to vertex sums is the transpose of the
+map in Lemma~\ref{lem:checks}. Its image is the codimension-one subspace
+with equal totals in both phases. Hence every such pair supported on the
+two prescribed insets is realised by a field supported on $F$.
+
+Propagate the pair in both directions using \eqref{eq:rec}. For even $T$
+the middle insets coincide. For odd $T$ the tile sums one step left of the
+centre have the same allowed inset as those one step right. Thereafter
+insets shrink by one layer of padding per step outwards. Since $H$ enlarges
+support by at most one cell on each edge, all these requirements hold.
+Reconstructing the fields forward and backward adds only tiles inside
+$F$. The middle field thus yields an invisible test, uniquely by
+invertibility. Its freedom is $wh-D$ in the kernel and
+$\max(0,c_j+c_{j+1}-1)$ in the pair. Subtracting from $wh$ proves
+\eqref{eq:rank}. At the stated threshold neither middle inset admits a
+whole tile, proving saturation. \hfill\qedsymbol
+
+\newpage
+\sect{From tile parities to a single impulse}\label{sec:wave}
+Two consequences of the rank proof will be useful. Projecting the saturated
+space on $F$ to a smaller rectangle $R\subseteq F$ yields exactly
+$\tile(R)$, since restriction takes each tile indicator to its restriction
+on $R$. Also, $T+1$ consecutive allowed ages beginning at any positive age
+suffice when $T\ge\min(w,h)+2$. Start the invisible-test argument at the
+youngest allowed age. The vanishing middle pair forces both phases to fix
+the test there. Reversing the preceding layers then gives the same
+test at the deadline. These facts describe the span of the control
+matrix. We next compute its individual columns.
+
+\sub{Solving the forward recurrence}
+Now follow a single impulse at $s$ through $t$ layers. Use $q_j$ for
+the forward tile sums immediately before layer $j$, with the first layer
+indexed by zero. Put $\symbf{1}=(1,1)$ and
+$i=(s-t\symbf{1})\bmod 2$ componentwise. Initially $q_0$ is a unit
+impulse at $s-i$, and $q_{-1}$ is a unit impulse at
+$s-(\symbf{1}-i)$, the sum field in the other phase on the initial
+board. The same recurrence \eqref{eq:rec} holds from $j=0$ onwards.
+
+\begin{center}
+\paritypanel{\otherphase}{$q_{-1}$}\hfill
+\paritypanel{\initialphase}{$q_0$}\hfill
+\paritypanel{\afterone}{$q_1$}\hfill
+\paritypanel{\aftertwo}{$q_2$}
+\end{center}
+\captext{Figure 3.}{Tile origins with odd parity for an impulse at the
+outlined site, starting in phase zero. The first two panels use the same
+initial board. Of the four diagonal neighbours of $q_0$, the upper left
+one cancels against $q_{-1}$, leaving three origins in $q_1$.}
+
+Work in the commutative algebra of periodic shifts over $\FF$. Define
+$F_0=0$, $F_1=1$, $F_{j+1}=HF_j+F_{j-1}$ and $A_t=\sum_{j=1}^t F_j$,
+where $1$ denotes the identity. Induction and summation give
+\begin{align}
+ q_j&=F_{j+1}q_0+F_jq_{-1},\nonumber\\
+ \sum_{j=0}^{t-1}q_j&=A_tq_0+(A_t+F_t)q_{-1}.\label{eq:sum}
+\end{align}
+The board change is the initial impulse plus this sum distributed over
+the four cells per origin. When the impulse lies outside the readout,
+only the distributed sum contributes to the mask.
+
+\begin{lemma}[Doubling]\label{lem:double}
+In characteristic two the operators satisfy
+\begin{equation}\label{eq:double}
+\begin{aligned}
+ F_{2t}&=HF_t^2, & F_{2t+1}&=F_t^2+F_{t+1}^2,\\
+ A_{2t}&=HA_t^2+F_t^2, & A_{2t+1}&=HA_t^2+F_{t+1}^2 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Induction on $v\ge1$ gives
+$F_{u+v}=F_{u+1}F_v+F_uF_{v-1}$. Set $u=t$ and $v=t,t+1$
+and use $F_{t+1}+F_{t-1}=HF_t$ when $t\ge1$. The zero case is direct.
+Even terms in the sum for $A_{2t}$ contribute $H A_t^2$ by additivity
+of squaring. Odd terms telescope to $F_t^2$. Add $F_{2t+1}$ for the last
+identity.
+\end{proof}
+
+Here squaring composes shift operators.
+Over the binary field all cross terms cancel, so this doubles each spatial
+exponent. The resulting relation between different torus sizes is what
+makes a finite computation possible.
+
+
+\newpage
+\sect{A finite description across board sizes}
+\begin{lemma}[Return time]\label{lem:period}
+For a power of two $N\ge4$, every board returns after $N$ layers in
+either initial phase. The least period may be smaller.
+\end{lemma}
+\begin{proof}
+Let $X,Y$ be unit shifts. Then $H=(X+X^{-1})(Y+Y^{-1})$ and
+$H^{N/2}=0$, since $X^{N/2}=X^{-N/2}$. Repeated doubling gives
+$F_N=H^{N-1}=0$. Before reduction on the torus the least power of $H$
+in $A_N$ is $N/2-1$. Indeed $A_2=1+H$, and at a doubling from dyadic
+$t\ge2$ the least exponents in $HA_t^2$ and $F_t^2$ are $t-1$ and
+$2t-2$, respectively. Only $H^{N/2-1}$ survives reduction.
+
+The expansion of $(X+X^{-1})^{N/2-1}$ contains each odd shift exactly
+once. This follows by factoring it into the product of
+$X^{2^j}+X^{-2^j}$ over $2^j<N/2$. The same holds vertically. Distributing
+$A_N$ over a tile therefore gives the all-ones board. For a single impulse,
+the two translated copies in \eqref{eq:sum} cancel. Linearity finishes
+the proof.
+\end{proof}
+Because the phase also returns, $0\le t<N$ covers all ages, with $t=0$
+representing age $N$. This convention is used throughout the enumeration.
+
+\sub{Eight refinements per window}
+Evaluate the three operator kernels on a unit impulse at zero, storing the
+triple $(a,f,g)=(A_t,F_t,F_{t+1})$ at each site. Squaring a kernel on side
+$2n$ places its side-$n$ version at the even-even sites and zero elsewhere.
+Indeed $2u\equiv2v\pmod{2n}$ exactly when $u\equiv v\pmod n$. This applies
+to the formal polynomials before periodic reduction.
+
+At even-even coordinates take the parent triple at the half-coordinate.
+At odd-odd coordinates use the XOR of the four surrounding parent triples.
+Substituting in \eqref{eq:double} gives the entire update table.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Fine site & Age $2t$ & Age $2t+1$\\
+\midrule
+Even, even & $(f,0,f+g)$ & $(g,f+g,0)$\\
+Odd, odd & $(a,f,0)$ & $(a,0,g)$\\
+Mixed parity & $(0,0,0)$ & $(0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $x=-s-\symbf{1}$ and $i=(\symbf{1}+x+t\symbf{1})\bmod 2$.
+By \eqref{eq:sum}, the change at a readout pixel $p$ is
+\begin{equation}\label{eq:read}
+ \sum_{c\in\{0,1\}^2}
+ \big[A_t(x+p+c+i)+(A_t+F_t)(x+p+c+\symbf{1}-i)\big].
+\end{equation}
+Here $c$ enumerates the four origins in reverse order. The required window
+has size $(w+2)\times(h+2)$ because the extra offsets range from zero to
+two. Each refinement replaces $(x,t)$ by $(2x+d,2t+e)$, with two free
+spatial bits $d$ and one free time bit $e$. The last three bits determine
+$i$. Thus all pixels of a mask must use the same three digits.
+
+\newpage
+\sect{The exact sixteen-pixel census}\label{sec:four}
+\begin{thm}\label{thm:four}
+For $R=[-2,2)^2$ and $N=64\cdot 2^k$ with $k\ge0$, the two one-edit sets
+are the same fixed set of 1,147 masks, including zero. Their pairwise XOR
+set equals $\tile(R)$, of size 4,096. Every such mask occurs in a single
+history with at most two edits. Some masks require both.
+\end{thm}
+\begin{proof}
+Begin with the constant triple $(0,0,1)$ on side one. For a $2\times2$
+readout the window $[-1,2]^2$ suffices to compute each of its eight
+successors. The first two digit triples give all $4^3$ choices of centre
+and age on side four. Interpret the leading spatial bits as signs. A source
+is distant exactly when the first two spatial digit pairs differ. It lies
+inside the coarse readout exactly when all spatial pairs so far coincide.
+
+Record every applicable tag per window. Distance and exteriority persist.
+A constant prefix retains its spatial pair until it changes, when it becomes
+exterior. Equal tagged windows admit identical continuations, so duplicate
+entries can be discarded.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Coarse side & Distant & Exterior & Constant tags & All windows & Fixed\\
+\midrule
+4   &48 &48 &16 &64 &No\\
+8   &161 &229 &32 &261 &No\\
+16  &437 &777 &32 &809 &No\\
+32  &961 &1,369 &32 &1,401 &No\\
+64  &1,369 &1,417 &32 &1,449 &No\\
+128 &1,417 &1,417 &32 &1,449 &Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 1.}{A fixed row means exact equality of the complete tagged set with the next row. The two source classes overlap. The final row was compared with side 256.}
+
+The complete tagged sets at sides 128 and 256 agree. Determinism gives the same set
+at every further doubling. A final refinement gives the $6\times6$ window
+for \eqref{eq:read}. Halving $[-2,2)$ gives $[-1,1)$, so final exteriority
+agrees with the parent's. For $N=8,16,32$ the exterior counts are 129,
+607 and 1,027. On sides 64, 128 and 256 both complete lists coincide.
+The fixed point therefore applies from side 64.
+
+Among all $2^{16}$ words, the pairwise XORs of this list are exactly those
+passing the four checks of Lemma~\ref{lem:checks}. Two distinct events
+realise their XOR by linearity. Equal events cancel. Zero permits fewer
+edits, and $1147<4096$ proves necessity in the worst case.
+\end{proof}
+\begin{center}
+\atlas{\sideeight}{$8\mapsto129$}\hfill
+\atlas{\sidesixteen}{$16\mapsto441$}\hfill
+\atlas{\sidethirtytwo}{$32\mapsto1{,}011$}\hfill
+\atlas{\sidesixtyfour}{$64\mapsto1{,}147$}
+\end{center}
+\captext{Figure 4.}{One distant edit. Each panel gives the board side and number
+of masks. Of the twelve free pixels in raster order, the first six index
+the rows and the rest index the columns. Each dark point is a reachable
+mask. The four omitted pixels are the bottom right corners of the parity
+checks and can be recovered in raster order.}
+
+\newpage
+\sect{Replacing a nearby flip by a distant one}\label{sec:uniform}
+\begin{thm}\label{thm:all}
+Let $L$ be the least power of two at least $\max(2,w/2,h/2)$.
+For every dyadic $N\ge128L$, $\extset_N(R)=\farset_N(R)$ and the common
+set is independent of $N$. It contains at most $1417L^3$ masks.
+\end{thm}
+\begin{proof}
+\emph{Reduction.}
+A sufficient parent width for $w$ is $w'=2\lceil w/4\rceil$. For a fine
+offset $-\lfloor w/2\rfloor\le u\le\lceil w/2\rceil+1$ and digit
+$d\in\{0,1\}$, the floor and ceiling of $(u+d)/2$ belong to
+$[-w'/2,w'/2+1]$. Also, if a reflected coordinate is inside
+$[-\lceil w/2\rceil,\lfloor w/2\rfloor)$, its floor half is inside
+$[-w'/2,w'/2)$. Exterior tags therefore persist. For inside tags retain
+the precise position until it leaves. The same reasoning holds vertically.
+After $j\ge1$ reductions the width is $2\lceil w/2^{j+1}\rceil$, so
+$\log_2 L$ reductions give a $2\times2$ readout on side $N/L\ge128$.
+
+Table 1 now gives fixed input sets for the remaining refinements.
+Every distant window has at most $8^{\log_2 L}=L^3$ descendants.
+This proves stabilisation of each set separately and bounds the distant set.
+A coarse exterior window also has a distant representative, so appending
+the same low digits covers that case.
+
+\emph{Exceptional sources.}
+A remaining exterior source has both coordinates in $[-L,L)$. Exchange
+axes or reflect by $u\mapsto-u-1$ so that every readout pixel is strictly
+left of the source. These operations preserve both tilings and distance.
+They can reflect the readout too, which stays inside $[-L,L)^2$.
+Set $E=2L$ and $n=N/E\ge64$. The arguments sampled in \eqref{eq:read}
+have form $p-s+i-c$ or $p-s+(\symbf{1}-i)-c$ and hence lie in
+$[-E,0]\times[-E,E]$. Matching all these values requires just the
+coarse offsets $[-1,0]\times[-1,1]$. After $r$ doublings agreement holds
+on $[-2^r,0]\times[-2^r,2^r]$, since the floor and ceiling halves lie
+in the preceding rectangle.
+
+\emph{A simultaneous match.}
+On side $n$, compare all origin windows with those centred at $d$ satisfying
+$3n/8\le d_x<5n/8$ in unsigned coordinates. The latter have leading
+horizontal bits 011 or 100. Vertical and time bits are free. Restrict each
+window to the six offsets above. At depths $\log_2 n=5,6,7,8$ the numbers
+of missing origin restrictions are $2,0,0,0$. At depth eight both full
+window sets separately equal their successors. This finite check gives
+one matching window for the whole rectangle at every required depth.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Coarse side $n$ & 16 & 32 & 64 & 128 & 256\\
+\midrule
+Origin windows & 8 & 8 & 8 & 8 & 8\\
+Shifted windows & 117 & 341 & 889 & 1,369 & 1,417\\
+Missing restrictions & 5 & 2 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take the age of the matching window as the high part of the new age.
+Copy the low $\log_2 E$ bits of the original age, using a full period for
+residue zero. Choose source $s'=s-Ed$. This even shift preserves $i$.
+The matched values give the same mask, and
+$3N/8\le Ed_x<5N/8$ with $-L\le s_x<L$ puts $s'$ outside the central
+half-width square. Undo the symmetries. The reverse inclusion follows
+from $R\subseteq[-N/4,N/4)^2$.
+\end{proof}
+
+
+\newpage
+\sect{How many edits are needed?}\label{sec:scale}
+For fixed $R$, call the smallest dyadic side from which a set stays constant
+its \emph{onset}, considering $N\ge4L$. Compute the full sets on each
+doubling from $4L$ through $128L$ and compare each with the final one.
+Theorem~\ref{thm:all} justifies stopping there. Let $M$ denote the number
+of masks in the eventual set. Table 2 combines the calculated values with
+the dimension $D$ from Theorem~\ref{thm:rank}, applied first to the
+central forbidden square and then projected onto $R$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Readout & $M$ & Distant onset & Exterior onset & $D$ & Worst budget\\
+\midrule
+$4\times4$ &1,147&64&64&12&2\\
+$4\times5$ &1,994&128&64&14&2\\
+$5\times5$ &3,290&128&128&17&2\\
+$5\times6$ &4,836&128&128&20&3\\
+$6\times6$ &6,761&128&128&24&3\\
+$8\times8$ &17,237&128&128&40&$\ge4$\\
+$16\times16$ &160,929&256&256&144&$\ge10$\\
+$32\times32$ &1,374,257&512&512&544&$\ge33$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 2.}{Full-set comparisons for centred readouts. A budget is the largest minimum number of edits among the $2^D$ attainable masks. The last three entries are lower bounds.}
+
+\sub{Exact budgets through dimension 24}
+Start from the zero mask and repeatedly take the XOR sumset with the
+one-edit set, which contains zero. An integer Walsh--Hadamard transform
+counts representations after projection onto independent pivot coordinates.
+After each convolution replace positive counts by one. For transform length
+$m=2^D$, the sum of absolute spectral products is at most $m^2$ by
+Cauchy--Schwarz and Parseval, so signed 64-bit arithmetic suffices here.
+A separate check uses the free pixel coordinates of Lemma~\ref{lem:checks},
+marks every pair directly and seeks a pair plus one edit for each missing
+word. On $5\times6$, two edits reach 1,040,063 masks, leaving 8,513 that
+need three. On $6\times6$ the corresponding numbers are 8,182,741 and
+8,594,475.
+
+\sub{A counting obstruction for large squares}
+Repeated masks cancel in pairs. The number of outcomes with at most $k$
+edits is bounded by
+\begin{equation}\label{eq:ball}
+     V(M-1,k)=\sum_{j=0}^{k}\binom{M-1}{j}.
+\end{equation}
+For $32\times32$, $V(1374256,32)/2^{544}<0.00173$. At 33 edits this ratio exceeds one, so the counting argument gives no upper bound on the required budget.
+For a square of side $s$, the dimension is $s^2/2+O(s)$ and
+$M=O(s^3)$. Even counting ordered edit choices gives a lower bound of
+order $s^2/\log s$ on the worst budget. We can strengthen this for almost all attainable masks.
+
+\newpage
+\begin{cor}\label{cor:almost}
+Fix integers $0\le p<q$ and put $r=\lfloor\log_2 s\rfloor$,
+$d=1+\lfloor\log_2(32q\cdot1417)\rfloor$.
+In the stable regime of Theorem~\ref{thm:all}, for
+$s\ge\max(8q,2^{4qd})$ the fraction of attainable square masks
+obtainable with at most $p s^2/(2qr)$ edits is at most
+$2^{-\lfloor s^2/(8q)\rfloor}$. In particular, for any $0<\varepsilon<1$
+the fraction reachable with $(1-\varepsilon)s^2/(2\log_2 s)$ edits or fewer
+tends to zero.
+\end{cor}
+\begin{proof}
+Put $C=1417$, $m=M-1$, $a=\lfloor s^2/(8q)\rfloor$ and
+$B=2^{r+d}$. Since $L\le s$, we have $m\le Cs^3$.
+For $n=8qCs$ we have $2n\le B$ and $m\le n(a+1)$.
+Induction on $j\le n$ gives $(B-j)(B+1)^j\le B^{j+1}$.
+Thus $(1+1/B)^n\le2$. Weighting the binomial sum at $1/B$ yields
+\[
+ V(m,k)\le B^k(1+1/B)^m\le 2^{(r+d)k+a+1}.
+\]
+For the specified budget, $rk\le s^2/2-s^2/(2q)$ and
+$dk\le s^2/(8q)$ since $4qd\le r$. Hence $(r+d)k+2a+1\le s^2/2\le D$.
+Dividing by $2^D$ gives the bound. For the last assertion take a rational
+$p/q$ strictly between $1-\varepsilon$ and $1$ and use $r\le\log_2 s$.
+\end{proof}
+The sufficient threshold is large. Even $p/q=1/2$ requires $s\ge2^{136}$
+in this estimate. Table 2 instead uses the measured $M$ directly.
+
+\sub{A concrete pair of impulses}
+For the two histories in Figure 1, choose sources $(17,16)$ and $(-18,16)$ in centred coordinates,
+at ages 18 and 21 respectively. Both are distant. The all-ones mask passes
+every local check but is absent from the one-edit set.
+\begin{center}
+\begin{tikzpicture}[x=0.52cm,y=0.52cm]
+\foreach \a/\c/\lab in {0/blue/0655,9/warm/F9AA,18/ink/FFFF}{
+ \begin{scope}[shift={(\a,0)}]
+ \foreach \i in {0,...,15}{
+   \pgfmathtruncatemacro{\x}{mod(\i,4)}
+   \pgfmathtruncatemacro{\y}{3-floor(\i/4)}
+   \pgfmathtruncatemacro{\sel}{(\i==5)||(\i==6)||(\i==9)||(\i==11)||(\i==13)||(\i==15)}
+   \ifnum\a=0 \ifnum\sel=1 \fill[\c] (\x,\y) rectangle ++(1,1);\fi\fi
+   \ifnum\a=9 \ifnum\sel=0 \fill[\c] (\x,\y) rectangle ++(1,1);\fi\fi
+   \ifnum\a=18 \fill[\c] (\x,\y) rectangle ++(1,1);\fi
+ }
+ \draw[line,thin,step=0.52cm] (0,0) grid (4,4);
+ \draw[ink] (0,0) rectangle (4,4);
+ \node[below,font=\small\ttfamily] at (2,-0.12) {\lab};
+ \end{scope}
+}
+\node[font=\Large] at (6.5,2) {$\oplus$};
+\node[font=\Large] at (15.5,2) {$=$};
+\end{tikzpicture}
+\end{center}
+\captext{Figure 5.}{Two distant impulses toggle complementary pixels. A filled cell denotes a change from the baseline. Hexadecimal words run from the top left, most significant bit first.}
+
+\sect{A nonlinear comparison}\label{sec:nonlinear}
+After applying $B$, XOR the AND of the northeast and southwest outputs
+into the northwest output. This extra operation is its own inverse because
+its two inputs remain unchanged. The composition is reversible. The
+background now matters, and the preceding superposition arguments no
+longer apply.
+
+On a side-64 torus, initialise the deadline board in unsigned raster order
+by $z\leftarrow(1664525z+1013904223)\bmod 2^{32}$, taking the high bit
+after each update. For each candidate age, invert the layers from the
+deadline, toggle a single distant cell, then evolve to the deadline again.
+The Apple ARM64 implementation evaluates 128 such histories per vector.
+Each vector bit represents a separate history at the same cell. We count
+distinct final pictures, which amounts to translating masks by the fixed
+unedited picture within each run.
+
+\newpage
+\sub{Coverage and its limits}
+For each of sixteen seeds 91001 through 91016, the first experiment tested
+all 3,072 sites at ages 33 through 384. The second extended seed 91001
+through age 6,176. Both endpoints are included. The two runs use 1,081,344
+and 18,874,368 site--age choices per seed, respectively.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Readout & Short run mean & Extended seed 91001 & Possible pictures\\
+\midrule
+$4\times4$ &65,536.00&65,536&$2^{16}$\\
+$4\times5$ &674,155.56&1,048,576&$2^{20}$\\
+$5\times5$ &1,062,975.50&14,433,344&$2^{25}$\\
+$6\times6$ &1,080,355.81&18,870,778&$2^{36}$\\
+$8\times8$ &1,081,054.38&18,874,023&$2^{64}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 3.}{Distinct final pictures under the nonlinear gate. Only the first numerical column averages over seeds.}
+
+At age 5,849 the cumulative $4\times5$ search lacked one picture.
+At age 5,850, site $(9,0)$ in unsigned memory coordinates produced
+\id{F9FD1}. A separate vectorised C implementation agreed with the
+assembly implementation on the first successful edit for every one of
+the $2^{20}$ pictures. For the same board size and readout, the linear
+rule gives 1,988 single-edit outcomes across all ages. The stable value
+1,994 in Table 2 applies from side 128.
+
+This example establishes full coverage for one history in the stated interval. The frequency of such histories across backgrounds remains unknown. Both the choice of site and the choice of age carry information.
+
+\sect{Verification in Lean}\label{sec:trust}
+The finite calculation is small enough to check without trusting the
+program that proposes its answers. We used Lean 4.37.1 with its standard
+library. The kernel checks every entry in a table of 1,458 windows, including
+the starting state and intermediate windows needed to enter the stable
+set. This is a larger collection than the 1,449 windows in the last row
+of Table 1.
+
+\sub{What the table certifies}
+Index the proposed words by $0\le i<1458$, writing $v_i$ for the decoded
+window. The data specify an index $e(i,d)$ and a sixteen-bit readout
+$m(i,d)$ for each digit triple $d$. For all 11,664 pairs, the checker proves
+\[
+ e(i,d)<1458,\qquad v_{e(i,d)}=\operatorname{expand}_2(v_i,d),
+ \qquad m(i,d)=\operatorname{read}_4(v_i,d).
+\]
+It also checks strict ordering of the words and the index of the initial
+window. The two functions on the right are evaluated from the local rule.
+The numerical data carry no assumption that a state is reachable. Starting
+from the root, the proof takes exact images of the current index set and
+checks each proposed next set, retaining all source tags.
+
+\newpage
+\sub{From code to theorems}
+For a set of indices $S$ stored as a binary integer, an output bit $j$ of
+the union of rows is set if and only if some $i\in S$ contributes that bit.
+Applying this equivalence twice, first to the set of parents and then to
+their eight children, proves completeness as well as soundness of the
+calculation. The same argument applies to the restricted digit prefixes
+in Theorem~\ref{thm:all}. A separate calculation on side 64 propagates
+sixteen test vectors backwards. The proof compares the sorted list of masks
+with the forward calculation entry for entry.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.39\linewidth}p{.56\linewidth}@{}}
+\toprule
+Lean declaration & Statement\\
+\midrule
+\id{Wave.period} & Return after $N$ steps for periodic Boolean fields in either starting phase.\\
+\id{Geometry.good\_levels} & Every tag has a real centre and age, and every admissible pair has a representative.\\
+\id{Table.checked} & Each proposed transition and readout agrees with its defining arithmetic.\\
+\id{GeneralFour.main} & The one- and two-edit catalogues describe actual histories, including simultaneous edits.\\
+\id{General.all\_rectangles} & One fixed list serves both source regions, all positive ages and every dyadic side above the threshold.\\
+\id{Rank.finite\_rank} & The exterior edit map has exactly $2^{D_T}$ distinct outputs at each horizon.\\
+\id{Rank.prescribed\_parities} & Prescribed tile sums are realisable precisely when the two phase totals agree.\\
+\id{Rank.subset\_count} & The saturated count for a partial readout depends on the number of incident tiles and components.\\
+\id{Asymptotic.history\_tail} & The exponential bound in Corollary~\ref{cor:almost} holds for actual edit histories under either source restriction.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 4.}{Selected declarations in the \id{OneBit} namespace. The proof files and the complete dependency report accompany the manuscript.}
+
+The implementation of Theorem~\ref{thm:rank} counts without constructing
+a matrix of interventions. For a binary subspace $U$ of an ambient space
+$V$, sum $(-1)^{\langle u,v\rangle}$ over $U\times V$ in both orders.
+Pairing opposite terms gives $|U|\,|U^\perp|=|V|$. Reversibility transports
+the invisible tests to the middle time. Their annihilator there is the
+span of precisely those touching tiles whose parity the inset conditions
+force to zero. Any proper subset of the touching tiles is independent by
+connectedness, giving the same count as \eqref{eq:rank}.
+
+The last row of Table 4 gives the integer inequality with $p,q,r,d$ as in
+Corollary~\ref{cor:almost}. It counts distinct outcomes, so two histories
+with the same readout contribute once. The passage to real $\varepsilon$
+in the final sentence of the proof is a separate elementary inference.
+
+The audited proof terms depend only on propositional extensionality, classical
+choice and quotient soundness, or a subset of these. Lean's kernel replays
+the declarations. Neither the native compiler's evaluation of a proposition
+nor the output of the numerical experiments is accepted as a proof.
+The onsets and exact budgets in Table 2 beyond $4\times4$, and the nonlinear
+observations in Table 3, remain computational results.
+
+\newpage
+\sect{A second calculation and open questions}
+We checked the sixteen-pixel census by a second method that reads the
+digits in the opposite order. This calculation starts with one test per
+observed cell and follows the transposed layers. It groups the board into
+even-origin blocks. A vector of four Laurent polynomials records the four
+corner fields, with $x,y$ denoting shifts by a \emph{block} on each axis.
+
+Write $M^*$ for transposition together with inversion of $x$ and $y$.
+The two layer operators are $I+U$ and $I+V$, where
+\[
+  U=uu^*,\qquad V=vv^*,\qquad
+  u=(1,1,1,1)^\top,\qquad v=(1,x^{-1},y^{-1},x^{-1}y^{-1})^\top .
+\]
+This convention records the shifted tile by the blocks containing its
+corners. In the binary field $U^2=V^2=0$, $UVU=HU$ and $VUV=HV$,
+where $H=(x+x^{-1})(y+y^{-1})$ now acts in block units.
+If $T$ is the two-layer update in either order, then
+$T+T^{-1}=UV+VU$. Since $UV+VU+HI$ annihilates both $U$ and $V$
+on its right, $(T^2+HT+I)(T+I)=0$.
+
+\sub{Extracting coefficients}
+Fix one age parity. Let $g$ denote the initial field after zero or one
+layers as appropriate. The polynomial identity gives
+\[
+ \sum_{t\ge0} T^t g\,z^t =
+ \frac{g+\big(T+(1+H)I\big)g\,z+T^{-1}g\,z^2}
+      {(1+z)(1+Hz+z^2)} .
+\]
+Write $P$ and $Q$ for the numerator and denominator. For
+$d\in\{0,1\}^3$, let $\Lambda_d$ select the terms whose spatial and time
+exponents have parity $d$, subtract $d$ and halve the exponents.
+Since $Q(x,y,z)^2=Q(x^2,y^2,z^2)$, the next series is
+$\Lambda_d(P/Q)=\Lambda_d(PQ)/Q$. This is the digit extraction used in
+finite-field rational series \cite{cartier}. Each step adds at most one
+to the magnitude of either spatial exponent before halving. The time
+degree of the numerator stays at most two.
+
+After $\log_2(N/2)$ steps, evaluating at $z=0$ selects one time.
+Setting $x=y=1$ folds all spatial representatives of the selected block
+on the torus. The two leading spatial digits determine distance, while
+an all-zero or all-one prefix in each coordinate detects the central
+four blocks. For each dyadic side from 8 through 256 this calculation
+and the forward windows give identical mask lists for both regions.
+The implementations were developed within the same project. Independent
+external replication would be valuable.
+
+\sub{What remains open}
+Is the cubic bound optimal for centred squares? Selecting a basis gives
+an $O(s^2)$ upper bound on the worst edit budget. Corollary~\ref{cor:almost}
+leaves a logarithmic gap. A constructive schedule using $O(s^2/\log s)$
+edits would close it. A separate question is whether the two source
+regions give equal one-edit sets on any infinite family of non-dyadic
+tori. The rank argument extends to all even sides, but the halving argument
+uses the dyadic return time.
+
+\newpage
+\sect{Reproducibility}
+The package includes the Lean sources, numerical tables, figure data and
+two independent implementations of the linear census. Starting in the
+project directory, the following commands reproduce the checks.
+\begin{center}\small
+\begin{tabular}{@{}lp{.72\linewidth}@{}}
+\toprule
+Command & Purpose\\
+\midrule
+\id{make proofs} & Build the formal development, check axiom dependencies, replay proof objects and test rejection of altered table entries.\\
+\id{make verify} & Repeat the small censuses, cross-check the edit budgets and compare the recorded nonlinear results.\\
+\id{make audit} & Check coefficient extraction and rectangle projections, then verify all $2^{20}$ first witnesses in the extended run.\\
+\id{make stretch} & Recompute the $32\times32$ row of Table 2.\\
+\id{make paper} & Typeset this manuscript with Tectonic.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The experiments ran on an Apple M5 Pro with Apple Clang, Python 3 and
+the ARM64 vector instructions used by the search. The proof development
+requires no Apple-specific instructions. The files in \id{results/}
+include the separate distant and exterior onsets, cumulative edit counts
+and per-seed observations. The table generator and rendering scripts are
+included for inspection.
+
+\sub{Authorship and status}
+The author used AI assistance in developing the arguments, writing code
+and preparing the text. The results have not undergone external peer review.
+
+\begingroup\small
+\begin{thebibliography}{10}\raggedright
+\setlength{\itemsep}{1.5pt}
+\bibitem{margolus} N. Margolus.
+\href{https://doi.org/10.1016/0167-2789(84)90252-5}{Physics-like models of computation}.
+\emph{Physica D} \textbf{10} (1984), 81--95.
+\bibitem{boundary} F. Bagnoli, S. El Yacoubi and R. Rechtman.
+Toward a boundary regional control problem for Boolean cellular automata.
+\arx{1606.05122}, 2016.
+\bibitem{graph} S. Dridi, S. El Yacoubi, F. Bagnoli and A. Fontaine.
+A graph theory approach for regional controllability of Boolean cellular
+automata. \arx{1904.07735}, 2019.
+\bibitem{control} F. Bagnoli, S. Dridi, B. Sellami, A. Mouakher and S. El Yacoubi.
+General control of linear cellular automata. \arx{2604.10076}, 2026.
+\bibitem{fractal} J. G\"utschow, V. Nesme and R. F. Werner.
+The fractal structure of cellular automata on Abelian groups.
+\arx{1011.0313}, 2010.
+\bibitem{nesme} V. Nesme.
+Automaticity of spacetime diagrams generated by cellular automata on
+commutative monoids. \arx{2207.13062}, 2022, revised 2026.
+\bibitem{auto} E. Rowland and R. Yassawi.
+Automaticity and invariant measures of linear cellular automata.
+\arx{1811.01256}, 2018.
+\bibitem{cartier} E. Rowland and R. Yassawi.
+Automatic congruences for diagonals of rational functions.
+\arx{1310.8635}, 2013.
+\bibitem{garbe} K. Garbe.
+Patterns in the coefficients of powers of polynomials over a finite field.
+\arx{1304.4635}, 2013.
+\bibitem{stone} B. Stone.
+Line complexity asymptotics of polynomial cellular automata.
+\arx{1604.02753}, 2016.
+\end{thebibliography}
+\endgroup
+\end{document}
