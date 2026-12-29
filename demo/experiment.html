@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When two flips become one · One Bit</title>
+<style>
+:root{color-scheme:dark;--page:#0e1214;--panel:#141a1c;--line:#2e373a;--ink:#f1f6f3;--muted:#a4b3b5;--mint:#86f7cb;--amber:#ffc072;--mono:ui-monospace,'SFMono-Regular',Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(100%,850px);margin:0 auto;padding:0 24px 24px}
+header,.legend,.controls,.status,.brand,.legend span,a,.ticks,button{display:flex;align-items:center}
+header{justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:670;letter-spacing:-.8px;gap:11px}
+a{color:var(--mint);font-weight:500;gap:7px;min-height:44px;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(30px,5vw,44px);font-weight:580;letter-spacing:-.045em;line-height:1.07;text-wrap:balance;margin:24px 0 12px}
+p{margin:0;color:var(--muted);max-width:74ch;text-wrap:pretty}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,42px);padding:20px 0 14px}
+figure{margin:0;min-width:0}
+figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:9px}
+figcaption strong{font-size:17px;font-weight:530}
+figcaption span,.counter,.ticks button,small{font:13px/1.45 var(--mono);color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:min(100%,max(235px,calc(100svh - 460px)));aspect-ratio:1;margin:auto;gap:clamp(3px,.58vw,5px);padding:clamp(7px,1.5vw,12px);background:#090e10;box-shadow:0 0 0 1px var(--line);border-radius:12px}
+.board i{border-radius:8%;background:#222d30;position:relative}
+.board i.live{background:var(--mint)}
+.board i.changed::after{content:'';position:absolute;inset:9%;border-radius:50%;border:clamp(2px,.42vw,4px) solid var(--amber);background:#101617;box-shadow:0 0 0 1px #141a1c}
+.board i.live.changed::after{background:var(--mint)}
+.legend{justify-content:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.legend span{gap:7px}
+.legend i{width:11px;height:11px;background:var(--mint);border-radius:2px}
+.legend span+span i{background:none;border:2px solid var(--amber);border-radius:50%}
+.controls{gap:10px;margin:20px 0 12px}
+button{background:#1e2629;border:1px solid #374245;border-radius:8px;min-width:44px;height:44px;color:var(--ink);font:550 14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer;justify-content:center;gap:6px;touch-action:manipulation}
+button:hover{background:#2d393b;border-color:#798b8e}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#play{background:var(--mint);color:#05271b;border-color:transparent;min-width:98px}
+#play:hover{background:#c0ffe9}
+.ticks{flex:1;justify-content:space-between;gap:5px}
+.ticks button{flex:1;font-size:15px}
+.ticks button[aria-pressed=true]{color:var(--ink);background:#254037;border-color:var(--mint);font-weight:650}
+#counter{font:14px/1.45 var(--mono);color:var(--muted);padding:0 7px}
+.status{gap:12px 24px;padding:16px 0;border-block:1px solid var(--line);justify-content:space-between}
+#count{color:var(--amber);font-size:18px;letter-spacing:-.4px;flex:none;font-weight:550}
+#count.same{color:var(--mint)}
+#caption{font-size:14px;max-width:55ch}
+footer{font-size:13px;color:var(--muted);margin:15px 0 0}
+@media(max-width:620px){
+  main{padding-inline:14px}
+  figcaption{flex-direction:column}
+  figcaption span{font-size:12px}
+  .status{display:block}
+  #caption{margin-top:4px}
+  .controls{flex-wrap:wrap;justify-content:space-between;gap:10px}
+  .ticks{flex-basis:100%;gap:3px}
+}
+@media(max-width:360px){
+  main{padding-inline:6px}
+  .ticks{gap:0}
+  .legend{gap:12px;font-size:12px}
+  figcaption strong{font-size:15px}
+  figcaption span{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28" fill="#86f7cb">
+    <path d="M0 0h8v8H0zM10 0h8v8h-8zM20 10h8v8h-8zM0 10h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8z"/>
+    <path fill="#ffc072" d="M20 0h8v8h-8z"/>
+  </svg>One Bit</div>
+  <a href="/"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20"><path d="M18 10H3m6-7-7 7 7 7"/></svg>Back to solver</a>
+</header>
+<h1>When two flips become one</h1>
+<p>Start with the same 8 × 8 world twice. Flip one cell now in the first copy and a different cell three ticks later in the second. Can both edits give exactly the same future?</p>
+<div class="boards">
+  <figure>
+    <figcaption><strong>Early flip</strong><span>(3, 2) · tick 0</span></figcaption>
+    <div id="early" class="board" role="img" aria-label="Early flip"></div>
+  </figure>
+  <figure>
+    <figcaption><strong>Late flip</strong><span>(3, 4) · tick 3</span></figcaption>
+    <div id="late" class="board" role="img" aria-label="Late flip"></div>
+  </figure>
+</div>
+<div class="legend"><span><i></i>Live cell</span><span><i></i>Differs from the unedited world</span></div>
+<div class="controls">
+  <button id="play" type="button"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path id="icon" fill="currentColor" d="M3 1L14 8 3 15Z"/></svg><span id="action">Play</span></button>
+  <span id="counter">Tick 0 / 6</span>
+  <div class="ticks" id="ticks" role="group" aria-label="Choose a tick"></div>
+</div>
+<div class="status" role="status">
+  <strong id="count"></strong>
+  <p id="caption"></p>
+</div>
+<footer>This example uses the full reversible rule. The solver uses a shorter rule. Coordinates start at (0, 0) in the top left. Each frame includes any flip made at that tick.</footer>
+</main>
+<script>
+'use strict';
+const rule = [0,3,1,15,7,11,9,12,8,5,2,4,10,14,13,6];
+function advance(board, phase) {
+  const next = new Uint8Array(64);
+  for(let y=phase; y<8; y+=2) for(let x=phase; x<8; x+=2) {
+    const a=8*y+x, b=8*y+((x+1)%8), c=(a+8)%64, d=(b+8)%64;
+    const value=rule[board[a]+2*board[b]+4*board[c]+8*board[d]];
+    next[a]=value&1;
+    next[b]=(value>>1)&1;
+    next[c]=(value>>2)&1;
+    next[d]=value>>3;
+  }
+  return next;
+}
+
+const historyFrames = [];
+let base = new Uint8Array(64);
+for (const [x,y] of [[1,3],[1,4],[1,5],[2,2],[2,4],[5,4]]) base[8*y+x]=1;
+let early=base.slice(), late=base.slice();
+for(let t=0; t<=6; t++) {
+  if(t===0) early[2*8+3]^=1;
+  if(t===3) late[4*8+3]^=1;
+  historyFrames.push({early,late,base});
+  early=advance(early,t%2);
+  late=advance(late,t%2);
+  base=advance(base,t%2);
+}
+
+const ui = id => document.getElementById(id);
+const notes = [
+  'The first flip changes a single cell. The second copy still follows the unedited world.',
+  'The effect splits across two cells. No single flip at this tick could reproduce both changes.',
+  'The two changes move down one row. The second copy is still unedited.',
+  'The early flip now affects only (3, 4). Flipping that cell in the second copy makes the boards identical.',
+  'The marks show how both copies differ from the unedited world. The two copies still agree.',
+  'The rule updates identical boards in exactly the same way.',
+  'From tick 3 onward, both edits give the same future. A search can keep either one.'
+];
+let tick=0, timer=null;
+const controls=historyFrames.map((_,t)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=t;
+  button.setAttribute('aria-label','Tick '+t);
+  button.onclick=()=>{pause();show(t)};
+  ui('ticks').append(button);
+  return button;
+});
+for(const id of ['early','late']) {
+  for(let i=0;i<64;i++) ui(id).append(document.createElement('i'));
+}
+function paint(id,board,reference) {
+  const differences=[];
+  const cells=ui(id).children;
+  board.forEach((value,i)=>{
+    const changed=value!==reference[i];
+    cells[i].classList.toggle('live',!!value);
+    cells[i].classList.toggle('changed',changed);
+    if(changed) differences.push('('+(i%8)+', '+Math.floor(i/8)+')');
+  });
+  const status=differences.length?'Changes at '+differences.join(', '):'Same as the unedited world';
+  ui(id).setAttribute('aria-label',id+' flip. '+status);
+}
+function show(t) {
+  tick=t;
+  const {early,late,base}=historyFrames[t];
+  paint('early',early,base);
+  paint('late',late,base);
+  const count=early.reduce((sum,value,i)=>sum+(value!==late[i]),0);
+  controls.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===t)));
+  ui('action').textContent=timer?'Pause':tick===6?'Replay':'Play';
+  ui('counter').textContent='Tick '+t+' / 6';
+  ui('count').classList.toggle('same',count===0);
+  ui('count').textContent=count===0?'All 64 cells match':count===1?'1 cell differs':count+' cells differ';
+  ui('caption').textContent=notes[t];
+}
+function pause() {
+  clearInterval(timer);
+  timer=null;
+  ui('icon').setAttribute('d','M3 1L14 8 3 15Z');
+}
+ui('play').onclick=()=>{
+  if(timer) {
+    pause();
+    show(tick);
+    return;
+  }
+  if(tick===6) tick=0;
+  ui('icon').setAttribute('d','M3 2h4v12H3zM9 2h4v12H9z');
+  timer=setInterval(()=>{
+    if(tick===5) pause();
+    show(tick+1);
+  },1450);
+  show(tick);
+};
+show(0);
+</script>
+</body>
+</html>
