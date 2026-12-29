@@ -1,0 +1,71 @@
+# local credentials and working notes
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.credentials.json
+/private/
+/scratch/
+
+# native and python builds
+/build/
+*.o
+*.dSYM/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# local tooling
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# browser checks
+/node_modules/
+/playwright-report/
+/test-results/
+/blob-report/
+
+# lean build products
+/formal/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+
+# keep the typeset manuscript and its source
+/paper/*.log
+/paper/*.aux
+/paper/*.out
+/paper/*.synctex.gz
+/paper/*.xdv
+/paper/*.fls
+/paper/*.fdb_latexmk
+
+# local pilot runs sit alongside the original measurement directory
+/archive/pilot/arm[0-9]*
+/archive/pilot/vec[0-9]*
+/archive/pilot/probe
+/archive/pilot/pruned
+/archive/pilot/vpruned
+/archive/pilot/verify_all
+/archive/pilot/triple
+/archive/pilot/short
+/archive/pilot/shortc
+/archive/pilot/longrun
+/archive/pilot/rule[0-3]
+/archive/pilot/rule[0-3].c
+/archive/pilot/*.log
+/archive/pilot/*.results
+/archive/pilot/*.fresh
+/archive/pilot/*.timing
+/archive/pilot/*.rules
