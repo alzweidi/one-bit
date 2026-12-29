@@ -4,9 +4,11 @@
 #include <cstdint>
 #include <cstdio>
 #include <stdexcept>
+#include <string_view>
 #include <vector>
 
 using Plane = std::vector<std::uint32_t>;
+using Catalogue = std::vector<unsigned char>;
 
 static void step(Plane &grid, int n, int phase) {
     for (int y = phase; y < n; y += 2) {
@@ -27,12 +29,12 @@ struct Event {
     int age, x, y;
 };
 
-static void check(int n, int period, int expected_far, int expected_all, Event expected = {}) {
+static Catalogue check(int n, int period, int expected_far, int expected_all, Event expected = {}) {
     Plane initial(n*n);
     for (int bit = 0; bit < 20; ++bit)
         initial[(n/2-2+bit/4)*n + n/2-2+bit%4] = 1u << (19-bit);
     Plane grid = initial;
-    std::vector<unsigned char> seen(1u << 20);
+    Catalogue seen(1u << 20);
     std::vector<Event> first(1u << 20);
     std::vector<unsigned> order;
     std::vector<int> region(n*n);
@@ -79,14 +81,28 @@ static void check(int n, int period, int expected_far, int expected_all, Event e
         for (int i = 0; i < n*n; ++i)
             if (grid[i]) replay |= initial[i];
         if (replay != mask) throw std::runtime_error("forward replay failed");
-        break;
+        return seen;
     }
+    if (expected.age) throw std::runtime_error("missing exterior-only event");
+    return seen;
 }
 
-int main() {
+int main(int argc, char **argv) {
+    if (argc > 2 || (argc == 2 && std::string_view(argv[1]) != "--extended")) {
+        std::fprintf(stderr, "usage: %s [--extended]\n", argv[0]);
+        return 2;
+    }
+    const auto reference = check(96, 192, 1994, 2040, {77, -18, 17});
     check(128, 128, 1994, 1994);
-    check(192, 384, 1994, 2040, {157, -34, 33});
-    check(384, 768, 1994, 2040, {317, -66, 65});
+    // compare each mask's region as well as the two catalogue sizes.
+    auto doubling = [&](int n, Event expected) {
+        if (check(n, 2*n, 1994, 2040, expected) != reference)
+            throw std::runtime_error("catalogue differs from side 96");
+    };
+    doubling(192, {157, -34, 33});
+    doubling(384, {317, -66, 65});
     check(512, 512, 1994, 1994);
-    check(768, 1536, 1994, 2040, {637, -130, 129});
+    doubling(768, {637, -130, 129});
+    doubling(1536, {1277, -258, 257});
+    if (argc == 2) doubling(3072, {2557, -514, 513});
 }
