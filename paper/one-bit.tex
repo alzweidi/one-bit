@@ -99,9 +99,10 @@ a centred rectangle can result from one earlier bit flip. Fix the last
 tiling and allow all positive ages. On sufficiently large power-of-two
 tori, every flip outside the rectangle has a representative outside the
 central half-width square, possibly at another age. The common set of
-changes stabilises as the board doubles. For a square of side $s$ its
-size is $\Theta(s^3)$. Two visible corners of an expanding impulse give
-the lower bound. For a $4\times4$ readout, one flip gives 1,147 changes
+changes stabilises as the board doubles and has size $\Theta(s^3)$ for
+a square of side $s$. Two visible corners of an expanding impulse give
+the lower bound. On every side $96\cdot2^k$, one explicit $4\times5$
+mask has an exterior source but no distant one. For a $4\times4$ readout, one flip gives 1,147 changes
 and two suffice for all 4,096 admissible changes on every dyadic side
 from 64. With unrestricted exterior edits we obtain an exact finite-time
 rank formula on even tori. We formalise these results in Lean~4.
@@ -417,7 +418,7 @@ the two translated copies in \eqref{eq:sum} cancel. Linearity finishes
 the proof.
 \end{proof}
 Because the phase also returns, $0\le t<N$ covers all ages, with $t=0$
-representing age $N$. This convention is used throughout the enumeration.
+representing age $N$ in the dyadic enumeration.
 
 \sub{Eight refinements per window}
 Evaluate the three operator kernels on a unit impulse at zero, storing the
@@ -635,6 +636,88 @@ sources and supplies the upper bound.
 \end{proof}
 
 \newpage
+\sect{A fifth row separates the two source regions}\label{sec:odd}
+Could a larger threshold remove the power-of-two hypothesis from
+Theorem~\ref{thm:all}? The same twenty pixels give a counterexample
+on arbitrarily large boards. Write a mask in hexadecimal, one digit
+per row with the leftmost bit most significant.
+
+\begin{thm}[Failure under repeated doubling]\label{thm:odd}
+Let $R=[-2,2)\times[-2,3)$ and $N=96\cdot2^k$ for $k\ge0$.
+Put $r=N/6$. An edit at $(-r-2,r+1)$ of age $5r-3$ gives
+$\mathtt{B5A59}\in\extset_N(R)\setminus\farset_N(R)$.
+Among distant edits with first four rows $\mathtt{B5A5}$, the set of
+possible last rows is exactly $\{\mathtt{A}\}$, over all positive ages.
+\end{thm}
+
+\begin{proof}
+\emph{Producing the mask.}
+Encode a refinement by $d_x+2d_y+4e$ for spatial digits $d_x,d_y$
+and time digit $e$. Write a triple as $a+2f+4g$. Start the kernel
+recurrence on side three, where no block tiling is required.
+At reflected centre $(0,-1)$ and time two, digit 1 gives the following
+window on side six. Its offsets run from $-1$ to 2 on both axes.
+\[
+ W=\begin{pmatrix}
+ 0&0&0&0\\
+ 0&0&1&0\\
+ 0&2&0&0\\
+ 4&0&0&0
+ \end{pmatrix}
+ \qquad
+ W\ \xrightarrow{\ 6\ }\ W
+ \qquad
+ W\ \xrightarrow{\ 2,\,5\ } \begin{pmatrix}
+ 1&0&1&1\\
+ 0&1&0&1\\
+ 1&0&1&0\\
+ 0&1&0&1\\
+ 1&0&0&1
+ \end{pmatrix}.
+\]
+The loop uses the refinement table. The second arrow includes the
+readout~\eqref{eq:read}. After digit 1, repeat digit 6 exactly $k+2$
+times, then append 2 and 5. The resulting reflected centre is
+$(r+1,-r-2)$ and the age is $5r-3$. Reflection gives the stated
+source, outside $R$ but inside the central square.
+
+\emph{Excluding a distant copy.}
+At the origin on side three the successive triple codes from age zero
+are $435243524352$. At each site off both axes they are $047631156720$.
+The remaining sites stay zero. Substitution in the recurrence, including
+the step from age eleven to twelve, verifies the cycle. Two doublings
+therefore give a period of 48 for the kernels on side twelve.
+
+Let $C$ be the closed table of 1,458 windows in Section~\ref{sec:trust}.
+For each of the 108 distant centres on side twelve and each of 48 ages,
+Lean checks that either the window or all eight of its children belong
+to $C$. For $q$ integral, $x\in[-2q,2q)$ if and only if
+$\lfloor x/2\rfloor\in[-q,q)$. Halving both coordinates therefore
+preserves the distant tag. Closure puts every distant window on side
+$24\cdot2^k$ in $C$, with no restriction on the age.
+
+The last two digits must be shared by all five rows. The first
+four use the ordinary $4\times4$ readout, since both rectangles start
+at $(-2,-2)$. Of the $1,458\cdot8$ one-step readouts
+of four rows from $C$, only eight give $\mathtt{B5A5}$, all with last
+digit 1. Checking every incoming transition to these eight windows
+with the full $4\times5$ readout gives $\mathtt{B5A5A}$ in all 24 cases. The last row differs in two
+pixels, excluding the required match.
+
+\emph{Attaining the other row.}
+At $(0,-1)$ on side three, start instead at time one.
+Digit 1 leads to a window fixed by digit 1. Apply digit 1 a total
+of $k+2$ times, then append $5,4,1$. The source is now
+$(-2r+2,2r-1)$ at age $2r+6$. It is distant, and
+\eqref{eq:read} gives $\mathtt{B5A5A}$.
+\end{proof}
+
+Thus no change to the size bound alone can extend
+Theorem~\ref{thm:all} to every multiple of four. The argument uses a
+single odd factor, three. It does not decide which other odd factors
+allow distant replacement.
+
+\newpage
 \sect{How many edits are needed?}\label{sec:scale}
 For fixed $R$, call the smallest dyadic side from which a set stays constant
 its \emph{onset}, considering $N\ge4L$. Compute the full sets on each
@@ -838,7 +921,8 @@ Lean declaration & Statement\\
 \id{Table.checked} & Each proposed transition and readout agrees with its defining arithmetic.\\
 \id{GeneralFour.main} & The one- and two-edit catalogues describe actual histories, including simultaneous edits.\\
 \id{General.all\_rectangles} & One fixed list serves both source regions, all positive ages and every dyadic side above the threshold.\\
-\id{Lower.square\_growth} & The same list has at least $\lfloor s/8\rfloor^3$ entries on a square of side $s\ge8$.\\
+\id{Odd.counterexample} & On every side $96\cdot 2^k$, the mask \id{B5A59} occurs only in the exterior catalogue.\\
+\id{Lower.square\_growth} & The dyadic list has at least $\lfloor s/8\rfloor^3$ entries on a square of side $s\ge8$.\\
 \id{Rank.finite\_rank} & The exterior edit map has exactly $2^{D_T}$ distinct outputs at each horizon.\\
 \id{Rank.prescribed\_parities} & Prescribed tile sums are realisable precisely when the two phase totals agree.\\
 \id{Rank.subset\_count} & The saturated count for a partial readout depends on the number of incident tiles and components.\\
@@ -927,9 +1011,8 @@ A constructive schedule using $O(s^2/\log s)$ edits would close it.
 
 \newpage
 \sect{Reproducibility}\label{sec:rep}
-The package includes the Lean sources, numerical tables, figure data and
-two independent implementations of the linear census. Starting in the
-project directory, the following commands reproduce the checks.
+Run these commands from the project directory. The package includes the
+Lean sources and two independent implementations of the linear census.
 \begin{center}\small
 \begin{tabular}{@{}lp{.72\linewidth}@{}}
 \toprule
@@ -938,18 +1021,15 @@ Command & Purpose\\
 \id{make proofs} & Build the formal development, check axiom dependencies, replay proof objects and test rejection of altered table entries.\\
 \id{make verify} & Repeat the small censuses, cross-check the edit budgets and compare the recorded nonlinear results.\\
 \id{make audit} & Check coefficient extraction and rectangle projections, then verify all $2^{20}$ first witnesses in the extended run.\\
-\id{make sizes} & Test source restrictions on dyadic and non-dyadic boards.\\
+\id{make sizes} & Compare the catalogues through side 1,536. For the last doubling run \id{build/audit\_sizes --extended}.\\
 \id{make stretch} & Recompute the $32\times32$ row of Table 2.\\
 \id{make paper} & Typeset this manuscript with Tectonic.\\
 \bottomrule
 \end{tabular}
 \end{center}
 The experiments ran on an Apple M5 Pro with Apple Clang, Python 3 and
-the ARM64 vector instructions used by the search. The proof development
-requires no Apple-specific instructions. The files in \id{results/}
-include the separate distant and exterior onsets, cumulative edit counts
-and per-seed observations. The table generator and rendering scripts are
-included for inspection.
+the ARM64 vector instructions used by the search. The proofs are portable. The files in
+\id{results/} include both onsets, edit counts and per-seed observations.
 
 \sub{Limits of the results}
 The replacement theorem permits a change of age. It compares unions
@@ -964,17 +1044,22 @@ Even the return after $N$ layers fails for some even $N$. On side six
 an impulse at the origin has 17 lit descendants after six layers starting
 in phase zero.
 
-\sub{A finite obstruction beyond the dyadic case}
-For $4\times5$, Theorem~\ref{thm:all} has threshold $128L=512$.
-On side 512 both catalogues have 1,994 masks. On side 768 the exterior
-catalogue has 2,040 and the distant one 1,994. The edit at $(-130,129)$
-of age 637 gives \id{B5A59}, one of the 46 missing masks.
-We propagated the twenty unit tests backwards until all fields and the
-phase returned together, after 1,536 layers. Symmetry of each layer makes
-this an exhaustive check over all positive ages. A forward replay recovered
-the same mask. This calculation rules out dropping the dyadic assumption
-while keeping the stated threshold. It leaves open the behaviour of
-infinite families of non-dyadic sides.
+\sub{What changes on side 768?}
+For $4\times5$, the dyadic threshold in Theorem~\ref{thm:all} is 512.
+On side 768 the source $(-130,129)$ at age 637 gives \id{B5A59}.
+The distant source $(-254,255)$ at age 262 gives \id{B5A5A}.
+Theorem~\ref{thm:odd} forces the two discrepancies in the last row
+once the first four agree. The declarations \id{Odd.side768} and \id{Odd.unbounded}
+give the specific counterexample and the failure of every size threshold.
+
+We propagated twenty unit impulses backwards until the fields and
+the phase returned. On sides $96,192,384,768,1536,3072$ this took $2N$
+layers. Each run gave the same 1,994 distant masks and 2,040 exterior
+masks. A separate calculation in \id{odd\_catalogue.py} carries all
+source tags. The 1,585 windows and their tags agree on sides 48 and 96,
+so further doublings preserve this set. Two terminal refinements from
+side 24 or 48 give the same two catalogues. This computation of the
+full gap of 46 lies outside the Lean proof.
 
 \sub{Authorship and status}
 The author used AI assistance in developing the arguments, writing code
