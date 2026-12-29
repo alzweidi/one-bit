@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larger drawings · One Bit</title>
+<style>
+:root{color-scheme:dark;--ink:#f1f6f3;--mint:#86f7cb;--amber:#ffc072;--muted:#a4b3b5;--line:#2e373a;--mono:ui-monospace,'SFMono-Regular',Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1214;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+main{width:min(100%,1060px);margin:auto;padding:0 28px 40px}
+header,.row,.choices,.pair,.actions,.brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:660;letter-spacing:-.7px}
+svg{width:26px}
+a{color:var(--mint);text-underline-offset:4px}
+h1,h2{line-height:1.1;letter-spacing:-.04em;font-weight:590;margin:10px 0 12px}
+h1{font-size:clamp(32px,4.5vw,47px)}
+h2{font-size:clamp(24px,3vw,31px)}
+p{margin:0 0 16px;color:var(--muted);max-width:68ch}
+.intro{margin:32px 0 23px}
+.mini,.label,.number{font:12px/1.5 var(--mono);color:var(--muted)}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px}
+button{cursor:pointer;touch-action:manipulation;color:var(--ink);border:1px solid #374245;background:#1e2629;min-height:42px;min-width:0;padding:0 14px;font:550 14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;border-radius:8px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+button:hover:not(:disabled){border-color:var(--mint)}
+.choices{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+.choices button[aria-pressed=true],#adopt{color:#04271c;background:var(--mint);border-color:var(--mint)}
+.lab{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px)}
+.tray{background:#141a1c;padding:20px;border:1px solid var(--line);border-radius:16px}
+.pair{gap:18px}
+figure{margin:0;flex:1;min-width:0}
+figcaption{margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:4px;aspect-ratio:var(--w)/var(--h);align-content:stretch}
+.grid>*{border:1px solid #394446;border-radius:clamp(2px,0.4vw,6px);min-height:0;background:#242d30;padding:0}
+.grid .on{background:var(--mint);border-color:var(--mint)}
+.grid .miss{box-shadow:inset 0 0 0 3px var(--amber);border-color:#73532d}
+.number{margin-top:9px;overflow-wrap:anywhere}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:16px;gap:6px}
+.actions button{font-size:13px;padding:0 11px}
+#match{color:var(--mint)}
+#match.near{color:var(--amber)}
+#where{font-size:19px;line-height:1.4;margin-bottom:9px;letter-spacing:-.35px}
+#verify{color:var(--mint);margin-bottom:18px}
+#why{font-size:14px}
+#summary{border-top:1px solid var(--line);padding-top:18px}
+#summary strong{display:block;font:19px/1.6 var(--mono);margin-bottom:5px}
+#summary p{font-size:14px;margin:0}
+#legend{font-size:13px;margin:12px 0 0;color:var(--amber)}
+footer{border-top:1px solid var(--line);margin:28px 0 0;padding-top:22px}
+footer p{font-size:14px;max-width:85ch}
+@media(max-width:760px){
+main{max-width:580px;padding:0 16px 32px}
+.lab{grid-template-columns:1fr;gap:22px}
+.intro{margin:22px 0 16px}
+header{padding:16px 0}
+button{min-height:44px}
+}
+@media(max-width:600px){
+.tray{padding:14px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr)}
+.choices button{padding:0 3px}
+.pair{gap:11px}
+.grid{gap:3px}
+.label{letter-spacing:1px}
+.number{font-size:11px}
+.actions button{padding:0 9px}
+}
+@media(max-width:600px){
+.tray.dense .pair{display:grid;grid-template-columns:1fr}
+.tray.dense figure:last-child{display:grid;grid-template-columns:1fr 96px;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.tray.dense figure:last-child .grid{grid-row:1/3;grid-column:2;gap:2px}
+.tray.dense .grid .miss{box-shadow:inset 0 0 0 1px var(--amber);border-color:var(--amber)}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 28 28" fill="#86f7cb"><path d="M0 0h8v8H0zM10 0h8v8h-8zM20 10h8v8h-8zM0 10h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8z"/><path fill="#ffc072" d="M20 0h8v8h-8z"/></svg>One Bit</div>
+ <a href="/">← Back to solver</a>
+</header>
+<div class="intro">
+ <div class="label">Larger drawings · Seed 91001</div>
+ <h1>How much can one flip draw?</h1>
+ <p>Every 4 × 5 drawing has a solution in this world. Try a bigger canvas to see which pixels a single flip can get right.</p>
+ <div class="choices" aria-label="Drawing size">
+   <button id="size4">4 × 5</button><button id="size5">5 × 5</button>
+   <button id="size6">6 × 6</button><button id="size8">8 × 8</button>
+ </div>
+</div>
+<section class="lab" aria-label="Drawing solver">
+ <div class="tray">
+  <div class="pair">
+    <figure><figcaption class="label">Draw target</figcaption><div class="grid" id="draw"></div><div class="number" id="targetHex"></div></figure>
+    <figure><figcaption class="label">Best result</figcaption><div class="grid" id="found"></div><div class="number" id="outputHex"></div></figure>
+  </div>
+  <div class="actions">
+    <button id="clear">Clear</button><button id="invert">Invert</button>
+    <button id="example">Last drawing</button>
+    <button id="adopt" hidden>Use closest</button>
+  </div>
+  <p id="legend" hidden>Amber outlines show pixels that differ.</p>
+ </div>
+ <div aria-live="polite">
+   <div class="label">One remote flip</div>
+   <h2 id="match">Loading drawings…</h2>
+   <div id="where"></div>
+   <div class="mini" id="verify"></div>
+   <p id="why"></p>
+   <div id="summary">
+     <div class="label">Different drawings reached</div>
+     <strong id="total">—</strong>
+     <p id="range"></p>
+   </div>
+ </div>
+</section>
+<footer>
+ <p>Each result comes from a native ARM64 search on a 64 × 64 world. The browser reverses the world, flips the indicated cell and plays it forward to check the result. Larger drawings use a shorter search window. The closest result has the fewest differing pixels among all edits in that window.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const number=n=>n.toLocaleString('en-GB');
+const fmt=(s,n)=>s.toString(16).toUpperCase().padStart(Math.ceil(n/4),'0');
+const present=new Uint8Array(4096),sites=[],rule=new Uint8Array(16),inv=new Uint8Array(16);
+let seed=91001;
+for(let i=0;i<4096;i++){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+  present[i]=seed>>>31;
+  if(i%64<16||i%64>=48||i>>6<16||i>>6>=48)sites.push(i);
+}
+for(let i=0;i<16;i++){
+  const p=((i>>3)^(i>>2)^(i>>1)^i)&1;
+  let j=i^(p?15:0);
+  if((j&6)===6)j^=1;
+  rule[i]=j;inv[j]=i;
+}
+function layer(g,phase,table){
+  for(let y=phase;y<64;y+=2)for(let x=phase;x<64;x+=2){
+    const a=y*64+x,b=y*64+((x+1)&63),c=(a+64)&4095,d=(b+64)&4095;
+    const z=table[g[a]+2*g[b]+4*g[c]+8*g[d]];
+    g[a]=z&1;g[b]=(z>>1)&1;g[c]=(z>>2)&1;g[d]=z>>3;
+  }
+}
+function replay(age,site){
+  const g=present.slice();
+  for(let t=1;t<=age;t++)layer(g,t%2,inv);
+  g[site]^=1;
+  for(let t=age;t>0;t--)layer(g,t%2,rule);
+  let v=0n;
+  for(let y=28;y<36;y++)for(let x=28;x<36;x++)v=(v<<1n)|BigInt(g[64*y+x]);
+  return v;
+}
+const widths=[4,5,6,8], counts={4:1048576,5:1062860,6:1080272,8:1080999};
+let w=4,h=5,pattern=0xF9FD1n,result,full,raw,ready=false;
+const cache={4:pattern};
+function offset(i){
+  return BigInt(63-(4-(h>>1)+Math.floor(i/w))*8-(4-(w>>1)+i%w));
+}
+function project(v){
+  let out=0n;
+  for(let i=0;i<w*h;i++)out=(out<<1n)|((v>>offset(i))&1n);
+  return out;
+}
+function whole(v){
+  let out=0n;
+  for(let i=0;i<w*h;i++)out|=((v>>BigInt(w*h-1-i))&1n)<<offset(i);
+  return out;
+}
+function pop(x){
+  x=x-((x>>>1)&0x55555555);
+  x=(x&0x33333333)+((x>>>2)&0x33333333);
+  return Math.imul((x+(x>>>4))&0x0f0f0f0f,0x01010101)>>>24;
+}
+function record(i){
+  return (BigInt(raw[2*i+1])<<32n)|BigInt(raw[2*i]);
+}
+function nearest(){
+  if(w===4)return [full[Number(pattern)],pattern,0];
+  const target=whole(pattern),mask=whole((1n<<BigInt(w*h))-1n);
+  const a=Number(target&0xffffffffn),b=Number(target>>32n);
+  const c=Number(mask&0xffffffffn),d=Number(mask>>32n);
+  let best=65,id=0;
+  for(let j=0;j<raw.length;j+=2){
+    const distance=pop((raw[j]^a)&c)+pop((raw[j+1]^b)&d);
+    if(distance<best){best=distance;id=j/2;if(!best)break}
+  }
+  return [id,project(record(id)),best];
+}
+function show(){
+  if(!ready)return;
+  cache[w]=pattern;
+  const [index,value,distance]=nearest();
+  const age=33+Math.floor(index/3072),site=sites[index%3072];
+  if(index>=3072*(w===4?6144:352)||project(replay(age,site))!==value){
+    el('match').textContent='Replay mismatch';
+    el('verify').textContent='The index failed verification.';
+    el('where').textContent='';
+    el('outputHex').textContent='—';
+    el('found').replaceChildren();
+    el('adopt').hidden=true;
+    return;
+  }
+  result=value;
+  el('targetHex').textContent=fmt(pattern,w*h);
+  el('outputHex').textContent=fmt(value,w*h);
+  el('match').classList.toggle('near',!!distance);
+  el('match').textContent=distance?distance+' pixel'+(distance>1?'s':'')+' away':'Exact match';
+  el('where').textContent='Flip ('+(site%64)+', '+(site>>6)+'), '+number(age)+' ticks earlier';
+  el('verify').textContent='✓ Verified by replay';
+  el('why').textContent=w===4?(pattern===0xF9FD1n?'This was the last drawing to appear. At 5,849 ticks back, every other drawing already had a solution.':'The index contains a solution for every 20-bit drawing on this seed.'):
+    (distance?'No exact solution appeared in this window. Use the closest result to make a reachable drawing.':'This drawing has a solution even in the shorter window.');
+  el('total').textContent=number(counts[w])+' of '+(w===8?'2⁶⁴':number(2**(w*h)));
+  el('range').textContent=w===4?'18,874,368 edits · ages 33–6,176':'1,081,344 edits · ages 33–384';
+  el('adopt').hidden=el('legend').hidden=!distance;
+  for(let i=0;i<w*h;i++){
+    const bit=1n<<BigInt(w*h-1-i),draw=el('draw').children[i],read=el('found').children[i];
+    draw.setAttribute('aria-pressed',String(!!(bit&pattern)));
+    draw.classList.toggle('on',!!(bit&pattern));
+    read.classList.toggle('on',!!(bit&result));
+    read.classList.toggle('miss',!!(bit&(pattern^result)));
+  }
+}
+function example(){
+  pattern=w===4?0xF9FD1n:project(record(204811));
+  show();
+}
+function select(k){
+  w=k;h=Math.max(5,k);
+  document.querySelector('.tray').classList.toggle('dense',w>=5);
+  document.documentElement.style.setProperty('--w',w);
+  document.documentElement.style.setProperty('--h',h);
+  for(const size of widths)el('size'+size).setAttribute('aria-pressed',String(size===w));
+  el('example').textContent=w===4?'Last drawing':'Load example';
+  el('draw').replaceChildren();el('found').replaceChildren();
+  for(let i=0;i<w*h;i++){
+    const btn=document.createElement('button');
+    btn.setAttribute('aria-label','Row '+(1+Math.floor(i/w))+', column '+(1+i%w));
+    btn.onclick=()=>{pattern^=1n<<BigInt(w*h-1-i);show()};
+    el('draw').append(btn);el('found').append(document.createElement('i'));
+  }
+  if(cache[k]===undefined)example();else{pattern=cache[k];show()}
+}
+async function get(path,words){
+  const r=await fetch(path);
+  if(!r.ok)throw Error('Search unavailable');
+  const data=new Uint32Array(await r.arrayBuffer());
+  if(data.length!==words)throw Error('Index incomplete');
+  return data;
+}
+el('clear').onclick=()=>{pattern=0n;show()};
+el('invert').onclick=()=>{pattern^=(1n<<BigInt(w*h))-1n;show()};
+el('adopt').onclick=()=>{pattern=result;show()};
+el('example').onclick=example;
+for(const k of widths)el('size'+k).onclick=()=>select(k);
+for(const b of document.querySelectorAll('button'))b.disabled=true;
+Promise.all([get('/data/4x5',1<<20),get('/data/8x8',2*1081344)]).then(data=>{
+  [full,raw]=data;ready=true;
+  for(const b of document.querySelectorAll('button'))b.disabled=false;
+  select(4);
+}).catch(err=>{
+  el('match').textContent='Search unavailable';
+  el('where').textContent='Run make demo and reload.';
+});
+</script>
+</body>
+</html>
