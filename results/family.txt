@@ -1,0 +1,2 @@
+tested=331776 strong=7704
+tested linear and short all even sides from 4 to 128, phases 0 and 1, 4 starting corners, 1 random board per setting
