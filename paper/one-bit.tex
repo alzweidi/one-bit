@@ -73,6 +73,12 @@
   \draw[warm,line width=.8pt] (3,3) rectangle (4,4);
   \node[below,font=\small] at (3.5,-.12) {#2};
 \end{tikzpicture}}
+\newcommand{\recovery}[2]{\begin{tikzpicture}[x=1.14mm,y=-1.14mm]
+  \fill[light!60] (-12,-12) rectangle (12,12);
+  #1
+  \draw[grey,thin] (-12,-12) rectangle (12,12);
+  \node[below,font=\small] at (-7,12.8) {Age #2};
+\end{tikzpicture}}
 \input{patterns.tex}
 \begin{document}
 \color{ink}
@@ -87,18 +93,18 @@ Distant control of a reversible\\[-2pt]block cellular automaton\par}
 
 \begingroup\small\noindent
 \textbf{Abstract.}
-On a square torus, alternate the two diagonal partitions into $2\times2$
-blocks and add each block's parity to its four cells. Which changes to a
-rectangular observation can one obtain by flipping a single cell in the past?
-We prove that on sufficiently large dyadic tori any flip outside the
-rectangle can be replaced by a flip outside the central half-width square,
-possibly at a different time. The set of changes then stabilises and has
-size $O(s^3)$ for longest side $s$. For a centred $4\times4$ rectangle the
-set has exactly 1,147 members on every torus of side $64\cdot2^k$, $k\ge0$.
-Two flips suffice for all 4,096 changes consistent with the local parity
-constraints. We give a finite-time rank formula for unrestricted exterior
-edits on even tori. We formalise the rank, stabilisation and sparse edit
-bounds in Lean 4, including all 11,664 transitions in the finite calculation.
+Alternate two tilings of a square torus by $2\times2$ blocks. Each step
+adds the parity of each block to its four cells. We ask which changes to
+a centred rectangle can result from one earlier bit flip. Fix the last
+tiling and allow all positive ages. On sufficiently large power-of-two
+tori, every flip outside the rectangle has a representative outside the
+central half-width square, possibly at another age. The common set of
+changes stabilises as the board doubles. For a square of side $s$ its
+size is $\Theta(s^3)$. Two visible corners of an expanding impulse give
+the lower bound. For a $4\times4$ readout, one flip gives 1,147 changes
+and two suffice for all 4,096 admissible changes on every dyadic side
+from 64. With unrestricted exterior edits we obtain an exact finite-time
+rank formula on even tori. We formalise these results in Lean~4.
 \par\endgroup
 
 \sect{Introduction}
@@ -117,9 +123,11 @@ distinct, and how many sums of two columns there are.
 \captext{Figure 1.}{Changes to the whole board at one deadline. The dashed square bounds
 the region in which distant edits are forbidden. The small red square marks the sixteen observed cells. The first
 two effects are complementary there, although they overlap at 48 sites elsewhere.
-Figure 5 shows the observed cells at a larger scale.}
+Figure 6 shows the observed cells at a larger scale.}
 
-The question of distance is particularly restrictive for one flip.
+The main question is whether removing nearby sources loses any distinct columns
+(Theorem~\ref{thm:all}) and how many distinct columns survive
+(Theorem~\ref{thm:cubic}).
 Replacing a nearby source requires a single distant event that agrees at
 every observed cell. We construct such a replacement by matching six
 values of a vector-valued field on a smaller torus. Repeated doubling
@@ -135,6 +143,7 @@ four ones. The gate is
 \begin{equation}\label{eq:gate}
         Bv=v+\symbf{1}(\symbf{1}^{\mathsf T}v), \qquad v\in\FF^4 .
 \end{equation}
+This is the gate $T_4$ of Aaronson, Grier and Schaeffer \cite{gate}.
 Each output is the XOR of the other three inputs. Since
 $\symbf{1}^{\mathsf T}\symbf{1}=0$, $B^2=I$ and $B^{\mathsf T}=B$.
 Phases alternate. The last forward layer has phase one unless specified
@@ -177,18 +186,23 @@ region. In the tilings at right, each cell of the highlighted tile lies
 in a different tile of the next phase.}
 
 \sub{Relation to earlier work}
-The alternating partition goes back to Margolus \cite{margolus}. Regional
-control of Boolean automata has been treated through boundary inputs and
-graphs \cite{boundary,graph}. Bagnoli et al.\ \cite{control} explicitly
-index the control matrix by site and time. Here we restrict those columns
-to a readout and study their distinct values and sparse sums.
+Margolus \cite{margolus} introduced the alternating partition.
+Treat the two families of tiles as vertices and cells as edges. The gate
+then falls in the parity-check class of Kasim and Prosen \cite{loops}.
+It conserves parity on every closed loop, including the small squares
+below. The question is when those constraints suffice for control.
 
-Finite-state descriptions of linear spacetime diagrams are established
-\cite{fractal,nesme,auto}, as are coefficient extraction by digit operators
-\cite{cartier} and counts of strings occurring in polynomial powers
-\cite{garbe,stone}. Our question concerns equality of two restricted sets on finite tori. A finite state space alone could give a cycle of length greater
-than one, or distinct limits for the two source regions.
+Regional control has been studied via boundary inputs and graphs
+\cite{boundary,graph}. Bagnoli et al.\ \cite{control} index a control
+matrix by site and time. We ask whether discarding all the nearby
+columns changes the set of distinct columns. Equality of spans alone
+would not settle this.
 
+Automatic spacetime diagrams \cite{fractal,nesme,auto}, digit extraction
+\cite{cartier} and pattern counts in polynomial powers
+\cite{berthe,garbe,stone} supply the background for our finite reduction.
+A finite state space permits cycles longer than one and different limits
+for the two source regions. Both possibilities must be excluded here.
 
 \newpage
 \sect{The space attainable by arbitrary exterior edits}\label{sec:rank}
@@ -213,7 +227,7 @@ Make a vertex for each touching tile and an edge for each cell, joining its
 two tiles. Adjacent cells share a tile, hence the graph is connected.
 Assign a bit to each vertex. Taking the XOR at the endpoints of every edge
 maps assignments onto $\tile(F)$. Its kernel consists of the two constant
-assignments, proving the dimension.
+assignments, proving the dimension \cite{diestel}.
 
 A square of the specified type meets each tile in zero or two cells.
 Thus its parity vanishes on the span. The checks are independent, since
@@ -375,10 +389,10 @@ of squaring. Odd terms telescope to $F_t^2$. Add $F_{2t+1}$ for the last
 identity.
 \end{proof}
 
-Here squaring composes shift operators.
-Over the binary field all cross terms cancel, so this doubles each spatial
-exponent. The resulting relation between different torus sizes is what
-makes a finite computation possible.
+Vlasov \cite[eqs.~(29), (31)--(32), (39)--(42)]{vlasov} obtained this
+$H$ and the two $F$ identities for a second-order automaton. Here the
+fields are tile sums. We need the cumulative operator $A_t$ to reconstruct
+the pixels. Squaring doubles each shift exponent in characteristic two.
 
 
 \newpage
@@ -428,7 +442,7 @@ Mixed parity & $(0,0,0)$ & $(0,0,0)$\\
 \end{center}
 
 Write $x=-s-\symbf{1}$ and $i=(\symbf{1}+x+t\symbf{1})\bmod 2$.
-By \eqref{eq:sum}, the change at a readout pixel $p$ is
+For an exterior source, \eqref{eq:sum} gives the change at pixel $p$ as
 \begin{equation}\label{eq:read}
  \sum_{c\in\{0,1\}^2}
  \big[A_t(x+p+c+i)+(A_t+F_t)(x+p+c+\symbf{1}-i)\big].
@@ -502,7 +516,7 @@ checks and can be recovered in raster order.}
 \newpage
 \sect{Replacing a nearby flip by a distant one}\label{sec:uniform}
 \begin{thm}\label{thm:all}
-Let $L$ be the least power of two at least $\max(2,w/2,h/2)$.
+For the centred rectangle $R$ with final phase one and all positive ages, let $L$ be the least power of two at least $\max(2,w/2,h/2)$.
 For every dyadic $N\ge128L$, $\extset_N(R)=\farset_N(R)$ and the common
 set is independent of $N$. It contains at most $1417L^3$ masks.
 \end{thm}
@@ -556,15 +570,69 @@ Missing restrictions & 5 & 2 & 0 & 0 & 0\\
 \end{tabular}
 \end{center}
 
-Take the age of the matching window as the high part of the new age.
-Copy the low $\log_2 E$ bits of the original age, using a full period for
-residue zero. Choose source $s'=s-Ed$. This even shift preserves $i$.
-The matched values give the same mask, and
-$3N/8\le Ed_x<5N/8$ with $-L\le s_x<L$ puts $s'$ outside the central
-half-width square. Undo the symmetries. The reverse inclusion follows
-from $R\subseteq[-N/4,N/4)^2$.
+Write the original age modulo $N$ as $E\tau+e$, with $0\le e<E$.
+Match the origin at age $\tau$ to a window at $d$ of age $\tau'$.
+Use age $E\tau'+e$ (replacing zero by $N$) and source $s'=s-Ed$.
+The shift is even, so $i$ is unchanged. The same match serves every pixel.
+Since $3N/8\le Ed_x<5N/8$ and $-L\le s_x<L$, the source is distant.
+Undo the symmetries. The reverse inclusion follows from
+$R\subseteq[-N/4,N/4)^2$.
 \end{proof}
 
+
+\newpage
+\sect{Recovering a flip from its last lit column}\label{sec:cubic}
+Theorem~\ref{thm:all} gives an upper bound on the number of changes.
+For squares the exponent is sharp. The lower bound comes from impulses
+just outside the readout. Their distant representatives need not have
+the same age or the same shape outside it.
+
+\begin{thm}[Cubic growth]\label{thm:cubic}
+Let $M(s)$ be the common number of one-edit masks for a centred
+$s\times s$ square in the regime of Theorem~\ref{thm:all}. For $s\ge8$,
+\[
+       \lfloor s/8\rfloor^3 \le M(s) \le 1417 L^3 \le 1417s^3 .
+\]
+In particular $M(s)=\Theta(s^3)$.
+\end{thm}
+\begin{proof}
+Write $[a,a+s)\times[b,b+s)$ for the square. Put $k=\lfloor s/8\rfloor$
+and choose $i,u,v$ independently in $\{0,\ldots,k-1\}$. Use the event
+\[
+ t=2k+i,\qquad x=a-t+[a]_2+2u,\qquad y=b+t+[b]_2+2v.
+\]
+We have $a-t\le x<a$ and $b+t-1\le y\le b+s-1-t$.
+Both $x$ and $y$ have parity $t$, so the edited cell is the north-west
+corner of its first tile.
+
+On the integer lattice, after $j\ge1$ steps the changed cells lie in
+$[x-j+1,x+j]\times[y-j+1,y+j]$. Both right-hand corners are lit.
+For $j=1$ the three other cells of the first tile switch. At the next
+step each right-hand corner belongs to an outward tile meeting the old
+box only at that corner. Its opposite corner switches. No cell can
+influence a site more than one place away on either axis in one step.
+This proves the claim by induction.
+
+For $N\ge2s$ the same observation holds on the torus within the readout.
+The backwards neighbourhood of radius $t$ about any observed cell stays
+strictly less than $s+2t\le2s$ from the source on each axis. It therefore
+contains no other periodic copy of the impulse.
+
+\begin{center}
+\recovery{\recoverfirst}{6}\hfill
+\recovery{\recoversecond}{7}\hfill
+\recovery{\recoverthird}{8}
+\end{center}
+\captext{Figure 5.}{Three exterior edits beside a $24\times24$ readout.
+The outline on the left marks the source. The two red cells inside the
+square are the ends of the last occupied column. Grey cells lie outside.}
+
+Let $r$ be the last lit column and $l,h$ its first and last lit rows.
+The inequalities above put both corners in the readout. Thus
+$t=(h-l+1)/2$, $x=r-t$ and $y=h-t$. These recover $i,u,v$, proving
+injectivity. Theorem~\ref{thm:all} transfers all $k^3$ masks to distant
+sources and supplies the upper bound.
+\end{proof}
 
 \newpage
 \sect{How many edits are needed?}\label{sec:scale}
@@ -607,15 +675,17 @@ need three. On $6\times6$ the corresponding numbers are 8,182,741 and
 8,594,475.
 
 \sub{A counting obstruction for large squares}
-Repeated masks cancel in pairs. The number of outcomes with at most $k$
-edits is bounded by
+Put the $M-1$ distinct nonzero masks in basis coordinates as the columns
+of a matrix $P$. A shortest edit sequence for $y$ minimises the weight
+of $x$ subject to $Px=y$. The worst budget is the covering radius of
+$\ker P$ \cite{cover}. At most $k$ edits give at most
 \begin{equation}\label{eq:ball}
      V(M-1,k)=\sum_{j=0}^{k}\binom{M-1}{j}.
 \end{equation}
-For $32\times32$, $V(1374256,32)/2^{544}<0.00173$. At 33 edits this ratio exceeds one, so the counting argument gives no upper bound on the required budget.
-For a square of side $s$, the dimension is $s^2/2+O(s)$ and
-$M=O(s^3)$. Even counting ordered edit choices gives a lower bound of
-order $s^2/\log s$ on the worst budget. We can strengthen this for almost all attainable masks.
+For $32\times32$, $V(1374256,32)/2^{544}<0.00173$. At 33 edits the
+ratio exceeds 71. Counting alone cannot decide whether 33 edits suffice.
+For squares $D=\lceil s/2\rceil^2+(\lfloor s/2\rfloor+1)^2-1\ge s^2/2$.
+This forces most attainable masks to require many edits.
 
 \newpage
 \begin{cor}\label{cor:almost}
@@ -670,7 +740,7 @@ every local check but is absent from the one-edit set.
 \node[font=\Large] at (15.5,2) {$=$};
 \end{tikzpicture}
 \end{center}
-\captext{Figure 5.}{Two distant impulses toggle complementary pixels. A filled cell denotes a change from the baseline. Hexadecimal words run from the top left, most significant bit first.}
+\captext{Figure 6.}{Two distant impulses toggle complementary pixels. A filled cell denotes a change from the baseline. Hexadecimal words run from the top left, most significant bit first.}
 
 \sect{A nonlinear comparison}\label{sec:nonlinear}
 After applying $B$, XOR the AND of the northeast and southwest outputs
@@ -681,7 +751,9 @@ longer apply.
 
 On a side-64 torus, initialise the deadline board in unsigned raster order
 by $z\leftarrow(1664525z+1013904223)\bmod 2^{32}$, taking the high bit
-after each update. For each candidate age, invert the layers from the
+after each update, starting from the seed. Unsigned coordinates add
+$(32,32)$ modulo 64. Order events by age and then by unsigned row-major
+site. For each candidate age, invert the layers from the
 deadline, toggle a single distant cell, then evolve to the deadline again.
 The Apple ARM64 implementation evaluates 128 such histories per vector.
 Each vector bit represents a separate history at the same cell. We count
@@ -711,13 +783,16 @@ $8\times8$ &1,081,054.38&18,874,023&$2^{64}$\\
 
 At age 5,849 the cumulative $4\times5$ search lacked one picture.
 At age 5,850, site $(9,0)$ in unsigned memory coordinates produced
-\id{F9FD1}. A separate vectorised C implementation agreed with the
+\id{F9FD1}, the final picture in raster order with the first bit most
+significant. A separate vectorised C implementation agreed with the
 assembly implementation on the first successful edit for every one of
 the $2^{20}$ pictures. For the same board size and readout, the linear
 rule gives 1,988 single-edit outcomes across all ages. The stable value
 1,994 in Table 2 applies from side 128.
 
-This example establishes full coverage for one history in the stated interval. The frequency of such histories across backgrounds remains unknown. Both the choice of site and the choice of age carry information.
+This establishes coverage for one fixed deadline board in this interval.
+The seeds are consecutive. They do not estimate the probability of
+coverage under a specified distribution of backgrounds.
 
 \sect{Verification in Lean}\label{sec:trust}
 The finite calculation is small enough to check without trusting the
@@ -725,7 +800,8 @@ program that proposes its answers. We used Lean 4.37.1 with its standard
 library. The kernel checks every entry in a table of 1,458 windows, including
 the starting state and intermediate windows needed to enter the stable
 set. This is a larger collection than the 1,449 windows in the last row
-of Table 1.
+of Table 1. A related use of kernel-checked digit automata for population
+counts appears in \cite{certified}.
 
 \sub{What the table certifies}
 Index the proposed words by $0\le i<1458$, writing $v_i$ for the decoded
@@ -757,11 +833,12 @@ with the forward calculation entry for entry.
 \toprule
 Lean declaration & Statement\\
 \midrule
-\id{Wave.period} & Return after $N$ steps for periodic Boolean fields in either starting phase.\\
+\id{Wave.period} & Return after $N$ steps on a dyadic torus in either initial phase.\\
 \id{Geometry.good\_levels} & Every tag has a real centre and age, and every admissible pair has a representative.\\
 \id{Table.checked} & Each proposed transition and readout agrees with its defining arithmetic.\\
 \id{GeneralFour.main} & The one- and two-edit catalogues describe actual histories, including simultaneous edits.\\
 \id{General.all\_rectangles} & One fixed list serves both source regions, all positive ages and every dyadic side above the threshold.\\
+\id{Lower.square\_growth} & The same list has at least $\lfloor s/8\rfloor^3$ entries on a square of side $s\ge8$.\\
 \id{Rank.finite\_rank} & The exterior edit map has exactly $2^{D_T}$ distinct outputs at each horizon.\\
 \id{Rank.prescribed\_parities} & Prescribed tile sums are realisable precisely when the two phase totals agree.\\
 \id{Rank.subset\_count} & The saturated count for a partial readout depends on the number of incident tiles and components.\\
@@ -789,8 +866,9 @@ The audited proof terms depend only on propositional extensionality, classical
 choice and quotient soundness, or a subset of these. Lean's kernel replays
 the declarations. Neither the native compiler's evaluation of a proposition
 nor the output of the numerical experiments is accepted as a proof.
-The onsets and exact budgets in Table 2 beyond $4\times4$, and the nonlinear
-observations in Table 3, remain computational results.
+The larger one-edit counts, onsets and exact budgets in Table 2, the
+nonlinear runs in Table 3 and the non-dyadic census in
+Section~\ref{sec:rep} remain computational results.
 
 \newpage
 \sect{A second calculation and open questions}
@@ -833,23 +911,22 @@ degree of the numerator stays at most two.
 After $\log_2(N/2)$ steps, evaluating at $z=0$ selects one time.
 Setting $x=y=1$ folds all spatial representatives of the selected block
 on the torus. The two leading spatial digits determine distance, while
-an all-zero or all-one prefix in each coordinate detects the central
-four blocks. For each dyadic side from 8 through 256 this calculation
+a complete word of all zeroes or all ones on each axis detects the
+four central blocks. The most significant digits are read last. For each dyadic side from 8 through 256 this calculation
 and the forward windows give identical mask lists for both regions.
 The implementations were developed within the same project. Independent
 external replication would be valuable.
 
 \sub{What remains open}
-Is the cubic bound optimal for centred squares? Selecting a basis gives
-an $O(s^2)$ upper bound on the worst edit budget. Corollary~\ref{cor:almost}
-leaves a logarithmic gap. A constructive schedule using $O(s^2/\log s)$
-edits would close it. A separate question is whether the two source
-regions give equal one-edit sets on any infinite family of non-dyadic
-tori. The rank argument extends to all even sides, but the halving argument
-uses the dyadic return time.
+Does $M(s)/s^3$ converge as $s$ runs through the powers of two?
+Theorem~\ref{thm:cubic} bounds this ratio away from zero and infinity.
+The constants in the two bounds are far apart. A second problem concerns
+sums of columns. Selecting a basis gives an $O(s^2)$ upper bound on the
+worst edit budget. Corollary~\ref{cor:almost} leaves a logarithmic gap.
+A constructive schedule using $O(s^2/\log s)$ edits would close it.
 
 \newpage
-\sect{Reproducibility}
+\sect{Reproducibility}\label{sec:rep}
 The package includes the Lean sources, numerical tables, figure data and
 two independent implementations of the linear census. Starting in the
 project directory, the following commands reproduce the checks.
@@ -861,6 +938,7 @@ Command & Purpose\\
 \id{make proofs} & Build the formal development, check axiom dependencies, replay proof objects and test rejection of altered table entries.\\
 \id{make verify} & Repeat the small censuses, cross-check the edit budgets and compare the recorded nonlinear results.\\
 \id{make audit} & Check coefficient extraction and rectangle projections, then verify all $2^{20}$ first witnesses in the extended run.\\
+\id{make sizes} & Test source restrictions on dyadic and non-dyadic boards.\\
 \id{make stretch} & Recompute the $32\times32$ row of Table 2.\\
 \id{make paper} & Typeset this manuscript with Tectonic.\\
 \bottomrule
@@ -873,16 +951,48 @@ include the separate distant and exterior onsets, cumulative edit counts
 and per-seed observations. The table generator and rendering scripts are
 included for inspection.
 
+\sub{Limits of the results}
+The replacement theorem permits a change of age. It compares unions
+over a period. At a short deadline there is an elementary obstruction.
+An edit just outside a readout can enter it in one layer if a tile
+straddles its boundary. A source more than one cell away in the maximum
+norm cannot. No equality at each fixed age is implied.
+
+The rank formula permits arbitrary translations and either final phase.
+The one-edit comparison fixes the centred readout and the final tiling.
+Even the return after $N$ layers fails for some even $N$. On side six
+an impulse at the origin has 17 lit descendants after six layers starting
+in phase zero.
+
+\sub{A finite obstruction beyond the dyadic case}
+For $4\times5$, Theorem~\ref{thm:all} has threshold $128L=512$.
+On side 512 both catalogues have 1,994 masks. On side 768 the exterior
+catalogue has 2,040 and the distant one 1,994. The edit at $(-130,129)$
+of age 637 gives \id{B5A59}, one of the 46 missing masks.
+We propagated the twenty unit tests backwards until all fields and the
+phase returned together, after 1,536 layers. Symmetry of each layer makes
+this an exhaustive check over all positive ages. A forward replay recovered
+the same mask. This calculation rules out dropping the dyadic assumption
+while keeping the stated threshold. It leaves open the behaviour of
+infinite families of non-dyadic sides.
+
 \sub{Authorship and status}
 The author used AI assistance in developing the arguments, writing code
 and preparing the text. The results have not undergone external peer review.
 
+\newpage
 \begingroup\small
-\begin{thebibliography}{10}\raggedright
-\setlength{\itemsep}{1.5pt}
+\begin{thebibliography}{17}\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{gate} S. Aaronson, D. Grier and L. Schaeffer.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2017.23}{The classification of reversible bit operations}.
+\emph{ITCS}, LIPIcs \textbf{67} (2017), article 23. Full version \arx{1504.05155}, §3.
 \bibitem{margolus} N. Margolus.
 \href{https://doi.org/10.1016/0167-2789(84)90252-5}{Physics-like models of computation}.
 \emph{Physica D} \textbf{10} (1984), 81--95.
+\bibitem{loops} Y. Kasim and T. Prosen.
+\href{https://doi.org/10.1103/PhysRevResearch.7.023230}{Deterministic many-body dynamics with multifractal response}.
+\emph{Physical Review Research} \textbf{7} (2025), 023230.
 \bibitem{boundary} F. Bagnoli, S. El Yacoubi and R. Rechtman.
 Toward a boundary regional control problem for Boolean cellular automata.
 \arx{1606.05122}, 2016.
@@ -903,12 +1013,28 @@ Automaticity and invariant measures of linear cellular automata.
 \bibitem{cartier} E. Rowland and R. Yassawi.
 Automatic congruences for diagonals of rational functions.
 \arx{1310.8635}, 2013.
+\bibitem{berthe} V. Berthé.
+\href{https://www.numdam.org/article/ITA_2000__34_5_403_0.pdf}{Complexité et automates cellulaires linéaires}.
+\emph{RAIRO Theoretical Informatics and Applications} \textbf{34} (2000), 403--423.
 \bibitem{garbe} K. Garbe.
 Patterns in the coefficients of powers of polynomials over a finite field.
 \arx{1304.4635}, 2013.
 \bibitem{stone} B. Stone.
 Line complexity asymptotics of polynomial cellular automata.
 \arx{1604.02753}, 2016.
+\bibitem{diestel} R. Diestel.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/diestel1.pdf\#page=37}{\emph{Graph Theory}}.
+Third edition, Springer, 2005, §1.9.
+\bibitem{vlasov} A. Yu. Vlasov.
+On number of nonzero cells in some two-dimensional reversible second-order cellular automata.
+\arx{1407.6553}, 2014.
+\bibitem{cover} G. D. Cohen, M. G. Karpovsky, H. F. Mattson Jr and J. R. Schatz.
+\href{https://doi.org/10.1109/TIT.1985.1057043}{Covering radius---survey and recent results}.
+\emph{IEEE Transactions on Information Theory} \textbf{31} (1985), 328--343.
+\bibitem{certified} A. R. Cohen.
+\href{https://doi.org/10.5281/zenodo.24384895}{Certified digit automata for nonlinear two-dimensional cellular automata}.
+Kernel-checked proofs of OEIS counting conjectures in Lean 4.
+Zenodo preprint, version 1, 2026.
 \end{thebibliography}
 \endgroup
 \end{document}
