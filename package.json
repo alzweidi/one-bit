@@ -1,0 +1,6 @@
+{
+  "name": "one-bit-lab",
+  "private": true,
+  "scripts": { "test": "make test", "test:ui": "make all build/full-91001.bin && playwright test" },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}
