@@ -9,6 +9,7 @@ run `make proofs` from the project root with lean 4.37.1 and python 3.10 or newe
 | can one distant edit match a nearby one? | [`General.all_rectangles`](OneBit/GeneralAll.lean) | one list of distinct changes for both source regions on every dyadic board above the bound, over all positive ages |
 | how many pixels can be controlled? | [`Rank.finite_rank`](OneBit/Rank.lean) | exact number of reachable pictures at every deadline for arbitrary simultaneous exterior controls on an admissible rectangle |
 | what does a second flip buy? | [`GeneralFour.main`](OneBit/GeneralFour.lean) | exactly 1,147 single-edit changes and 4,096 changes with at most two edits, on every side 64 × 2^k |
+| is the cubic exponent sharp? | [`Lower.square_growth`](OneBit/Lower.lean) | the last lit column distinguishes at least ⌊s/8⌋³ masks on a square of side s in the stable regime |
 | how does the size of the target matter? | [`Asymptotic.history_tail`](OneBit/AsymptoticHistories.lean) | an exponential upper bound on the fraction of attainable square masks reachable with a small edit budget, for either edit policy |
 | what if only a few cells are visible? | [`Rank.subset_count`](OneBit/RankGraph.lean) | for a long enough horizon, the exponent is the number of incident tiles minus the number of components |
 | can the two example flips be reproduced? | [`Example.figure`](OneBit/Example.lean) | two particular entries in the transposed side-64 field give complementary 16-bit patterns |

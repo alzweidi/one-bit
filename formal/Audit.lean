@@ -116,3 +116,10 @@ import OneBit
 #print axioms OneBit.Rank.incidence_adjoint
 #print axioms OneBit.Rank.charges_iff
 #print axioms OneBit.Rank.prescribed_parities
+#print axioms OneBit.Lower.corners
+#print axioms OneBit.Lower.no_wrap
+#print axioms OneBit.Lower.recover
+#print axioms OneBit.Lower.picture_inj
+#print axioms OneBit.Lower.cubic
+#print axioms OneBit.Lower.stable_lower
+#print axioms OneBit.Lower.square_growth
