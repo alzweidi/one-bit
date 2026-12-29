@@ -77,4 +77,7 @@ proofs: | build
 	 echo "lean rechecked the proof modules. the axiom report matches formal/axioms.txt."
 paper:
 	python3 scripts/figures.py --check
-	cd paper && tectonic --keep-logs one-bit.tex
+	# keep the pdf creation time stable across builds of the same manuscript.
+	@epoch=$${SOURCE_DATE_EPOCH:-$$(git log -1 --format=%ct -- paper/one-bit.tex paper/patterns.tex 2>/dev/null)}; \
+	 if test -n "$$epoch"; then export SOURCE_DATE_EPOCH="$$epoch"; fi; \
+	 cd paper && tectonic --keep-logs one-bit.tex
