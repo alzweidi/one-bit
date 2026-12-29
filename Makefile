@@ -55,6 +55,7 @@ build/audit_sizes: src/audit_sizes.cpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
 .PHONY: sizes
 sizes: build/audit_sizes
+	python3 scripts/odd_catalogue.py
 	python3 scripts/check_nondyadic.py
 	build/audit_sizes
 audit: sizes build/audit_rectangles build/audit_coefficients build/full-91001.bin
