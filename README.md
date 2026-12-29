@@ -38,7 +38,20 @@ three questions lead to three different proofs.
 | how fast does that set grow with a square drawing? | [cubically in the side length](formal/OneBit/Lower.lean). for a family of flips, the top and bottom of the last lit column tell you where and when each flip happened. |
 | what if you can flip as many exterior cells as you like? | [an exact formula](docs/rectangles.md) gives the number of changes at every deadline, even when the board size is not a power of two. |
 
-the board size matters. for a 4 × 5 drawing, the theorem applies from side 512 on power-of-two boards. on side 768, two exhaustive calculations found **46 changes** that were possible nearby and impossible at a distance. [reproduce the exception](docs/sizes.md).
+### where it breaks
+
+watch a 4 × 5 rectangle on a 768 × 768 board. flip (−130, 129) at age 637. a distant flip at (−254, 255) at age 262 copies the first four rows. look at the last two pixels.
+
+```text
+ nearby       distant
+ ■ □ ■ ■      ■ □ ■ ■
+ □ ■ □ ■      □ ■ □ ■
+ ■ □ ■ □      ■ □ ■ □
+ □ ■ □ ■      □ ■ □ ■
+ ■ □ □ ■      ■ □ ■ □
+```
+
+**every** distant flip that gets the first four rows right gets those two pixels wrong. [lean proves this](formal/OneBit/Odd.lean) for every positive age on sides 96, 192, 384, 768 and every subsequent doubling. raising the size bound alone cannot repair the theorem. [see the proof and the other 45 missing patterns](docs/sizes.md).
 
 ## try the experiment
 
@@ -76,7 +89,8 @@ the kernel checks 11,664 transitions. the build compares the [axiom report](form
 | `python3 -m unittest discover -s tests -p test_lower.py -v` | the cubic construction with plain python on any platform |
 | `make test` | native solvers, scalar replays and python tests |
 | `make verify` | the tests and deterministic experimental results |
-| `make sizes` | compare both exclusion zones on boards up to side 768 |
+| `make sizes` | check the non-dyadic fixed point and compare both source regions up to side 1,536 |
+| `build/audit_sizes --extended` | after `make sizes`, repeat the direct catalogue comparison through side 3,072 |
 | `make audit` | the size comparison, independent coefficient and rectangle calculations, plus every first hit in the 4 × 5 search |
 | `make stretch` | the [32 × 32 census](results/stretch-32.csv), about 2.3 gib of memory in a recorded run |
 | `make paper` | the figure data and [latex manuscript](paper/one-bit.tex), using tectonic |

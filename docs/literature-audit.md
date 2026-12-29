@@ -37,7 +37,7 @@ once a fixed set occurs at side $128L$ and all ages reduce to one period, simply
 ## where the claim stops
 
 - for a 4 × 4 readout, 1,147 and 4,096 are exact numbers for this gate, alignment and phase convention. the second number follows from two-edit coverage and the twelve-dimensional span. it is not a universal property of reversible gates.
-- the [side-768 example](sizes.md) fails the source-set equality despite exceeding the size threshold. this finite computation shows why the board hypothesis matters. it does not classify non-dyadic tori.
+- [theorem 8](../formal/OneBit/Odd.lean) gives arbitrarily large counterexamples on sides 96 × 2^k. the [4 × 5 example](sizes.md) separates the source regions at every doubling. the argument leaves other odd factors open.
 - a [discussion of linear margolus rules on tori](https://mathoverflow.net/questions/283302/why-do-some-linear-cellular-automata-over-z-2-on-the-torus-have-small-order) gives context for short periods. a [recent classification of affine brickwork dynamics](https://arxiv.org/abs/2612.26764) treats one-dimensional rings and two-bit gates. returning to the same global state and matching a restricted picture are different questions.
 - the nonlinear search exhausts a finite interval on a specified board. no general coverage law follows. [earlier notes](prior-art.md) cover damage spreading, equivalent errors and the pilot experiments.
 

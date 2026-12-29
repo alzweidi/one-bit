@@ -7,6 +7,7 @@ run `make proofs` from the project root with lean 4.37.1 and python 3.10 or newe
 | question | declaration | what it proves |
 |---|---|---|
 | can one distant edit match a nearby one? | [`General.all_rectangles`](OneBit/GeneralAll.lean) | one list of distinct changes for both source regions on every dyadic board above the bound, over all positive ages |
+| can the power-of-two condition be dropped? | [`Odd.unbounded`](OneBit/Odd.lean) | the same 4 × 5 pattern separates the two regions above any proposed size threshold |
 | how many pixels can be controlled? | [`Rank.finite_rank`](OneBit/Rank.lean) | exact number of reachable pictures at every deadline for arbitrary simultaneous exterior controls on an admissible rectangle |
 | what does a second flip buy? | [`GeneralFour.main`](OneBit/GeneralFour.lean) | exactly 1,147 single-edit changes and 4,096 changes with at most two edits, on every side 64 × 2^k |
 | is the cubic exponent sharp? | [`Lower.square_growth`](OneBit/Lower.lean) | the last lit column distinguishes at least ⌊s/8⌋³ masks on a square of side s in the stable regime |
@@ -27,6 +28,15 @@ all declarations live under `OneBit`. the [full dependency report](axioms.txt) r
 5. [the direct census](Physical.md) separately computes the side-64 list using transposed site words. [the equality proof](OneBit/Reach.lean) identifies it with the forward calculation. [the schedule proof](OneBit/GeneralHistory.lean) connects an arbitrary chronological sequence of flips to the xor of the individual effects.
 
 the 1,458 rows include the starting state and intermediate states. 1,449 windows occur in the stable coarse calculation. 1,417 of these admit distant sources. the final 4 × 4 readout identifies some of their effects, leaving 1,147 distinct masks.
+
+## why the fifth row matters
+
+[`Odd.side768`](OneBit/Odd.lean) uses the same `General.positive` predicate as the dyadic theorem. the side parameter in that predicate is the quarter side, 192 in this example. lean stores the reflected centre (129, −130) of the physical source (−130, 129). [`Odd.counterexample`](OneBit/Odd.lean) covers all sides 96 × 2^k and all initial grids.
+
+1. [the seed](OneBit/OddSeed.lean) verifies the kernel recurrence on side three, including its twelve-step return. this is arithmetic on periodic shifts. the block tiling is used only on even boards.
+2. [the cover](OneBit/OddCover.lean) checks 108 distant centres and 48 time residues on side twelve. for each window it finds the word itself in the closed table or all eight of its children. every successful lookup checks the index and the word. induction puts every distant window from side 24 onwards in that table along this sequence of doublings.
+3. [the readout](OneBit/OddRead.lean) identifies the high sixteen bits of the five-row change with the four-row readout. [the exclusion](OneBit/OddAvoid.lean) checks the eight ways to get `b5a5` and all the incoming transitions. the fifth row must be `1010`.
+4. [the nearby edit](OneBit/OddWitness.lean) ends in `1001`. [the distant edit](OneBit/OddPair.lean) attains `1010` with the same first four rows. these are explicit constructions at every scale. [the census of all 46 missing changes](../docs/sizes.md) is a separate computation outside lean.
 
 ## which checks changed?
 
