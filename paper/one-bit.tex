@@ -12,22 +12,22 @@
 \definecolor{line}{HTML}{B7C3BF}
 \definecolor{light}{HTML}{E1EDE9}
 \hypersetup{pdftitle={Distant control of a reversible block cellular automaton},
- pdfauthor={Abedalaziz Alzweidi},pdfsubject={Private manuscript, 29 December 2026},
+ pdfauthor={Abedalaziz Alzweidi},pdfsubject={Research manuscript, 30 December 2026},
  pdfkeywords={cellular automata, regional controllability, finite fields, Lean},
  colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \newcommand{\smallcaps}[1]{{\addfontfeatures{LetterSpace=6}\textsc{#1}}}
 \newcommand{\folio}{\textcolor{ink}{\textbf{\thepage}}}
 \makeatletter
-\def\ps@private{%
+\def\ps@manuscript{%
   \def\@oddhead{\small\color{grey}\smallcaps{distant control of a reversible block automaton}\hfil\folio}%
   \def\@evenhead{\small\color{grey}\folio\hfil\smallcaps{abedalaziz alzweidi}}%
-  \def\@oddfoot{\footnotesize\color{grey}\hfil\emph{Private manuscript}\enspace\textperiodcentered\enspace 29 December 2026}%
-  \def\@evenfoot{\footnotesize\color{grey}29 December 2026\enspace\textperiodcentered\enspace\emph{Private manuscript}\hfil}}
-\def\ps@opening{\def\@oddhead{}\def\@oddfoot{\small\color{grey}\emph{Private manuscript}\hfill29 December 2026}}
+  \def\@oddfoot{\footnotesize\color{grey}\hfil\emph{Research manuscript}\enspace\textperiodcentered\enspace 30 December 2026}%
+  \def\@evenfoot{\footnotesize\color{grey}30 December 2026\enspace\textperiodcentered\enspace\emph{Research manuscript}\hfil}}
+\def\ps@opening{\def\@oddhead{}\def\@oddfoot{\small\color{grey}\emph{Research manuscript}\hfill30 December 2026}}
 \renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt plus -2pt}{7pt}{\large\bfseries\color{ink}}}
 \renewcommand{\@seccntformat}[1]{\textcolor{warm}{\csname the#1\endcsname.}\enspace}
 \makeatother
-\pagestyle{private}
+\pagestyle{manuscript}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{1pt}
 \setlength{\emergencystretch}{1.35em}
@@ -147,9 +147,9 @@ four ones. The gate is
 This is the gate $T_4$ of Aaronson, Grier and Schaeffer \cite{gate}.
 Each output is the XOR of the other three inputs. Since
 $\symbf{1}^{\mathsf T}\symbf{1}=0$, $B^2=I$ and $B^{\mathsf T}=B$.
-Phases alternate. The last forward layer has phase one unless specified
-otherwise. An edit of age $t\ge1$ toggles one bit before the last $t$ layers,
-starting with phase $t\bmod 2$.
+Phases alternate. Write $p_0$ for the final forward phase, normally one.
+An edit of age $t\ge1$ toggles one bit before the last $t$ layers. The first
+of these has phase $(p_0+t-1)\bmod 2$, hence $t\bmod 2$ when $p_0=1$.
 
 Use signed representatives $[-N/2,N/2)$ on each axis. The centred readout
 $R=I_w\times I_h$ has $I_w=[-\lfloor w/2\rfloor,\lceil w/2\rceil)$ on
@@ -319,8 +319,8 @@ two prescribed insets is realised by a field supported on $F$.
 
 Propagate the pair in both directions using \eqref{eq:rec}. For even $T$
 the middle insets coincide. For odd $T$ the tile sums one step left of the
-centre have the same allowed inset as those one step right. Thereafter
-insets shrink by one layer of padding per step outwards. Since $H$ enlarges
+centre have the same allowed inset as those one step right. The padding
+then decreases by one cell per step towards either endpoint. Since $H$ enlarges
 support by at most one cell on each edge, all these requirements hold.
 Reconstructing the fields forward and backward adds only tiles inside
 $F$. The middle field thus yields an invisible test, uniquely by
@@ -533,11 +533,12 @@ the precise position until it leaves. The same reasoning holds vertically.
 After $j\ge1$ reductions the width is $2\lceil w/2^{j+1}\rceil$, so
 $\log_2 L$ reductions give a $2\times2$ readout on side $N/L\ge128$.
 
-Table 1 now gives fixed input sets for the remaining refinements.
-Every distant window has at most $8^{\log_2 L}=L^3$ descendants.
-This proves stabilisation of each set separately and bounds the distant set.
-A coarse exterior window also has a distant representative, so appending
-the same low digits covers that case.
+Every distant window is an exterior window. At side 128 both sets
+contain 1,417 windows and hence coincide. By Table 1 this set is fixed
+under doubling. Each window has at most $8^{\log_2 L}=L^3$ descendants.
+The distant set of masks thus stabilises and has size at most $1417L^3$.
+For a coarse exterior window, appending the same low digits to a distant
+representative recovers the required mask.
 
 \emph{Exceptional sources.}
 A remaining exterior source has both coordinates in $[-L,L)$. Exchange
@@ -826,8 +827,8 @@ every local check but is absent from the one-edit set.
 \captext{Figure 6.}{Two distant impulses toggle complementary pixels. A filled cell denotes a change from the baseline. Hexadecimal words run from the top left, most significant bit first.}
 
 \sect{A nonlinear comparison}\label{sec:nonlinear}
-After applying $B$, XOR the AND of the northeast and southwest outputs
-into the northwest output. This extra operation is its own inverse because
+After applying $B$, XOR the AND of the north-east and south-west outputs
+into the north-west output. This extra operation is its own inverse because
 its two inputs remain unchanged. The composition is reversible. The
 background now matters, and the preceding superposition arguments no
 longer apply.
@@ -1032,8 +1033,8 @@ the ARM64 vector instructions used by the search. The proofs are portable. The f
 \id{results/} include both onsets, edit counts and per-seed observations.
 
 \sub{Limits of the results}
-The replacement theorem permits a change of age. It compares unions
-over a period. At a short deadline there is an elementary obstruction.
+On a dyadic board the replacement theorem compares unions over a full
+period. The age may change. A short deadline can prevent replacement.
 An edit just outside a readout can enter it in one layer if a tile
 straddles its boundary. A source more than one cell away in the maximum
 norm cannot. No equality at each fixed age is implied.

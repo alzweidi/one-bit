@@ -1,6 +1,6 @@
 # one bit measurements
 
-all runs here used the code in this repository on an apple m5 pro with 18 cpu cores, 24 gb of memory and apple clang 21.0.0. the c and c++ programs use native optimisation. the python analysis uses the standard library. run `make verify` from the project root for all deterministic checks. the [study plan](protocol.md) separates planned comparisons from exploratory follow-ups.
+all runs here used the code in this repository on an apple m5 pro with 18 cpu cores, 24 gb of memory and apple clang 21.0.0. the c and c++ programs use native optimisation. the python analysis uses the standard library. run `make verify` from the project root to reproduce the counts below. the [other checks](../README.md#reproduce-the-results) cover the proofs, the independent audits and the largest census. the [study plan](protocol.md) separates planned comparisons from exploratory follow-ups.
 
 ## a one-pixel challenge
 
@@ -14,7 +14,7 @@ for each seed from 70001 to 70016, each rule had exactly 3,072 × 64 edits at ag
 
 the linear rule produced exactly 1,147 distinct 4×4 pictures. the nonlinear rule, called `short` in the data, averaged 62,255.5625, or 94.9944% of the possible drawings. dividing by 1,147 gives 54.28 times the coverage. this ratio measures the number of drawings. all 32 runs and two boundary controls are in [control.csv](../results/control.csv).
 
-adding age 129 on seed 70001 creates a gap of exactly 64. of 199,680 candidates the linear rule still has 196,608 distinct boards, as predicted by its period. the nonlinear rule has 199,680. this example leaves open whether later collisions ever occur on that trajectory.
+adding age 129 on seed 70001 creates a gap of exactly 64. of 199,680 candidates the linear rule still has 196,608 distinct boards, as predicted by its period. the nonlinear rule has 199,680. with infinitely many ages and only finitely many boards, a repeat is inevitable. this run does not locate the first nonlinear repeat.
 
 ## how far one nonlinear flip goes
 

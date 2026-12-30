@@ -4,7 +4,7 @@ the [checker](../scripts/independent_check.py) starts from a unit impulse and co
 
 ## results
 
-for the linear rule, the set of effects on a centred 4×4 patch from one distant flip stabilises at **1,147** on every power-of-two side of at least 64. allowing any source outside the patch has the same effect from that point on. the exact sets on smaller sides differ.
+for the linear rule, the set of effects on a centred 4×4 patch from one distant flip stabilises at **1,147** on every power-of-two side of at least 64. allowing any source outside the patch has the same effect from that point on. the two sets differ on sides 16 and 32. on side 8 the two source regions coincide.
 
 | side | distant effects | exterior effects |
 |---:|---:|---:|

@@ -8,7 +8,7 @@ lean's standard library. there are no finite search certificates in this module.
 to check this file with lean 4.37.1 from the repository root, run
 
 ```sh
-lean formal/OneBit/Rectangles.lean
+(cd formal && lake env lean OneBit/Rectangles.lean)
 ```
 
 the namespace is `OneBit.Rectangles`. all grids contain boolean entries, and
