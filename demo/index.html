@@ -309,12 +309,12 @@ const buttons = [], pixels = [], sites = [];
 const present = new Uint8Array(4096), original = new Uint8Array(4096), edited = new Uint8Array(4096);
 const forward = new Uint8Array(16), inverse = new Uint8Array(16);
 let index, seed, target = 0x9ff6, pos = 0, age = 0, site = 0, frame, valid = false;
-let comparison=null, revision=0;
+let comparison=null, comparisonFailed=false, revision=0;
 let baseline=0;
 const mask=Array.from({length:16},()=>el('mask').appendChild(document.createElement('i')));
 function explainLimit(){
   const delta=target^baseline;
-  let text='Checking the drawing…', check=0;
+  let text=comparisonFailed?'Comparison unavailable.':'Checking the drawing…', check=0;
   el('challenge').disabled=!comparison;
   if(comparison){
     for(const [q,where] of [[0x6600,'top middle'],[0x0066,'bottom middle'],[0x0cc0,'left middle'],[0x0330,'right middle']]){
@@ -352,12 +352,19 @@ function showHits(){
 function clearComparison(){
   revision++;
   comparison=null;
+  comparisonFailed=false;
   for(const name of ['lin','non']){
     el(name).getContext('2d').clearRect(0,0,256,256);
     el(name+'Count').textContent='—';
   }
   el('pairSeed').textContent='Control experiment';
   el('ratio').textContent='Comparing both rules…';
+  showHits();
+}
+function comparisonUnavailable(){
+  comparison=null;
+  comparisonFailed=true;
+  el('ratio').textContent='Comparison unavailable. Try Solve again.';
   showHits();
 }
 async function compare(value,version){
@@ -385,10 +392,7 @@ async function compare(value,version){
     el('ratio').textContent='The nonlinear rule reaches '+(totals[1]/totals[0]).toFixed(1)+'× as many drawings.';
     showHits();
   }catch(e){
-    if(version===revision){
-      el('ratio').textContent='Comparison unavailable. Try Solve again.';
-      el('certificate').textContent='Comparison unavailable.';
-    }
+    if(version===revision)comparisonUnavailable();
   }
 }
 
@@ -680,8 +684,7 @@ async function solve() {
     if(version!==revision)return;
     index=null;
     reset('Search unavailable');
-    el('ratio').textContent='Comparison unavailable.';
-    el('certificate').textContent='Comparison unavailable.';
+    comparisonUnavailable();
     verdict('Solver offline','error');
     error.hidden=false;
     error.textContent=e.message;

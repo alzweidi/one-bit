@@ -153,7 +153,7 @@ main footer p{font-size:14px}
 </section>
 <footer>
   <p>The cross locates the flip on the 64 × 64 board. The hatched central square is off limits. The black rectangle marks the readout.</p>
-  <p>An ARM64 search finds the fewest mismatched pixels. The browser checks the result by reversing the board, flipping one bit and running it forwards.</p>
+  <p>The ARM64 search records the drawings. The browser picks the closest match, then checks it by reversing the board, flipping one bit and running it forwards.</p>
 </footer>
 </main>
 <script src="/brush.js"></script>
@@ -230,24 +230,32 @@ function nearest(){
 function show(){
   if(!ready)return;
   cache[w]=pattern;
+  el('targetHex').textContent=fmt(pattern,w*h);
+  for(let i=0;i<w*h;i++){
+    const on=!!(pattern&(1n<<BigInt(w*h-1-i)));
+    const draw=el('draw').children[i];
+    draw.setAttribute('aria-pressed',String(on));
+    draw.classList.toggle('on',on);
+  }
   const [index,value,distance]=nearest();
   const age=33+Math.floor(index/3072),site=sites[index%3072];
   if(index>=3072*(w===4?6144:352)||project(replay(age,site))!==value){
+    el('match').classList.remove('near');
     el('match').textContent='Replay mismatch';
     el('verify').textContent='The index failed verification.';
     el('where').textContent='';
     el('outputHex').textContent='—';
-    el('found').replaceChildren();
+    for(const cell of el('found').children)cell.classList.remove('on','miss');
+    el('total').textContent='—';
+    el('range').textContent='';
     el('adopt').hidden=true;
     el('locator').setAttribute('hidden','');
     el('legend').hidden=true;
     el('why').textContent='';
-    el('targetHex').textContent=fmt(pattern,w*h);
     el('found').setAttribute('aria-label','Result unavailable');
     return;
   }
   result=value;
-  el('targetHex').textContent=fmt(pattern,w*h);
   el('outputHex').textContent=fmt(value,w*h);
   el('match').classList.toggle('near',!!distance);
   el('match').textContent=distance?distance+' pixel'+(distance>1?'s':'')+' away':'Exact match';
@@ -262,9 +270,7 @@ function show(){
   el('range').textContent=w===4?'18,874,368 edits · ages 33–6,176':'1,081,344 edits · ages 33–384';
   el('adopt').hidden=el('legend').hidden=!distance;
   for(let i=0;i<w*h;i++){
-    const bit=1n<<BigInt(w*h-1-i),draw=el('draw').children[i],read=el('found').children[i];
-    draw.setAttribute('aria-pressed',String(!!(bit&pattern)));
-    draw.classList.toggle('on',!!(bit&pattern));
+    const bit=1n<<BigInt(w*h-1-i),read=el('found').children[i];
     read.classList.toggle('on',!!(bit&result));
     read.classList.toggle('miss',!!(bit&(pattern^result)));
   }

@@ -26,6 +26,10 @@ test('live solve, edit and resize during replay',async({page})=>{
   await expect(page.locator('#verdict')).toHaveText('✓ Verified');
   await expect(page.locator('#ratio')).toContainText('× as many');
   await page.screenshot({path:'build/solver.png',fullPage:true});
+  const metrics=await page.locator('.metrics').boundingBox();
+  await page.screenshot({path:'build/replay.png',clip:{
+    x:0,y:0,width:page.viewportSize().width,height:Math.floor(metrics.y)
+  }});
   await page.locator('#clear').click();
   await expect(page.locator('#read')).toHaveText('0000');
   await page.locator('#invert').click();
@@ -275,3 +279,51 @@ test('keep the first solution and seed controls in view on short laptop displays
     }
   }
 });
+
+test('a damaged index entry leaves the drawing editable and the next replay intact',async({page})=>{
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.route('**/data/4x5',async route=>{
+    const response=await route.fetch();
+    const data=await response.body();
+    // substitute a valid edit for the wrong drawing, so the replay must catch it.
+    data.writeUInt32LE(data.readUInt32LE(4*0xf9fd1),4*0x79fd1);
+    await route.fulfill({response,body:data});
+  });
+  await page.goto('/scale');
+  await expect(page.locator('#match')).toHaveText('Exact match');
+  const cell=page.locator('#draw button').first();
+  await cell.click();
+  await expect(page.locator('#match')).toHaveText('Replay mismatch');
+  await expect(page.locator('#targetHex')).toHaveText('79FD1');
+  await expect(page.locator('#outputHex')).toHaveText('—');
+  await expect(page.locator('#found .on, #found .miss')).toHaveCount(0);
+  await expect(page.locator('#locator')).toBeHidden();
+  await expect(page.locator('#adopt')).toBeHidden();
+  await expect.soft(cell).toHaveAttribute('aria-pressed','false',{timeout:500});
+  await cell.click();
+  await expect(page.locator('#verify')).toContainText('Verified');
+  await expect(page.locator('#outputHex')).toHaveText('F9FD1');
+  await expect(page.locator('#locator')).toBeVisible();
+  expect(errors).toEqual([]);
+  await expect(page.locator('#found i')).toHaveCount(20);
+  await expect(page.locator('#found .on')).toHaveCount(14);
+});
+
+for(const service of ['compare','solve']){
+  test('editing after a failed '+service+' request keeps the status until retry',async({page})=>{
+    await page.route('**/'+service+'/141',route=>route.fulfill({status:503,body:'Busy'}),{times:1});
+    await page.goto('/#141/2EBD');
+    const status=page.locator('#certificate');
+    await expect(status).toHaveText('Comparison unavailable.');
+    await page.getByRole('button',{name:'Row 1, column 2'}).click();
+    await expect(page.locator('#hex')).toHaveText('6EBD');
+    await expect(status).toHaveText('Comparison unavailable.',{timeout:500});
+    await expect(page.locator('#challenge')).toBeDisabled();
+    await expect(page.locator('#verdict')).toHaveText(service==='solve'?'Solver offline':'✓ Verified');
+    await page.locator('#search').click();
+    await expect(status).toContainText('top middle');
+    await expect(page.locator('#challenge')).toBeEnabled();
+    await expect(page.locator('#verdict')).toHaveText('✓ Verified');
+  });
+}
