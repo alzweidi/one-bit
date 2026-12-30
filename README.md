@@ -65,6 +65,8 @@ make demo
 
 open [the solver](http://127.0.0.1:61472/). the first build prepares the larger drawing index. stop the server with control-c.
 
+drag across the target to paint or erase a stroke. **first change** shows when the two histories first diverge at each cell. switch to **difference** to see just the cells that disagree at the selected tick. hover over a cell to inspect it, or drag the trace below the board to scrub through the replay. the height of each bar gives the number of cells that differ at that tick.
+
 [![the final missing 4 × 5 drawing and the distant flip that produced it](docs/images/scale.png)](http://127.0.0.1:61472/scale)
 
 - [find the last picture](http://127.0.0.1:61472/scale). for seed 91001 the search found all 1,048,576 possible 4 × 5 drawings. the last one appeared at age 5,850. that is a result for one starting board.
