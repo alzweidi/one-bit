@@ -66,13 +66,16 @@ test('delayed merge at the third tick',async({page})=>{
   await page.goto('/');
   await page.getByRole('link',{name:/converge/}).click();
   await expect(page.locator('#count')).toHaveText('1 cell differs');
+  await expect(page.locator('#difference .live')).toHaveCount(1);
   await page.locator('#play').click();
-  for(const w of [320,359,360,361,375,390,619,620,621,768,1280]){
+  for(const w of [320,359,360,361,375,390,619,620,621,719,720,721,759,760,761,768,959,960,961,1280]){
     await fit(page,w);
     await page.getByRole('button',{name:'Tick 2',exact:true}).click({timeout:1500});
     await expect(page.locator('#count')).toHaveText('2 cells differ');
+    await expect(page.locator('#difference .live')).toHaveCount(2);
     await page.getByRole('button',{name:'Tick 3',exact:true}).click();
     await expect(page.locator('#count')).toHaveText('All 64 cells match');
+    await expect(page.locator('#difference .live')).toHaveCount(0);
   }
   await page.screenshot({path:'build/merge.png',fullPage:true});
   await page.getByRole('button',{name:'Tick 6',exact:true}).click();
@@ -141,12 +144,13 @@ test('larger targets verify the last 4 by 5 drawing and closest larger solutions
   await expect(page.locator('#match')).toHaveText('Exact match');
   await expect(page.locator('#targetHex')).toHaveText('F9FD1');
   await expect(page.locator('#where')).toContainText('(9, 0)');
+  await expect(page.locator('#marker')).toHaveAttribute('transform', 'translate(9.5 0.5)');
   await expect(page.locator('#where')).toContainText('5,850');
   await expect(page.locator('#verify')).toContainText('Verified');
   await page.locator('#draw button').first().click();
   await expect(page.locator('#targetHex')).toHaveText('79FD1');
   await expect(page.locator('#outputHex')).toHaveText('79FD1');
-  for(const w of [320,375,390,599,600,601,759,760,761,768,1280]){
+  for(const w of [320,375,390,599,600,601,719,720,721,759,760,761,768,959,960,961,1280]){
     await fit(page,w);
     await page.locator('#size8').click();
     await page.locator('#clear').click();
@@ -186,4 +190,88 @@ test('larger targets verify the last 4 by 5 drawing and closest larger solutions
   await page.screenshot({path:'build/scale.png',fullPage:true});
   await page.getByRole('link',{name:/Back to solver/}).click();
   await expect(page.locator('#verdict')).toHaveText('✓ Verified');
+});
+
+test('inspect first changes, scrub the trace and paint one stroke', async ({page}) => {
+  await page.goto('/#141/9FF6');
+  await expect(page.locator('#verdict')).toHaveText('✓ Verified');
+  const spread = page.getByRole('button',{name:'First change',exact:true});
+  const live = page.getByRole('button',{name:'Difference',exact:true});
+  await expect(spread).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#diff')).toHaveText('2,088 changed');
+  const canvas = page.locator('#world');
+  const original = await canvas.evaluate(el=>el.toDataURL());
+  await live.click();
+  await expect(live).toHaveAttribute('aria-pressed','true');
+  expect(await canvas.evaluate(el=>el.toDataURL())).not.toBe(original);
+  await page.locator('#time').press('Home');
+  await expect(page.locator('#diff')).toHaveText('1 changed');
+  await page.locator('#next').click();
+  await expect(page.locator('#tick')).toHaveText('Tick 1 / 66');
+  await page.locator('#prev').click();
+  await expect(page.locator('#prev')).toBeDisabled();
+  await spread.click();
+  await page.locator('#time').press('End');
+  await expect(page.locator('#next')).toBeDisabled();
+  expect(await canvas.evaluate(el=>el.toDataURL())).toBe(original);
+  await page.locator('#clear').click();
+  const pos = async col => {
+    const b = await page.getByRole('button',{name:'Row 1, column '+col}).boundingBox();
+    return [b.x+b.width/2,b.y+b.height/2];
+  };
+  await page.mouse.move(...await pos(1));
+  await page.mouse.down();
+  await page.mouse.move(...await pos(4),{steps:14});
+  await page.mouse.move(...await pos(2),{steps:10});
+  await page.mouse.up();
+  await expect(page.locator('#read')).toHaveText('F000');
+  await page.getByRole('button',{name:'Row 1, column 1'}).press('Space');
+  await expect(page.locator('#read')).toHaveText('7000');
+  await page.locator('#play').click();
+  for (const width of [320,373,374,375,390,559,560,561,719,720,721,767,768,769,819,820,821,959,960,961,1280]) {
+    await fit(page,width);
+    await live.click();
+    await spread.click();
+  }
+  await page.locator('#time').press('End');
+  await expect(page.locator('#verdict')).toHaveText('✓ Verified');
+  await page.goto('/#80015/D5F7');
+  await expect(page.locator('#verdict')).toHaveText('Unreachable');
+  for(const id of ['next','prev','play','time']) await expect(page.locator('#'+id)).toBeDisabled();
+});
+
+test('apply one brush value across the larger grids, including the high bit',async({page})=>{
+  await page.goto('/scale');
+  await expect(page.locator('#match')).toHaveText('Exact match');
+  for(const [w,n,hex] of [[4,20,'F0000'],[8,64,'FF00000000000000']]){
+    await page.locator('#size'+w).click();
+    await page.locator('#clear').click();
+    const cells=page.locator('#draw button');
+    await expect(cells).toHaveCount(n);
+    const point=async i=>{
+      const b=await cells.nth(i).boundingBox();
+      return [b.x+b.width/2,b.y+b.height/2];
+    };
+    for(const expected of [hex, '0'.repeat(hex.length)]){
+      await page.mouse.move(...await point(0));
+      await page.mouse.down();
+      await page.mouse.move(...await point(w-1));
+      await page.mouse.move(...await point(0),{steps:6});
+      await page.mouse.up();
+      await expect(page.locator('#targetHex')).toHaveText(expected,{timeout:1500});
+      await expect(page.locator('#verify')).toContainText('Verified');
+    }
+  }
+});
+
+test('keep the first solution and seed controls in view on short laptop displays',async({page})=>{
+  await page.goto('/#141/9FF6');
+  await expect(page.locator('#verdict')).toHaveText('✓ Verified');
+  for (const [width,height] of [[1265,712],[1280,720],[1280,799],[1280,800],[1280,801],[1440,900]]) {
+    await page.setViewportSize({width,height});
+    for (const id of ['play','time','search','seed','target','read']) {
+      const box=await page.locator('#'+id).boundingBox();
+      expect(box.y+box.height,id+' at '+width+' × '+height).toBeLessThanOrEqual(height);
+    }
+  }
 });
