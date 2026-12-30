@@ -1,125 +1,162 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Larger drawings · One Bit</title>
+<title>One bit / Larger drawings</title>
+<link rel="stylesheet" href="/instrument.css">
 <style>
-:root{color-scheme:dark;--ink:#f1f6f3;--mint:#86f7cb;--amber:#ffc072;--muted:#a4b3b5;--line:#2e373a;--mono:ui-monospace,'SFMono-Regular',Menlo,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:#0e1214;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-main{width:min(100%,1060px);margin:auto;padding:0 28px 40px}
-header,.row,.choices,.pair,.actions,.brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
-header{padding:23px 0;border-bottom:1px solid var(--line)}
-.brand{font-size:21px;font-weight:660;letter-spacing:-.7px}
-svg{width:26px}
-a{color:var(--mint);text-underline-offset:4px}
-h1,h2{line-height:1.1;letter-spacing:-.04em;font-weight:590;margin:10px 0 12px}
-h1{font-size:clamp(32px,4.5vw,47px)}
-h2{font-size:clamp(24px,3vw,31px)}
-p{margin:0 0 16px;color:var(--muted);max-width:68ch}
-.intro{margin:32px 0 23px}
-.mini,.label,.number{font:12px/1.5 var(--mono);color:var(--muted)}
-.label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px}
-button{cursor:pointer;touch-action:manipulation;color:var(--ink);border:1px solid #374245;background:#1e2629;min-height:42px;min-width:0;padding:0 14px;font:550 14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;border-radius:8px}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-button:hover:not(:disabled){border-color:var(--mint)}
-.choices{justify-content:flex-start;gap:6px;flex-wrap:wrap}
-.choices button[aria-pressed=true],#adopt{color:#04271c;background:var(--mint);border-color:var(--mint)}
-.lab{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px)}
-.tray{background:#141a1c;padding:20px;border:1px solid var(--line);border-radius:16px}
-.pair{gap:18px}
-figure{margin:0;flex:1;min-width:0}
-figcaption{margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:4px;aspect-ratio:var(--w)/var(--h);align-content:stretch}
-.grid>*{border:1px solid #394446;border-radius:clamp(2px,0.4vw,6px);min-height:0;background:#242d30;padding:0}
-.grid .on{background:var(--mint);border-color:var(--mint)}
-.grid .miss{box-shadow:inset 0 0 0 3px var(--amber);border-color:#73532d}
-.number{margin-top:9px;overflow-wrap:anywhere}
-.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:16px;gap:6px}
-.actions button{font-size:13px;padding:0 11px}
-#match{color:var(--mint)}
-#match.near{color:var(--amber)}
-#where{font-size:19px;line-height:1.4;margin-bottom:9px;letter-spacing:-.35px}
-#verify{color:var(--mint);margin-bottom:18px}
-#why{font-size:14px}
-#summary{border-top:1px solid var(--line);padding-top:18px}
-#summary strong{display:block;font:19px/1.6 var(--mono);margin-bottom:5px}
-#summary p{font-size:14px;margin:0}
-#legend{font-size:13px;margin:12px 0 0;color:var(--amber)}
-footer{border-top:1px solid var(--line);margin:28px 0 0;padding-top:22px}
-footer p{font-size:14px;max-width:85ch}
+main{padding-block:clamp(24px,4vw,52px) 32px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
+main h1,main h2{font-weight:600;line-height:1.04;letter-spacing:-.045em;margin:0}
+main h1{font-size:clamp(36px,4.5vw,60px)}
+main h2{font-size:clamp(30px,3.1vw,44px)}
+main p{font-size:15px;line-height:1.5;margin:0;color:var(--grey);text-wrap:pretty}
+.intro p{max-width:49ch;margin-top:12px}
+.lab{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(26px,5vw,68px);padding:30px 0}
+.choices,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.choices button{transition:none;border-radius:0;font:14px var(--mono);padding-inline:clamp(10px,1.5vw,20px);border-color:var(--line);white-space:nowrap}
+.choices button+button{border-left:none}
+.choices button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+.pair figure{margin:0;padding:clamp(12px,1.8vw,22px);min-width:0}
+.pair figure:first-child{border:1px solid var(--line);background:var(--paper)}
+.pair figure:last-child{background:var(--plate);color:var(--paper);border:1px solid var(--plate)}
+.lab .label{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.pair figcaption{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pair svg{width:15px;height:15px}
+.grid{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));grid-template-rows:repeat(var(--h),minmax(0,1fr));gap:clamp(2px,.3vw,4px);aspect-ratio:var(--w)/var(--h)}
+.grid>*{border:none;border-radius:0;min-height:0;min-width:0;padding:0;background:#deded6;position:relative}
+#draw{touch-action:none;user-select:none;-webkit-user-select:none}
+#draw button{min-height:0;height:100%;padding:0;transition:none}
+#draw button.on{background:var(--ink)}
+#draw button:hover{box-shadow:inset 0 0 0 2px var(--signal)}
+#draw button:focus-visible{z-index:1;outline:2px solid var(--signal);outline-offset:1px}
+#found i{background:#353532}
+#found .on{background:var(--signal)}
+#found .miss::after{content:"";position:absolute;inset:24%;background:var(--paper);clip-path:polygon(0 14%,14% 0,50% 36%,86% 0,100% 14%,64% 50%,100% 86%,86% 100%,50% 64%,14% 100%,0 86%,36% 50%)}
+#found .miss.on::after{background:var(--ink)}
+.number{margin-top:16px;font:13px/1.4 var(--mono);overflow-wrap:anywhere}
+.number::before{content:"0x";opacity:.7}
+.actions{margin-top:16px}
+.actions button{padding-inline:12px}
+#adopt{margin-left:auto;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#adopt:hover{background:var(--signal);color:var(--ink);border-color:var(--signal)}
+#legend{font-size:13px;margin-top:10px}
+.solution{align-self:center}
+.solution .label{display:block;color:var(--grey);margin-bottom:10px}
+#why{margin-top:12px;max-width:42ch}
+.location{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:104px;padding-block:18px;border-block:1px solid var(--line);margin-block:24px}
+#where{font:500 15px/1.5 var(--mono);max-width:22ch;text-wrap:balance}
+#verify{font-size:13px;margin-top:6px;color:var(--grey)}
+#locator{flex:none;width:clamp(68px,7.5vw,94px);height:auto}
+#summary strong{display:block;font:500 clamp(16px,1.6vw,20px)/1.4 var(--mono);letter-spacing:-.04em;overflow-wrap:anywhere}
+#summary p{font:13px/1.4 var(--mono);margin-top:6px}
+main footer{display:grid;grid-template-columns:1fr 1fr;gap:12px 6%;border-top:1px solid var(--line);padding:20px 0}
+main footer p{font-size:14px}
+@media(max-width:960px){
+  .lab:has(.dense){grid-template-columns:100%}
+}
 @media(max-width:760px){
-main{max-width:580px;padding:0 16px 32px}
-.lab{grid-template-columns:1fr;gap:22px}
-.intro{margin:22px 0 16px}
-header{padding:16px 0}
-button{min-height:44px}
+  main{max-width:660px}
+  .lab{grid-template-columns:100%;gap:24px;padding:20px 0 24px}
+  .intro{padding-bottom:18px}
+  .intro p,#why{max-width:none}
+  .choices{width:100%}
+  .actions button,.choices button{min-height:44px}
+  .location{margin-block:16px;padding-block:12px}
+  #where{max-width:none}
+  main footer{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-.tray{padding:14px}
-.choices{display:grid;grid-template-columns:repeat(4,1fr)}
-.choices button{padding:0 3px}
-.pair{gap:11px}
-.grid{gap:3px}
-.label{letter-spacing:1px}
-.number{font-size:11px}
-.actions button{padding:0 9px}
-}
-@media(max-width:600px){
-.tray.dense .pair{display:grid;grid-template-columns:1fr}
-.tray.dense figure:last-child{display:grid;grid-template-columns:1fr 96px;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
-.tray.dense figure:last-child .grid{grid-row:1/3;grid-column:2;gap:2px}
-.tray.dense .grid .miss{box-shadow:inset 0 0 0 1px var(--amber);border-color:var(--amber)}
+  .pair{gap:8px}
+  .pair figure{padding:10px}
+  .pair figcaption{margin-bottom:10px}
+  .number{margin-top:10px;font-size:12px}
+  .choices button,.actions button{padding-inline:8px}
+  .actions button{font-size:13px}
+  .tray.dense .pair{grid-template-columns:1fr}
+  .tray.dense figure:last-child{display:grid;grid-template-columns:1fr minmax(95px,36%);gap:12px;align-content:center;align-items:center}
+  .tray.dense figure:last-child figcaption{align-self:end;margin:0}
+  .tray.dense figure:last-child .number{align-self:start;margin:0}
+  .tray.dense #found{grid-row:1/3;grid-column:2}
+  #adopt{margin:0}
 }
 </style>
 </head>
 <body>
+<!-- masthead -->
 <main>
-<header>
- <div class="brand"><svg aria-hidden="true" viewBox="0 0 28 28" fill="#86f7cb"><path d="M0 0h8v8H0zM10 0h8v8h-8zM20 10h8v8h-8zM0 10h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8z"/><path fill="#ffc072" d="M20 0h8v8h-8z"/></svg>One Bit</div>
- <a href="/">← Back to solver</a>
-</header>
-<div class="intro">
- <div class="label">Larger drawings · Seed 91001</div>
- <h1>How much can one flip draw?</h1>
- <p>Every 4 × 5 drawing has a solution in this world. Try a bigger canvas to see which pixels a single flip can get right.</p>
- <div class="choices" aria-label="Drawing size">
-   <button id="size4">4 × 5</button><button id="size5">5 × 5</button>
-   <button id="size6">6 × 6</button><button id="size8">8 × 8</button>
- </div>
-</div>
+<section class="intro">
+  <div>
+    <h1>Larger drawings</h1>
+    <p>Draw a target. The readout shows the closest pattern one distant flip can produce in this search.</p>
+  </div>
+  <div class="choices" role="group" aria-label="Drawing size">
+    <button id="size4">4 × 5</button><button id="size5">5 × 5</button>
+    <button id="size6">6 × 6</button><button id="size8">8 × 8</button>
+  </div>
+</section>
 <section class="lab" aria-label="Drawing solver">
- <div class="tray">
-  <div class="pair">
-    <figure><figcaption class="label">Draw target</figcaption><div class="grid" id="draw"></div><div class="number" id="targetHex"></div></figure>
-    <figure><figcaption class="label">Best result</figcaption><div class="grid" id="found"></div><div class="number" id="outputHex"></div></figure>
+  <div class="tray">
+    <div class="pair">
+      <figure>
+        <figcaption class="label">Target
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 14l1-4L12 1l3 3-9 9-4 1ZM10 3l3 3"/></svg>
+        </figcaption>
+        <div class="grid" id="draw" role="group" aria-label="Edit target"></div>
+        <div class="number" id="targetHex"></div>
+      </figure>
+      <figure>
+        <figcaption class="label">Readout
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5M5 8h6M8 5v6"/></svg>
+        </figcaption>
+        <div class="grid" id="found" role="img" aria-label="Best result"></div>
+        <div class="number" id="outputHex"></div>
+      </figure>
+    </div>
+    <div class="actions">
+      <button id="clear">Clear</button><button id="invert">Invert</button>
+      <button id="example">Last drawing</button>
+      <button id="adopt" hidden>Use closest</button>
+    </div>
+    <p id="legend" hidden>Crosses mark the pixels that differ.</p>
   </div>
-  <div class="actions">
-    <button id="clear">Clear</button><button id="invert">Invert</button>
-    <button id="example">Last drawing</button>
-    <button id="adopt" hidden>Use closest</button>
+  <div class="solution" aria-live="polite">
+    <div class="label">Seed 91001 · 64 × 64 board</div>
+    <h2 id="match">Loading drawings…</h2>
+    <p id="why"></p>
+    <div class="location">
+      <div>
+        <div id="where"></div>
+        <div id="verify"></div>
+      </div>
+      <svg id="locator" viewBox="-4 -4 72 72" aria-hidden="true" hidden>
+        <defs>
+          <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M0 4L4 0" stroke="#b7b7af" stroke-width=".7"/>
+          </pattern>
+        </defs>
+        <rect width="64" height="64" fill="none" stroke="var(--grey)" stroke-width=".7"/>
+        <rect x="16" y="16" width="32" height="32" fill="url(#hatch)"/>
+        <rect id="readoutArea" fill="var(--ink)"/>
+        <path id="marker" fill="var(--signal)" d="M-1-4h2v3h3v2H1v3h-2V1h-3v-2h3Z"/>
+      </svg>
+    </div>
+    <div id="summary">
+      <div class="label">Patterns reached</div>
+      <strong id="total">—</strong>
+      <p id="range"></p>
+    </div>
   </div>
-  <p id="legend" hidden>Amber outlines show pixels that differ.</p>
- </div>
- <div aria-live="polite">
-   <div class="label">One remote flip</div>
-   <h2 id="match">Loading drawings…</h2>
-   <div id="where"></div>
-   <div class="mini" id="verify"></div>
-   <p id="why"></p>
-   <div id="summary">
-     <div class="label">Different drawings reached</div>
-     <strong id="total">—</strong>
-     <p id="range"></p>
-   </div>
- </div>
 </section>
 <footer>
- <p>Each result comes from a native ARM64 search on a 64 × 64 world. The browser reverses the world, flips the indicated cell and plays it forward to check the result. Larger drawings use a shorter search window. The closest result has the fewest differing pixels among all edits in that window.</p>
+  <p>The cross locates the flip on the 64 × 64 board. The hatched central square is off limits. The black rectangle marks the readout.</p>
+  <p>An ARM64 search finds the fewest mismatched pixels. The browser checks the result by reversing the board, flipping one bit and running it forwards.</p>
 </footer>
 </main>
+<script src="/brush.js"></script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
@@ -202,6 +239,11 @@ function show(){
     el('outputHex').textContent='—';
     el('found').replaceChildren();
     el('adopt').hidden=true;
+    el('locator').setAttribute('hidden','');
+    el('legend').hidden=true;
+    el('why').textContent='';
+    el('targetHex').textContent=fmt(pattern,w*h);
+    el('found').setAttribute('aria-label','Result unavailable');
     return;
   }
   result=value;
@@ -210,8 +252,11 @@ function show(){
   el('match').classList.toggle('near',!!distance);
   el('match').textContent=distance?distance+' pixel'+(distance>1?'s':'')+' away':'Exact match';
   el('where').textContent='Flip ('+(site%64)+', '+(site>>6)+'), '+number(age)+' ticks earlier';
-  el('verify').textContent='✓ Verified by replay';
-  el('why').textContent=w===4?(pattern===0xF9FD1n?'This was the last drawing to appear. At 5,849 ticks back, every other drawing already had a solution.':'The index contains a solution for every 20-bit drawing on this seed.'):
+  el('verify').textContent='Verified by replay';
+  el('found').setAttribute('aria-label','Readout '+fmt(value,w*h)+'. '+el('match').textContent);
+  el('marker').setAttribute('transform','translate('+(site%64+.5)+' '+((site>>6)+.5)+')');
+  el('locator').removeAttribute('hidden');
+  el('why').textContent=w===4?(pattern===0xF9FD1n?'All other 1,048,575 patterns had appeared by 5,849 ticks. This one took one more.':'The index contains a solution for every 20-bit drawing on this seed.'):
     (distance?'No exact solution appeared in this window. Use the closest result to make a reachable drawing.':'This drawing has a solution even in the shorter window.');
   el('total').textContent=number(counts[w])+' of '+(w===8?'2⁶⁴':number(2**(w*h)));
   el('range').textContent=w===4?'18,874,368 edits · ages 33–6,176':'1,081,344 edits · ages 33–384';
@@ -233,6 +278,7 @@ function select(k){
   document.querySelector('.tray').classList.toggle('dense',w>=5);
   document.documentElement.style.setProperty('--w',w);
   document.documentElement.style.setProperty('--h',h);
+  for(const [key,value] of [['x',32-(w>>1)],['y',32-(h>>1)],['width',w],['height',h]])el('readoutArea').setAttribute(key,value);
   for(const size of widths)el('size'+size).setAttribute('aria-pressed',String(size===w));
   el('example').textContent=w===4?'Last drawing':'Load example';
   el('draw').replaceChildren();el('found').replaceChildren();
@@ -251,15 +297,22 @@ async function get(path,words){
   if(data.length!==words)throw Error('Index incomplete');
   return data;
 }
+attachBrush(el('draw'), () => w, (mask, draw) => {
+  const next = draw ? pattern | mask : pattern & ~mask;
+  if (next !== pattern) {
+    pattern = next;
+    show();
+  }
+});
 el('clear').onclick=()=>{pattern=0n;show()};
 el('invert').onclick=()=>{pattern^=(1n<<BigInt(w*h))-1n;show()};
 el('adopt').onclick=()=>{pattern=result;show()};
 el('example').onclick=example;
 for(const k of widths)el('size'+k).onclick=()=>select(k);
-for(const b of document.querySelectorAll('button'))b.disabled=true;
+for(const b of document.querySelectorAll('main button'))b.disabled=true;
 Promise.all([get('/data/4x5',1<<20),get('/data/8x8',2*1081344)]).then(data=>{
   [full,raw]=data;ready=true;
-  for(const b of document.querySelectorAll('button'))b.disabled=false;
+  for(const b of document.querySelectorAll('main button'))b.disabled=false;
   select(4);
 }).catch(err=>{
   el('match').textContent='Search unavailable';

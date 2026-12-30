@@ -85,7 +85,17 @@ class Handler(BaseHTTPRequestHandler):
         pages = {'/': 'index.html', '/experiment': 'experiment.html', '/scale': 'scale.html'}
         if self.path in pages:
             filename = pages[self.path]
-            return self.reply(200, (HERE / filename).read_bytes(), 'text/html; charset=utf-8')
+            header = (HERE / 'masthead.html').read_text()
+            if self.path != '/':
+                header = header.replace('<a href="/">', '<a href="/" aria-label="Back to solver">')
+            current = f'<a href="{self.path}"'
+            header = header.replace(current, current + ' aria-current="page"')
+            page = (HERE / filename).read_text().replace('<!-- masthead -->', header)
+            return self.reply(200, page.encode(), 'text/html; charset=utf-8')
+        if self.path == '/instrument.css':
+            return self.reply(200, (HERE / 'instrument.css').read_bytes(), 'text/css; charset=utf-8')
+        if self.path == '/brush.js':
+            return self.reply(200, (HERE / 'brush.js').read_bytes(), 'text/javascript; charset=utf-8')
         if self.path == '/favicon.ico':
             return self.reply(204, b'')
         datasets = ('/data/4x5', '/data/8x8')

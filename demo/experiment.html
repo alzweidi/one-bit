@@ -1,100 +1,127 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When two flips become one · One Bit</title>
+<title>One bit / Convergence</title>
+<link rel="stylesheet" href="/instrument.css">
 <style>
-:root{color-scheme:dark;--page:#0e1214;--panel:#141a1c;--line:#2e373a;--ink:#f1f6f3;--muted:#a4b3b5;--mint:#86f7cb;--amber:#ffc072;--mono:ui-monospace,'SFMono-Regular',Menlo,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-main{width:min(100%,850px);margin:0 auto;padding:0 24px 24px}
-header,.legend,.controls,.status,.brand,.legend span,a,.ticks,button{display:flex;align-items:center}
-header{justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.brand{font-size:21px;font-weight:670;letter-spacing:-.8px;gap:11px}
-a{color:var(--mint);font-weight:500;gap:7px;min-height:44px;text-decoration:none}
-a:hover{text-decoration:underline}
-h1{font-size:clamp(30px,5vw,44px);font-weight:580;letter-spacing:-.045em;line-height:1.07;text-wrap:balance;margin:24px 0 12px}
-p{margin:0;color:var(--muted);max-width:74ch;text-wrap:pretty}
-.boards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,42px);padding:20px 0 14px}
-figure{margin:0;min-width:0}
-figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:9px}
-figcaption strong{font-size:17px;font-weight:530}
-figcaption span,.counter,.ticks button,small{font:13px/1.45 var(--mono);color:var(--muted)}
-.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:min(100%,max(235px,calc(100svh - 460px)));aspect-ratio:1;margin:auto;gap:clamp(3px,.58vw,5px);padding:clamp(7px,1.5vw,12px);background:#090e10;box-shadow:0 0 0 1px var(--line);border-radius:12px}
-.board i{border-radius:8%;background:#222d30;position:relative}
-.board i.live{background:var(--mint)}
-.board i.changed::after{content:'';position:absolute;inset:9%;border-radius:50%;border:clamp(2px,.42vw,4px) solid var(--amber);background:#101617;box-shadow:0 0 0 1px #141a1c}
-.board i.live.changed::after{background:var(--mint)}
-.legend{justify-content:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+main{padding-block:clamp(24px,4vw,52px) 32px}
+.intro{padding-bottom:24px;border-bottom:1px solid var(--line)}
+main h1,main h2{font-weight:600;line-height:1.04;letter-spacing:-.045em;margin:0}
+main h1{font-size:clamp(36px,4.5vw,60px);text-wrap:balance}
+main h2{font-size:clamp(30px,3.1vw,44px)}
+main p{font-size:15px;line-height:1.5;color:var(--grey);text-wrap:pretty;margin:0}
+.intro p{margin-top:12px;max-width:66ch}
+.lab{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:clamp(26px,5vw,68px);padding:30px 0}
+.plate{background:var(--plate);color:var(--paper);padding:clamp(17px,2.1vw,28px)}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,34px)}
+.boards figure{margin:0;min-width:0}
+.boards figcaption,.legend,.legend span,.controls,.ticks,#play,.reading{display:flex;align-items:center}
+.boards figcaption{flex-wrap:wrap;gap:2px 8px;justify-content:space-between;margin-bottom:14px}
+.boards figcaption strong,.reading,.controls #counter{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.boards figcaption span{font:12px/1.4 var(--mono);color:#c3c3b9}
+.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;gap:clamp(2px,.29vw,4px)}
+.board i{background:#353532;position:relative}
+.board i.live,.legend i{background:var(--signal)}
+.board i.changed::after,.legend span+span i{content:"";position:absolute;inset:20%;background:transparent;border-radius:50%;border:2px solid var(--paper)}
+.board i.changed.live::after{border-color:var(--ink)}
+.legend{gap:8px 20px;flex-wrap:wrap;color:#d6d6ce;font-size:13px;margin-top:18px}
 .legend span{gap:7px}
-.legend i{width:11px;height:11px;background:var(--mint);border-radius:2px}
-.legend span+span i{background:none;border:2px solid var(--amber);border-radius:50%}
-.controls{gap:10px;margin:20px 0 12px}
-button{background:#1e2629;border:1px solid #374245;border-radius:8px;min-width:44px;height:44px;color:var(--ink);font:550 14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer;justify-content:center;gap:6px;touch-action:manipulation}
-button:hover{background:#2d393b;border-color:#798b8e}
-button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-#play{background:var(--mint);color:#05271b;border-color:transparent;min-width:98px}
-#play:hover{background:#c0ffe9}
-.ticks{flex:1;justify-content:space-between;gap:5px}
-.ticks button{flex:1;font-size:15px}
-.ticks button[aria-pressed=true]{color:var(--ink);background:#254037;border-color:var(--mint);font-weight:650}
-#counter{font:14px/1.45 var(--mono);color:var(--muted);padding:0 7px}
-.status{gap:12px 24px;padding:16px 0;border-block:1px solid var(--line);justify-content:space-between}
-#count{color:var(--amber);font-size:18px;letter-spacing:-.4px;flex:none;font-weight:550}
-#count.same{color:var(--mint)}
-#caption{font-size:14px;max-width:55ch}
-footer{font-size:13px;color:var(--muted);margin:15px 0 0}
+.legend i,.legend span+span i{width:11px;height:11px;position:static}
+.controls{flex-wrap:wrap;gap:12px;margin-top:16px}
+.controls button{min-height:44px}
+#play{gap:7px;background:var(--signal);color:var(--ink);border-color:transparent;min-width:106px;justify-content:center;font-weight:600}
+#play:hover{background:#ff713e}
+.ticks{flex:1;gap:0}
+.ticks button{transition:none;flex:1;padding:0;font:14px var(--mono);border-radius:0;border-color:var(--line)}
+.ticks button+button{border-left:none}
+.ticks button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.controls #counter{color:var(--grey);margin-left:auto;white-space:nowrap}
+.reading{margin-bottom:18px;gap:14px;color:var(--grey)}
+.reading::after{content:"";height:1px;background:var(--line);flex:1}
+#caption{margin-top:12px;max-width:42ch;min-height:4.5em}
+#difference{width:clamp(112px,13vw,160px);margin-bottom:22px}
+#difference i{background:#dfdfd8}
+#difference i.live{background:var(--ink)}
+main footer{display:grid;grid-template-columns:1fr 1fr;gap:12px 6%;border-top:1px solid var(--line);padding:20px 0}
+main footer p{font-size:14px}
+@media(max-width:960px){
+  .controls{gap:10px;margin-top:12px}
+  .ticks{order:3;flex-basis:100%}
+}
+@media(max-width:760px){
+  main{max-width:660px}
+  .lab{grid-template-columns:100%;gap:24px;padding:20px 0 24px}
+  .intro{padding-bottom:18px}
+  .reading{grid-column:1/-1;margin:0}
+  .status{display:grid;grid-template-columns:clamp(66px,16vw,110px) 1fr;gap:14px;align-items:center}
+  #difference{width:100%;margin:0}
+  #count{font-size:clamp(23px,4.5vw,32px)}
+  #caption{min-height:0;margin-top:6px;font-size:14px}
+  main footer{grid-template-columns:1fr}
+}
 @media(max-width:620px){
-  main{padding-inline:14px}
-  figcaption{flex-direction:column}
-  figcaption span{font-size:12px}
-  .status{display:block}
-  #caption{margin-top:4px}
-  .controls{flex-wrap:wrap;justify-content:space-between;gap:10px}
-  .ticks{flex-basis:100%;gap:3px}
+  .plate{padding:14px}
+  .boards{gap:14px}
+  .boards figcaption{align-items:flex-start;flex-direction:column;margin-bottom:10px}
+  .boards figcaption span{font-size:11px}
+  .legend{font-size:12px;gap:8px 14px;margin-top:14px}
+  .board i.changed::after{inset:14%}
 }
 @media(max-width:360px){
-  main{padding-inline:6px}
-  .ticks{gap:0}
-  .legend{gap:12px;font-size:12px}
-  figcaption strong{font-size:15px}
-  figcaption span{font-size:11px}
+  .plate{padding:10px}
+  .boards{gap:10px}
+  .legend{gap:6px 12px}
+  .legend span{gap:5px}
+  .legend i,.legend span+span i{height:9px;width:9px}
 }
 </style>
 </head>
 <body>
+<!-- masthead -->
 <main>
-<header>
-  <div class="brand"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28" fill="#86f7cb">
-    <path d="M0 0h8v8H0zM10 0h8v8h-8zM20 10h8v8h-8zM0 10h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8z"/>
-    <path fill="#ffc072" d="M20 0h8v8h-8z"/>
-  </svg>One Bit</div>
-  <a href="/"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20"><path d="M18 10H3m6-7-7 7 7 7"/></svg>Back to solver</a>
-</header>
-<h1>When two flips become one</h1>
-<p>Start with the same 8 × 8 world twice. Flip one cell now in the first copy and a different cell three ticks later in the second. Can both edits give exactly the same future?</p>
-<div class="boards">
-  <figure>
-    <figcaption><strong>Early flip</strong><span>(3, 2) · tick 0</span></figcaption>
-    <div id="early" class="board" role="img" aria-label="Early flip"></div>
-  </figure>
-  <figure>
-    <figcaption><strong>Late flip</strong><span>(3, 4) · tick 3</span></figcaption>
-    <div id="late" class="board" role="img" aria-label="Late flip"></div>
-  </figure>
+<section class="intro">
+  <h1>Two flips, one future</h1>
+  <p>Start with two identical 8 × 8 boards. Flip a bit on the first board now and a different bit on the second board three ticks later.</p>
+</section>
+<div class="lab">
+  <section aria-label="Compare the two boards">
+    <div class="plate">
+      <div class="boards">
+        <figure>
+          <figcaption><strong>Early flip</strong><span>(3, 2) · tick 0</span></figcaption>
+          <div id="early" class="board" role="img" aria-label="Early flip"></div>
+        </figure>
+        <figure>
+          <figcaption><strong>Late flip</strong><span>(3, 4) · tick 3</span></figcaption>
+          <div id="late" class="board" role="img" aria-label="Late flip"></div>
+        </figure>
+      </div>
+      <div class="legend">
+        <span><i></i>Live cell</span>
+        <span><i></i>Changed from the original</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="play" type="button"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path id="icon" fill="currentColor" d="M3 1L14 8 3 15Z"/></svg><span id="action">Play</span></button>
+      <div class="ticks" id="ticks" role="group" aria-label="Choose a tick"></div>
+      <span id="counter">Tick 0 / 6</span>
+    </div>
+  </section>
+  <section class="status" role="status">
+    <div class="reading">Early xor late</div>
+    <div id="difference" class="board" role="img" aria-label="Differences between boards"></div>
+    <div>
+      <h2 id="count"></h2>
+      <p id="caption"></p>
+    </div>
+  </section>
 </div>
-<div class="legend"><span><i></i>Live cell</span><span><i></i>Differs from the unedited world</span></div>
-<div class="controls">
-  <button id="play" type="button"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path id="icon" fill="currentColor" d="M3 1L14 8 3 15Z"/></svg><span id="action">Play</span></button>
-  <span id="counter">Tick 0 / 6</span>
-  <div class="ticks" id="ticks" role="group" aria-label="Choose a tick"></div>
-</div>
-<div class="status" role="status">
-  <strong id="count"></strong>
-  <p id="caption"></p>
-</div>
-<footer>This example uses the full reversible rule. The solver uses a shorter rule. Coordinates start at (0, 0) in the top left. Each frame includes any flip made at that tick.</footer>
+<footer>
+  <p>Rings compare each board with the original, unedited board. The small grid compares the two edited boards with each other.</p>
+  <p>The origin (0, 0) is at the top left. Each frame includes the flip at that tick. This experiment uses the full reversible rule. The solver uses a shorter rule.</p>
+</footer>
 </main>
 <script>
 'use strict';
@@ -131,7 +158,7 @@ const notes = [
   'The effect splits across two cells. No single flip at this tick could reproduce both changes.',
   'The two changes move down one row. The second copy is still unedited.',
   'The early flip now affects only (3, 4). Flipping that cell in the second copy makes the boards identical.',
-  'The marks show how both copies differ from the unedited world. The two copies still agree.',
+  'The rings show how both boards differ from the original. The two boards still agree.',
   'The rule updates identical boards in exactly the same way.',
   'From tick 3 onward, both edits give the same future. A search can keep either one.'
 ];
@@ -145,7 +172,7 @@ const controls=historyFrames.map((_,t)=>{
   ui('ticks').append(button);
   return button;
 });
-for(const id of ['early','late']) {
+for(const id of ['early','late','difference']) {
   for(let i=0;i<64;i++) ui(id).append(document.createElement('i'));
 }
 function paint(id,board,reference) {
@@ -165,7 +192,14 @@ function show(t) {
   const {early,late,base}=historyFrames[t];
   paint('early',early,base);
   paint('late',late,base);
-  const count=early.reduce((sum,value,i)=>sum+(value!==late[i]),0);
+  const mismatches=[];
+  early.forEach((v,i)=>{
+    const differs=v!==late[i];
+    ui('difference').children[i].classList.toggle('live',differs);
+    if(differs)mismatches.push('('+(i%8)+', '+Math.floor(i/8)+')');
+  });
+  const count=mismatches.length;
+  ui('difference').setAttribute('aria-label',count?'Differences at '+mismatches.join(', '):'No differences');
   controls.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===t)));
   ui('action').textContent=timer?'Pause':tick===6?'Replay':'Play';
   ui('counter').textContent='Tick '+t+' / 6';

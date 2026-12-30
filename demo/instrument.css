@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  --paper:#f6f5f0;
+  --ink:#1c1c19;
+  --signal:#ff501b;
+  --plate:#191a19;
+  --grey:#64645e;
+  --line:#cecec6;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --gutter:clamp(16px,4vw,44px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main,.head-inner{max-width:1192px;margin:auto;padding-inline:var(--gutter)}
+[hidden]{display:none!important}
+button,input{font:inherit;min-width:0;touch-action:manipulation}
+a{color:inherit;text-underline-offset:.2em}
+button{min-height:40px;padding:0 14px;border:1px solid #b9b9b1;border-radius:3px;background:transparent;color:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .14s,color .14s}
+button:hover:enabled{background:#e6e5de}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid #2560cd;outline-offset:3px}
+::selection{background:#ffb49a;color:#191a19}
+.masthead{border-bottom:1px solid var(--line)}
+.head-inner,.wordmark,.site-nav{display:flex;align-items:center}
+.head-inner{gap:clamp(30px,6vw,88px);min-height:75px}
+.wordmark{font-weight:750;font-size:28px;line-height:1;letter-spacing:-1.6px;gap:11px;text-decoration:none;white-space:nowrap}
+.wordmark svg{height:30px;width:30px}
+.site-nav{gap:clamp(15px,2.9vw,40px);align-self:stretch}
+.site-nav a{display:flex;align-items:center;text-decoration:none;position:relative;color:var(--grey);height:100%;font-size:14px;letter-spacing:-.28px;font-weight:500}
+.site-nav a[aria-current],.site-nav a:hover{color:var(--ink)}
+.site-nav a[aria-current]:after{content:"";height:3px;background:var(--signal);position:absolute;bottom:-1px;inset-inline:0}
+.byline{margin-left:auto;font:12px/1.4 var(--mono);color:var(--grey);text-align:right}
+@media(max-width:720px){
+  .head-inner{flex-wrap:wrap;gap:0 12px;min-height:auto;padding-top:17px}
+  .wordmark{font-size:24px;gap:8px}
+  .wordmark svg{height:25px;width:25px}
+  .byline{font-size:11px}
+  .site-nav{width:100%;order:3;gap:clamp(12px,5vw,32px);margin-top:7px}
+  .site-nav a{min-height:44px;font-size:13px;letter-spacing:-.2px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
