@@ -82,9 +82,12 @@ int main(int argc, char **argv) {
         fprintf(stderr, "usage: solve SEED [--raw]\n");
         return 2;
     }
+    // strtoul skips leading whitespace and can wrap a negative input to a valid seed.
+    if (argv[1][0] < '0' || argv[1][0] > '9')
+        return 2;
     char *end;
     unsigned long seed = strtoul(argv[1], &end, 10);
-    if (argv[1] == end || *end || seed > UINT32_MAX || argv[1][0] == '-')
+    if (*end || seed > UINT32_MAX)
         return 2;
     initialise((uint32_t)seed);
     uint64_t start = now_ns();

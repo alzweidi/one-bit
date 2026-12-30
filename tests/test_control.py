@@ -2,6 +2,41 @@ import subprocess
 import unittest
 from pathlib import Path
 
+
+class NativeArguments(unittest.TestCase):
+    def test_reject_signed_partial_and_out_of_range_seeds(self):
+        # negating 2^64 - 1 in an unsigned conversion can silently select seed 1.
+        for seed in ('', '-1', '-0', '+1', ' 1', '1 ', '1x', '0x10', '4294967296',
+                     '-18446744073709551615', ' -18446744073709551615'):
+            for cmd in (['build/solve', seed], ['build/control', 'short', seed, '1']):
+                with self.subTest(cmd=cmd):
+                    result = subprocess.run(cmd, capture_output=True)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertFalse(result.stdout)
+
+    def test_unsigned_seed_boundaries_and_leading_zeroes(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for seed in ('0', '0000000001', '4294967294', '4294967295'):
+                with self.subTest(seed=seed):
+                    records = Path(tmp) / f'{seed}.bin'
+                    cmd = ['build/control', 'short', seed, '01', records]
+                    row = subprocess.check_output(cmd, text=True)
+                    self.assertEqual(row.split(',')[:4], ['short', str(int(seed)), '1', '3072'])
+                    data = subprocess.check_output(['build/solve', seed, '--raw'])
+                    # control starts at age 65, 32 layers after the main solver.
+                    size = 3072 * 2
+                    self.assertEqual(len(data), 352 * size)
+                    self.assertEqual(data[32 * size:33 * size], records.read_bytes())
+
+    def test_reject_invalid_control_spans(self):
+        for span in ('', '0', '66', '+1', ' 1', '1x', '4294967297'):
+            with self.subTest(span=span):
+                result = subprocess.run(['build/control', 'linear', '0', span], capture_output=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertFalse(result.stdout)
+
+
 class ControlTests(unittest.TestCase):
     def test_window_boundary(self):
         # a 64-tick separation collapses for the linear rule. shorter gaps cannot.

@@ -3,11 +3,12 @@
 #include <algorithm>
 #include <array>
 #include <bitset>
+#include <charconv>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
-#include <string>
+#include <string_view>
 #include <thread>
 #include <vector>
 
@@ -96,15 +97,18 @@ template <bool nonlinear> int measure(unsigned seed, int span, const char *filen
     return 0;
 }
 
+bool decimal(std::string_view text, std::uint32_t &value) {
+    const auto end = text.data() + text.size();
+    const auto parsed = std::from_chars(text.data(), end, value);
+    return parsed.ec == std::errc{} && parsed.ptr == end;
+}
+
 int main(int argc, char **argv) {
     try {
         if (argc == 4 || argc == 5) {
-            std::string mode = argv[1], seedText = argv[2], spanText = argv[3];
-            size_t i = 0, j = 0;
-            auto seed = std::stoul(seedText, &i);
-            int span = std::stoi(spanText, &j);
-            if (i == seedText.size() && j == spanText.size() && seed <= UINT32_MAX && span > 0 &&
-                span <= 65) {
+            std::string_view mode = argv[1];
+            std::uint32_t seed, span;
+            if (decimal(argv[2], seed) && decimal(argv[3], span) && span > 0 && span <= 65) {
                 const char *file = argc == 5 ? argv[4] : nullptr;
                 if (mode == "linear")
                     return measure<false>(seed, span, file);
